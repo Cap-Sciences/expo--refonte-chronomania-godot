@@ -198,16 +198,9 @@ def convertir(source: Path, sortie: Path, sons: Path | None, pack_id: str, versi
 		shutil.rmtree(sortie)
 	sortie.mkdir(parents=True)
 
-	# Écrans et dos de carte.
+	# Fond de la table (l'écran titre et le dos des cartes sont dessinés par le jeu).
 	table = copier_fond(source / "Background_jeu.png", sortie / "ecrans/table.png", taille_reelle=True)
 	ecrans = {"table": table.relative_to(sortie).as_posix()}
-	# Écran titre (logo) : celui du thème, sinon celui d'un autre thème (c'est le même logo).
-	titres = [source / "Background_acceuil.png", *sorted(source.parent.glob("*/Background_acceuil.png"))]
-	ecran_titre = next((chemin for chemin in titres if chemin.exists()), None)
-	if ecran_titre is not None:
-		accueil = copier_fond(ecran_titre, sortie / "ecrans/accueil.png")
-		ecrans["accueil"] = accueil.relative_to(sortie).as_posix()
-	dos = copier_image(source / "Dos_carte.png", sortie / "cartes/dos.png")
 
 	# Catégories : face recadrée dans la texture 3D.
 	noms = lire_correspondance(source / "correspondance.txt")
@@ -281,7 +274,6 @@ def convertir(source: Path, sortie: Path, sons: Path | None, pack_id: str, versi
 		"titre": titre,
 		"accroche": ACCROCHE,
 		"ecrans": ecrans,
-		"dos_carte": dos.relative_to(sortie).as_posix(),
 		"categories": categories,
 		"evenements": evenements,
 		"sons": groupe_sons,

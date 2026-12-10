@@ -61,10 +61,6 @@ static func symbole(nom: String, couleur: Color) -> BoutonTactile:
 	return bouton
 
 
-func set_texte(texte: String) -> void:
-	_label.text = texte
-
-
 ## Couleur d'un bouton rond.
 func colorer(couleur: Color) -> void:
 	_couleur_symbole = couleur

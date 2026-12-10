@@ -39,14 +39,6 @@ func _input(event: InputEvent) -> void:
 		defiler((event as InputEventScreenDrag).relative.x)
 
 
-func vider() -> void:
-	for carte: Carte in _cartes:
-		carte.queue_free()
-	_cartes.clear()
-	_decalage = 0.0
-	_trou = -1
-
-
 func nombre() -> int:
 	return _cartes.size()
 

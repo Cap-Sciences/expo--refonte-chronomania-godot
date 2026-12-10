@@ -10,10 +10,8 @@
 		"es": "Ordenad la historia: por turnos, colocad vuestra carta en la línea del tiempo."
 	},
 	"ecrans": {
-		"table": "ecrans/table.jpg",
-		"accueil": "ecrans/accueil.jpg"
+		"table": "ecrans/table.jpg"
 	},
-	"dos_carte": "cartes/dos.png",
 	"categories": [
 		{
 			"image": "categories/01.jpg"
