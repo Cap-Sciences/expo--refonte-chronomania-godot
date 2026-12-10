@@ -1,0 +1,2248 @@
+{
+	"titre": {
+		"fr": "Odyssée de l'espace",
+		"en": "Space odyssey",
+		"es": "Odisea del espacio"
+	},
+	"accroche": {
+		"fr": "Remettez l'histoire dans l'ordre : chacun son tour, placez votre carte sur la frise.",
+		"en": "Put history back in order: take turns placing your card on the timeline.",
+		"es": "Ordenad la historia: por turnos, colocad vuestra carta en la línea del tiempo."
+	},
+	"ecrans": {
+		"table": "ecrans/table.jpg",
+		"accueil": "ecrans/accueil.jpg"
+	},
+	"dos_carte": "cartes/dos.png",
+	"categories": [
+		{
+			"image": "categories/01.jpg"
+		},
+		{
+			"image": "categories/02.jpg"
+		},
+		{
+			"image": "categories/03.jpg"
+		},
+		{
+			"image": "categories/04.jpg"
+		},
+		{
+			"image": "categories/05.jpg"
+		},
+		{
+			"image": "categories/06.jpg"
+		},
+		{
+			"image": "categories/07.jpg"
+		},
+		{
+			"image": "categories/08.jpg"
+		},
+		{
+			"image": "categories/09.jpg"
+		},
+		{
+			"image": "categories/10.jpg"
+		},
+		{
+			"image": "categories/11.jpg"
+		},
+		{
+			"image": "categories/12.jpg"
+		},
+		{
+			"image": "categories/13.jpg"
+		},
+		{
+			"image": "categories/14.jpg"
+		},
+		{
+			"image": "categories/15.jpg"
+		},
+		{
+			"image": "categories/16.jpg"
+		},
+		{
+			"image": "categories/17.jpg"
+		},
+		{
+			"image": "categories/18.jpg"
+		},
+		{
+			"image": "categories/19.jpg"
+		},
+		{
+			"image": "categories/20.jpg"
+		},
+		{
+			"image": "categories/21.jpg"
+		},
+		{
+			"image": "categories/22.jpg"
+		},
+		{
+			"image": "categories/23.jpg"
+		},
+		{
+			"image": "categories/24.jpg"
+		}
+	],
+	"evenements": [
+		{
+			"date": {
+				"fr": "-240",
+				"en": "-240",
+				"es": "-240"
+			},
+			"evenement": {
+				"fr": "Dynastie Zhou : \"Nous avons vu la comète de Halley.",
+				"en": "Zhou Dynasty: \"We saw Halley's Comet.",
+				"es": "Dinastía Zhou: \"Nosotros vimos el cometa Halley\"."
+			},
+			"indice": {
+				"fr": "En Europe, c'est l'Antiquité.",
+				"en": "Antiquity in Europe",
+				"es": "En Europa, es la Edad Antigua."
+			},
+			"difficulte": "facile",
+			"categorie": 14
+		},
+		{
+			"date": {
+				"fr": "Vers 800",
+				"en": "Around 800",
+				"es": "Vers 800"
+			},
+			"evenement": {
+				"fr": "Dynastie Tang : \"Nous inventons le principe de propulsion.",
+				"en": "Tang Dynasty: \"We invented the principle of propulsion.",
+				"es": "Dinastía Tang: \"Inventamos el principio de propulsión\"."
+			},
+			"indice": {
+				"fr": "A la même époque, Charlemagne est couronné empereur.",
+				"en": "In the same epoch, Charlemagne was crowned Emperor.",
+				"es": "En esa misma época, Carlomagno es coronado emperador."
+			},
+			"difficulte": "facile",
+			"categorie": 24
+		},
+		{
+			"date": {
+				"fr": "04.07.1054",
+				"en": "07.04.1054",
+				"es": "04.07.1054"
+			},
+			"evenement": {
+				"fr": "Dynastie Song : \"Nous observons l'explosion d'une supernova !",
+				"en": "Song Dynasty: \"We sawa supernova explode!",
+				"es": "Dinastía Song: \"¡Observamos la explosión de una supernova!"
+			},
+			"indice": {
+				"fr": "En Europe, on construit des châteaux forts en pierre.",
+				"en": "In Europe, stone castles were being built.",
+				"es": "En Europa, se construyen castillos de piedra."
+			},
+			"difficulte": "difficile",
+			"categorie": 22
+		},
+		{
+			"date": {
+				"fr": "1066",
+				"en": "1066",
+				"es": "1066"
+			},
+			"evenement": {
+				"fr": "Guillaume le conquérant : \"Mon armée a vu la comète de Halley !",
+				"en": "William the Conqueror: \"My army saw Halley's comet!",
+				"es": "Guillermo el Conquistador: \"¡Mi ejército ha visto el cometa Halley!\"."
+			},
+			"indice": {
+				"fr": "Guillaume le Conquérant devient Roi d'Angleterre.",
+				"en": "William the Conqueror became the King of England",
+				"es": "Guillermo el Conquistador es nombrado rey de Inglaterra."
+			},
+			"difficulte": "moyen",
+			"categorie": 14,
+			"photo": "photos/4.jpg"
+		},
+		{
+			"date": {
+				"fr": "1257",
+				"en": "1257",
+				"es": "1257"
+			},
+			"evenement": {
+				"fr": "Frère Roger Bacon : \"Je vous révèle le secret de la poudre à canon.",
+				"en": "Brother Roger Bacon: \"I revealed the secret of gunpowder.",
+				"es": "El hermano Roger Bacon: \"Os revelo el secreto de la pólvora de cañón\"."
+			},
+			"indice": {
+				"fr": "Louis IX, plus connu sous le nom de Saint Louis, est roi de France.",
+				"en": "Louis IX, better known as Saint Louis, is the King of France.",
+				"es": "Luis IX, más conocido con el sobrenombre de San Luis, es el rey de Francia."
+			},
+			"difficulte": "moyen",
+			"categorie": 18
+		},
+		{
+			"date": {
+				"fr": "1492",
+				"en": "1492",
+				"es": "1492"
+			},
+			"evenement": {
+				"fr": "Martin Behaim : \"J'ai réalisé le plus ancien globe terrestre.",
+				"en": "Martin Behaim: \"I made the oldest surviving terrestrial globe.",
+				"es": "Martin Behaim: \"Soy el autor del globo terráqueo más antiguo que existe\"."
+			},
+			"indice": {
+				"fr": "Christophe Colomb découvre le continent Américain.",
+				"en": "Christopher Columbus discovers the continent of America.",
+				"es": "Cristóbal Colón descubre el continente americano."
+			},
+			"difficulte": "facile",
+			"categorie": 13
+		},
+		{
+			"date": {
+				"fr": "1543",
+				"en": "1543",
+				"es": "1543"
+			},
+			"evenement": {
+				"fr": "Nicolas Copernic : \"La Terre n'est pas au centre de l'Univers.",
+				"en": "Nicolaus Copernicus: \"The Earth is not at the center of the Universe.",
+				"es": "Nicolás Copérnico: \"La Tierra no es el centro del universo\"."
+			},
+			"indice": {
+				"fr": "100 ans plus tôt, Gutenberg invente l'imprimerie.",
+				"en": "100 years earlier, Gutenberg discovered printing.",
+				"es": "100 años antes, Gutenberg había inventado la imprenta."
+			},
+			"difficulte": "facile",
+			"categorie": 17,
+			"photo": "photos/7.jpg"
+		},
+		{
+			"date": {
+				"fr": "15.10.1582",
+				"en": "10.15.1582",
+				"es": "15.10.1582"
+			},
+			"evenement": {
+				"fr": "Grégoire XIII : \"J'ai institué le calendrier à 365 jours.",
+				"en": "Pope Gregory XIII: \"I introduced the 365-day calendar.",
+				"es": "Gregorio XIII: \"He instaurado el calendario de 365 días\"."
+			},
+			"indice": {
+				"fr": "Michel de Montaigne publie ses essais pour la deuxième fois.",
+				"en": "Michel de Montaigne published his essays for the second time.",
+				"es": "Michel de Montaigne publica sus Ensayos por segunda vez."
+			},
+			"difficulte": "difficile",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "1591",
+				"en": "1591",
+				"es": "1591"
+			},
+			"evenement": {
+				"fr": "Johann Schmidlap : \"J'ai conçu la 1ère fusée d'artifice à étages.",
+				"en": "Johann Schmidlap: \"I made the first staged firework rocket.",
+				"es": "Johann Schmidlap: \"He diseñado el primer cohete pirotécnico por etapas\"."
+			},
+			"indice": {
+				"fr": "3 ans après, en France, Henri IV accède au trône.",
+				"en": "3 years later, in France, Henri IV came to the throne.",
+				"es": "3 años más tarde, en Francia, Enrique IV accede al trono."
+			},
+			"difficulte": "moyen",
+			"categorie": 1
+		},
+		{
+			"date": {
+				"fr": "1600",
+				"en": "1600",
+				"es": "1600"
+			},
+			"evenement": {
+				"fr": "Giordano Bruno : \"Ces mondes innombrables sont forcément habités.",
+				"en": "Giordano Bruno: \"These countless worlds are no less inhabited than our Earth.",
+				"es": "Giordano Bruno: \"Estos innumerables mundos deben estar obligatoriamente habitados\"."
+			},
+			"indice": {
+				"fr": "A la même époque, Shakespeare présente Hamlet.",
+				"en": "In the same epoch, Shakespeare introduced Hamlet.",
+				"es": "En esa misma época, Shakespeare presenta Hamlet."
+			},
+			"difficulte": "difficile",
+			"categorie": 8
+		},
+		{
+			"date": {
+				"fr": "1609",
+				"en": "1609",
+				"es": "1609"
+			},
+			"evenement": {
+				"fr": "Johannes Kepler : \"Les planètes suivent des ellipses !",
+				"en": "Johannes Kepler: \"All planets move in elliptical orbits!",
+				"es": "Johannes Kepler: \"¡Los planetas siguen trayectorias elípticas!\"."
+			},
+			"indice": {
+				"fr": "Contemporain de Galilée, Shakespeare et Henri IV.",
+				"en": "One of Galileo's, Shakespeare's and Henri IV's contemporaries.",
+				"es": "Contemporáneo de Galileo, Shakespeare y Enrique IV."
+			},
+			"difficulte": "difficile",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "07.01.1610",
+				"en": "1609",
+				"es": "07.01.1610"
+			},
+			"evenement": {
+				"fr": "Galilée : \"J'observe les lunes de Jupiter.",
+				"en": "Galilée : I observed Jupiter's Moons",
+				"es": "Galileo: \"Observo las lunas de Júpiter\"."
+			},
+			"indice": {
+				"fr": "La même année, Henri IV est assassiné par Ravaillac.",
+				"en": "In the same year, Henri IV is assassinated by Ravaillac.",
+				"es": "Aquel mismo año, Enrique IV es asesinado por Ravaillac."
+			},
+			"difficulte": "facile",
+			"categorie": 4,
+			"photo": "photos/12.jpg"
+		},
+		{
+			"date": {
+				"fr": "1615",
+				"en": "1615",
+				"es": "1615"
+			},
+			"evenement": {
+				"fr": "Louis XIII : \"J'ai permis le 1er feu d'artifice français !",
+				"en": "Louis XIII: \"I allowed the 1st French firework display!",
+				"es": "Luis XIII: \"¡Soy el responsable de los primeros fuegos artificiales franceses!\"."
+			},
+			"indice": {
+				"fr": "Un an après, Pocahontas quittera le sol américain vers l'Angleterre.",
+				"en": "A year later, Pocahontas left America for England.",
+				"es": "Un año más tarde, Pocahontas deja América para ir a Inglaterra."
+			},
+			"difficulte": "moyen",
+			"categorie": 11
+		},
+		{
+			"date": {
+				"fr": "1633",
+				"en": "1633",
+				"es": "1633"
+			},
+			"evenement": {
+				"fr": "Galilée \"Et pourtant elle tourne !",
+				"en": "Galileo \"Albeit it does move!",
+				"es": "Galileo: \"¡Y sin embargo se mueve!\"."
+			},
+			"indice": {
+				"fr": "C'est l'époque de Richelieu.",
+				"en": "The epoch of Richelieu",
+				"es": "Es la época de Richelieu."
+			},
+			"difficulte": "facile",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "1657",
+				"en": "1657",
+				"es": "1657"
+			},
+			"evenement": {
+				"fr": "Cyrano de Bergerac : \"8 techniques pour voler jusqu'à la Lune.",
+				"en": "Cyrano de Bergerac: \"8 techniques for flying to the Moon.",
+				"es": "Cyrano de Bergerac: \"8 técnicas para volar hasta la Luna\"."
+			},
+			"indice": {
+				"fr": "Louis XIV a 14 ans.",
+				"en": "Louis XIV was 14 years old.",
+				"es": "Luis XIV tiene 14 años."
+			},
+			"difficulte": "difficile",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "1667",
+				"en": "1667",
+				"es": "1667"
+			},
+			"evenement": {
+				"fr": "Louis XIV : \"J'ai fondé le plus vieil observatoire encore en activité.",
+				"en": "Louis XIV: \"I founded the oldest observatory still in activity.",
+				"es": "Luis XIV: \"He fundado el observatorio más antiguo que aún existe en activo\"."
+			},
+			"indice": {
+				"fr": "Colbert fonde un conservatoire des machines et modèles.",
+				"en": "Colbert founded a machines and models conservatory",
+				"es": "Colbert funda un conservatorio de máquinas y modelos."
+			},
+			"difficulte": "difficile",
+			"categorie": 12,
+			"photo": "photos/16.jpg"
+		},
+		{
+			"date": {
+				"fr": "1672",
+				"en": "1672",
+				"es": "1672"
+			},
+			"evenement": {
+				"fr": "Isaac Newton : \" Je présente mon nouveau télescope à réflexion.",
+				"en": "Isaac Newton: \"I presented my new reflecting telescope.",
+				"es": "Isaac Newton: \"Os presento mi nuevo telescopio de reflexión\"."
+			},
+			"indice": {
+				"fr": "Jean de la Fontaine écrit ses fables.",
+				"en": "Jean de la Fontaine wrote his fables.",
+				"es": "Jean de la Fontaine escribe sus fábulas."
+			},
+			"difficulte": "moyen",
+			"categorie": 4
+		},
+		{
+			"date": {
+				"fr": "1687",
+				"en": "1687",
+				"es": "1687"
+			},
+			"evenement": {
+				"fr": "Isaac Newton : \"Je définis les lois de la gravitation universelle.",
+				"en": "Isaac Newton: \"I defined the laws of universal gravitation.",
+				"es": "Isaac Newton: \"Defino las leyes de la gravitación universal\"."
+			},
+			"indice": {
+				"fr": "Le château de Versailles prend de l'ampleur.",
+				"en": "The château de Versailles began to take shape.",
+				"es": "El castillo de Versalles se amplía."
+			},
+			"difficulte": "facile",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "1705",
+				"en": "1705",
+				"es": "1705"
+			},
+			"evenement": {
+				"fr": "Edmond Halley : \"La comète de Halley est visible tous les 76 ans.",
+				"en": "Edmond Halley: \"Halley's comet can be seen every 76 years.",
+				"es": "Edmond Halley: \"El cometa Halley nos visita cada 76 años\"."
+			},
+			"indice": {
+				"fr": "Isaac Newton est anobli par la Reine d'Angleterre.",
+				"en": "Isaac Newton is knighted by the Queen of England.",
+				"es": "Isaac Newton es nombrado caballero por la reina de Inglaterra."
+			},
+			"difficulte": "moyen",
+			"categorie": 14
+		},
+		{
+			"date": {
+				"fr": "1741",
+				"en": "1741",
+				"es": "1741"
+			},
+			"evenement": {
+				"fr": "La pape Benoit XIV : \"J'autorise la publication des thèses de Galilée.",
+				"en": "Pope Benoit XIV: \"I authorized the publication of Galileo's thesis.",
+				"es": "El papa Benedicto XIV: \"Autorizo la publicación de las tesis de Galileo\"."
+			},
+			"indice": {
+				"fr": "En plein siècle des lumières, décès du compositeur Vivaldi.",
+				"en": "Death of the composer Vivaldi in the midst of the Age of Enlightenment.",
+				"es": "En plena Ilustración, fallece el compositor Vivaldi."
+			},
+			"difficulte": "moyen",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "1774",
+				"en": "1774",
+				"es": "1774"
+			},
+			"evenement": {
+				"fr": "Charles Messier : \"Je publie le 1er catalogue pour astronomes.",
+				"en": "Charles Messier: \"I published the first catalog for astronomers.",
+				"es": "Charles Messier: \"Publico el primer catálogo para astrónomos\"."
+			},
+			"indice": {
+				"fr": "Louis XVI devient Roi de France.",
+				"en": "Louis XVI is crowned King of France.",
+				"es": "Luis XVI es nombrado rey de Francia."
+			},
+			"difficulte": "moyen",
+			"categorie": 22
+		},
+		{
+			"date": {
+				"fr": "23.03.1840",
+				"en": "03.23.1840",
+				"es": "23.03.1840"
+			},
+			"evenement": {
+				"fr": "John William Draper : \"J'ai pris la 1ère astrophotographie.",
+				"en": "John William Draper: \"I took the first detailed photograph of the moon.",
+				"es": "John William Draper: \"Saco la primera foto astronómica\"."
+			},
+			"indice": {
+				"fr": "Naissance de Claude Monet.",
+				"en": "Birth of Claude Monet.",
+				"es": "Nace Claude Monet."
+			},
+			"difficulte": "difficile",
+			"categorie": 5
+		},
+		{
+			"date": {
+				"fr": "1842",
+				"en": "1842",
+				"es": "1842"
+			},
+			"evenement": {
+				"fr": "Christian Doppler : \"Je calcule la vitesse des astres.",
+				"en": "Christian Doppler: \"I calculated the velocity of stars.",
+				"es": "Christian Doppler: \"Calculo la velocidad de los astros\"."
+			},
+			"indice": {
+				"fr": "Karl Marx devient rédacteur en chef d'un journal d'opposition au clergé.",
+				"en": "Karl Marx became editor in chief of an anticlerical newspaper.",
+				"es": "Karl Marx pasa a ser redactor jefe de una revista opositora al clero."
+			},
+			"difficulte": "difficile",
+			"categorie": 22
+		},
+		{
+			"date": {
+				"fr": "25.10.1865",
+				"en": "10.25.1865",
+				"es": "25.10.1865"
+			},
+			"evenement": {
+				"fr": "Jules Verne : \"Je publie De la Terre à la Lune.",
+				"en": "Jules Verne: \"I published 'From the Earth to the Moon.",
+				"es": "Julio Verne: \"Soy el autor de De la Tierra a la Luna\"."
+			},
+			"indice": {
+				"fr": "La même année, Abraham Lincoln est assassiné.",
+				"en": "Abraham Lincoln was assassinated in the same year.",
+				"es": "Ese mismo año, Abraham Lincoln es asesinado."
+			},
+			"difficulte": "facile",
+			"categorie": 20,
+			"photo": "photos/24.jpg"
+		},
+		{
+			"date": {
+				"fr": "1884",
+				"en": "1884",
+				"es": "1884"
+			},
+			"evenement": {
+				"fr": "Paul Vieille : \"J'invente la poudre blanche.",
+				"en": "Paul Vieille: \"I invented smokeless gunpowder.",
+				"es": "Paul Vieille: \"He inventado la pólvora blanca\"."
+			},
+			"indice": {
+				"fr": "Jules Ferry n'est plus ministre de l'Instruction publique.",
+				"en": "Jules Ferry was no longer Minister of Public Education.",
+				"es": "Jules Ferry deja de ser ministro de la Instrucción Pública de Francia."
+			},
+			"difficulte": "moyen",
+			"categorie": 24
+		},
+		{
+			"date": {
+				"fr": "1902",
+				"en": "1902",
+				"es": "1902"
+			},
+			"evenement": {
+				"fr": "Georges Méliès : \"J'ai tourné le Voyage dans la Lune.",
+				"en": "Georges Méliès: \"I filmed 'A trip to the Moon'.",
+				"es": "Georges Méliès: \"He filmado la película Viaje a la Luna\"."
+			},
+			"indice": {
+				"fr": "Saint-Pierre de la Martinique est détruite par l'éruption de la Montagne Pelée.",
+				"en": "Saint-Pierre de la Martinique is destroyed by the eruption of Mount Pelée",
+				"es": "Saint-Pierre de la Martinica queda destruida por la erupción del monte Pelée."
+			},
+			"difficulte": "moyen",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "1903",
+				"en": "1903",
+				"es": "1903"
+			},
+			"evenement": {
+				"fr": "Tsiolkovski : \"J'ai la preuve qu'une fusée peut quitter la Terre !",
+				"en": "Tsiolkovski: \"I have proof that a rocket can take off from the Earth!",
+				"es": "Tsiolkovski: \"Tengo la prueba de que un cohete puede abandonar la Tierra\"."
+			},
+			"indice": {
+				"fr": "Premier tour de France.",
+				"en": "The first \"Tour de France",
+				"es": "Primer Tour de Francia."
+			},
+			"difficulte": "facile",
+			"categorie": 1,
+			"photo": "photos/27.jpg"
+		},
+		{
+			"date": {
+				"fr": "30.06.1908",
+				"en": "06.30.1908",
+				"es": "30.06.1908"
+			},
+			"evenement": {
+				"fr": "Une météorite :\"Je détruis 20km de forêt sibérienne !",
+				"en": "A meteorite: \"I destroyed 20km of Siberian forest!",
+				"es": "Un meteorito: \"¡Destruyo 20 km de bosque siberiano!"
+			},
+			"indice": {
+				"fr": "La même année, naissance de Françoise Dolto et sœur Emmanuelle.",
+				"en": "Birth of Abraham Maslow and Ian Flemming in the same year.",
+				"es": "Ese mismo año, nace Estrellita Castro"
+			},
+			"difficulte": "moyen",
+			"categorie": 18
+		},
+		{
+			"date": {
+				"fr": "1915",
+				"en": "1915",
+				"es": "1915"
+			},
+			"evenement": {
+				"fr": "Albert Einstein : \"J'énonce la théorie de la relativité générale.",
+				"en": "Albert Einstein: \"I published my theory of general relativity.",
+				"es": "Albert Einstein: \"Postulo la teoría de la Relatividad General\"."
+			},
+			"indice": {
+				"fr": "La première guerre mondiale sévit.",
+				"en": "The First World War rages.",
+				"es": "La Primera Guerra Mundial hace estragos."
+			},
+			"difficulte": "facile",
+			"categorie": 13
+		},
+		{
+			"date": {
+				"fr": "1924",
+				"en": "1924",
+				"es": "1924"
+			},
+			"evenement": {
+				"fr": "Edwin Hubble : \"Je repousse les frontières de l'Univers !",
+				"en": "Edwin Hubble : \"I pushed back the frontiers of the Universe!",
+				"es": "Edwin Hubble: \"¡Amplío las fronteras del Universo!\"."
+			},
+			"indice": {
+				"fr": "Chamonix accueille les premiers jeux olympiques d'hiver.",
+				"en": "Chamonix hosted the first Winter Olympics.",
+				"es": "Chamonix acoge los primeros Juegos Olímpicos de invierno."
+			},
+			"difficulte": "difficile",
+			"categorie": 22
+		},
+		{
+			"date": {
+				"fr": "16.03.1926",
+				"en": "03.16.1926",
+				"es": "16.03.1926"
+			},
+			"evenement": {
+				"fr": "Robert Goddard : \"Je fais décoller une fusée à carburant liquide !",
+				"en": "Robert Goddard: \"I succeeded in launching a rocket using liquid fuel!",
+				"es": "Robert Goddard: \"¡Hago despegar un cohete con combustible líquido!\"."
+			},
+			"indice": {
+				"fr": "La même année, Aristide Briand est prix Nobel de la Paix.",
+				"en": "Aristide Briand was awarded the Nobel Peace Prize in the same year.",
+				"es": "Ese mismo año, Aristide Briand recibe el premio Nobel de la Paz."
+			},
+			"difficulte": "moyen",
+			"categorie": 24,
+			"photo": "photos/31.jpg"
+		},
+		{
+			"date": {
+				"fr": "1929",
+				"en": "1929",
+				"es": "1929"
+			},
+			"evenement": {
+				"fr": "Fritz Lang : \"Je réalise La Femme sur la Lune.",
+				"en": "Fritz Lang: \"I made 'Woman in the Moon.",
+				"es": "Fritz Lang: \"He filmado Frau im Mond (La mujer en la Luna)\"."
+			},
+			"indice": {
+				"fr": "Le krach boursier d'octobre aux Etats-Unis marque le début de la Grande Dépression.",
+				"en": "The October stock market crash in the United States marked the beginning of the Great Depression.",
+				"es": "En octubre, el crack de la bolsa de EE.UU. marca el inicio de la Gran Depresión."
+			},
+			"difficulte": "moyen",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "23.07.1930",
+				"en": "07.23.1930",
+				"es": "23.07.1930"
+			},
+			"evenement": {
+				"fr": "Hermann Oberth : \"Je fais fonctionner un petit moteur fusée !",
+				"en": "Hermann Oberth: \"I succeeded in running a smallrocket motor!",
+				"es": "Hermann Oberth: \"¡Soy capaz de hacer funcionar un pequeño motor cohete!\"."
+			},
+			"indice": {
+				"fr": "Première Coupe du Monde de football de l'Histoire.",
+				"en": "The first football World Cup in history.",
+				"es": "Primera Copa del Mundo de fútbol de la historia."
+			},
+			"difficulte": "difficile",
+			"categorie": 24
+		},
+		{
+			"date": {
+				"fr": "1936",
+				"en": "1936",
+				"es": "1936"
+			},
+			"evenement": {
+				"fr": "Louis Damblanc : \"J'ai breveté les fusées à étages.",
+				"en": "Louis Damblanc: \"I patented staged rockets.",
+				"es": "Louis Damblanc: \"He patentado los cohetes de etapas\"."
+			},
+			"indice": {
+				"fr": "Début de la guerre civile en Espagne.",
+				"en": "Civil War broke out in Spain.",
+				"es": "Comienza la guerra civil española."
+			},
+			"difficulte": "difficile",
+			"categorie": 1
+		},
+		{
+			"date": {
+				"fr": "30.10.1938",
+				"en": "10.30.1938",
+				"es": "30.10.1938"
+			},
+			"evenement": {
+				"fr": "Orson Welles : \"Je fais croire à une invasion martienne.",
+				"en": "Orson Welles: \"I made people believe that Martians had invaded the Earth.",
+				"es": "Orson Welles: \"Le hago creer al mundo que se está produciendo una invasión alienígena\"."
+			},
+			"indice": {
+				"fr": "Hitler démantèle la Tchécoslovaquie.",
+				"en": "Hitler dismantles Czechosolovakia",
+				"es": "Hitler desmantela Checoslovaquia."
+			},
+			"difficulte": "moyen",
+			"categorie": 9
+		},
+		{
+			"date": {
+				"fr": "1942",
+				"en": "1942",
+				"es": "1942"
+			},
+			"evenement": {
+				"fr": "Von Braun : \"Je fabrique une fusée capable de quitter l'atmosphère.",
+				"en": "Von Braun: \"I built a rocket able to leave the atmosphere.",
+				"es": "Von Braun: \"Fabrico un cohete capaz de salir de la atmósfera\"."
+			},
+			"indice": {
+				"fr": "Invasion de la zone libre française pendant la Seconde Guerre Mondiale.",
+				"en": "Invasion of the French free zone during the Second World War",
+				"es": "Invasión de la zona libre francesa durante la Segunda Guerra Mundial."
+			},
+			"difficulte": "facile",
+			"categorie": 1
+		},
+		{
+			"date": {
+				"fr": "24.10.1946",
+				"en": "10.24.1946",
+				"es": "24.10.1946"
+			},
+			"evenement": {
+				"fr": "L'armée américaine : \"Mission photo depuis l’espace validée !",
+				"en": "The American Army: \"Mission photofrom space validated!",
+				"es": "Ejército americano: \"¡Aprobada misión fotográfica desde el espacio!\"."
+			},
+			"indice": {
+				"fr": "Le procès de Nuremberg s'achève.",
+				"en": "The Nuremberg trial ended.",
+				"es": "Los Juicios de Núremberg llegan a su fin."
+			},
+			"difficulte": "moyen",
+			"categorie": 5,
+			"photo": "photos/37.jpg"
+		},
+		{
+			"date": {
+				"fr": "14.10.1947",
+				"en": "10.14.1947",
+				"es": "14.10.1947"
+			},
+			"evenement": {
+				"fr": "Chuck Yeager : \"J'ai franchi le mur du son : BANG !",
+				"en": "Chuck Yeager: \"I broke the sound barrier: BANG!",
+				"es": "Chuck Yeager: \"¡He roto la barrera del sonido! ¡BOOM!"
+			},
+			"indice": {
+				"fr": "Les Etats-Unis aident à la reconstruction de l'Europe avec le plan Marshall.",
+				"en": "The United States helped with the reconstruction of Europe through the Marshall plan.",
+				"es": "Los Estados Unidos ayudan a reconstruir Europa con el plan Marshall."
+			},
+			"difficulte": "facile",
+			"categorie": 3,
+			"photo": "photos/38.jpg"
+		},
+		{
+			"date": {
+				"fr": "1953",
+				"en": "1953",
+				"es": "1953"
+			},
+			"evenement": {
+				"fr": "Tintin : \"Je prépare mon voyage lunaire.",
+				"en": "Tintin: \"I prepared my trip to the Moon.",
+				"es": "Tintín: \"Preparo mi viaje a la luna\"."
+			},
+			"indice": {
+				"fr": "16 ans avant les premiers pas de l'Homme sur la lune.",
+				"en": "16 years before Man's first steps on the Moon.",
+				"es": "16 años antes de los primeros pasos del hombre en la Luna."
+			},
+			"difficulte": "facile",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "1954",
+				"en": "1954",
+				"es": "1954"
+			},
+			"evenement": {
+				"fr": "Tintin : \"On a marché sur la Lune.",
+				"en": "Tintin: \"We walked on the Moon",
+				"es": "Tintín: \"Aterrizaje en la Luna\"."
+			},
+			"indice": {
+				"fr": "Cette année marque le début de la carrière d'Elvis Presley.",
+				"en": "This year marked the beginning of Elvis Presley's career.",
+				"es": "Este año marca el inicio de la carrera de Elvis Presley."
+			},
+			"difficulte": "moyen",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "04.10.1957",
+				"en": "10.04.1957",
+				"es": "04.10.1957"
+			},
+			"evenement": {
+				"fr": "Spoutnik : \"Bip Bip : Je suis le 1er satellite de l'histoire !",
+				"en": "Sputnik: \"Bip Bip: I was the first satellite in history!",
+				"es": "Sputnik: \"Bip Bip: ¡Soy el primer satélite de la historia!\"."
+			},
+			"indice": {
+				"fr": "La même année, naissance de la comédienne Mimie Mathy.",
+				"en": "Birth of singer Gloria Estefan the same year.",
+				"es": "Ese mismo año, nace Gloria Estefan"
+			},
+			"difficulte": "facile",
+			"categorie": 15,
+			"photo": "photos/41.jpg"
+		},
+		{
+			"date": {
+				"fr": "03.11.1957",
+				"en": "11.03.1957",
+				"es": "03.11.1957"
+			},
+			"evenement": {
+				"fr": "Laïka : \"Je suis le 1er animal vivant en orbite autour de la Terre.",
+				"en": "Laïka: \"I was the first living animal to orbit the Earth.",
+				"es": "Laika: \"Soy el primer animal vivo en órbita alrededor de la Tierra\"."
+			},
+			"indice": {
+				"fr": "Le premier épisode de la série télé Zorro est diffusé aux Etats-Unis.",
+				"en": "The first episode of the television series \"Zorro\" was broadcast in the United States.",
+				"es": "Se retransmite en Estados Unidos el primer episodio de la serie El Zorro."
+			},
+			"difficulte": "moyen",
+			"categorie": 19,
+			"photo": "photos/42.jpg"
+		},
+		{
+			"date": {
+				"fr": "29.07.1958",
+				"en": "07.29.1958",
+				"es": "29.07.1958"
+			},
+			"evenement": {
+				"fr": "Dwight Eisenhower : \"Je crée la NASA.",
+				"en": "Dwight Eisenhower: \"I created NASA.",
+				"es": "Dwight Eisenhower: \"Creo la NASA\"."
+			},
+			"indice": {
+				"fr": "La même année, naissance de Madonna.",
+				"en": "Madonna was born in the same year.",
+				"es": "Ese mismo año, nace Madonna."
+			},
+			"difficulte": "difficile",
+			"categorie": 12
+		},
+		{
+			"date": {
+				"fr": "02.01.1959",
+				"en": "01.02.1959",
+				"es": "02.01.1959"
+			},
+			"evenement": {
+				"fr": "Luna 1 : \"J'échappe à l'attraction terrestre.",
+				"en": "Luna 1: \"I escaped the gravitational pull of the Earth.",
+				"es": "Luna 1: \"Escapo a la atracción terrestre\"."
+			},
+			"indice": {
+				"fr": "Fidel Castro prend le pouvoir à Cuba.",
+				"en": "Fidel Castro came to power in Cuba.",
+				"es": "Fidel Castro sube al poder en Cuba."
+			},
+			"difficulte": "moyen",
+			"categorie": 6
+		},
+		{
+			"date": {
+				"fr": "14.08.1959",
+				"en": "08.14.1959",
+				"es": "14.08.1959"
+			},
+			"evenement": {
+				"fr": "Explorer 6 : \"Je fais la première photo satellite.",
+				"en": "Explorer 6: \"I took the first satellite photo.",
+				"es": "Explorer 6: \"Saco la primera foto de satélite\"."
+			},
+			"indice": {
+				"fr": "Hawaii devient un état des Etats-Unis.",
+				"en": "Hawaii became one of the states of the United States.",
+				"es": "Hawái pasa a ser un estado de Estados Unidos."
+			},
+			"difficulte": "difficile",
+			"categorie": 5
+		},
+		{
+			"date": {
+				"fr": "14.09.1959",
+				"en": "09.14.1959",
+				"es": "14.09.1959"
+			},
+			"evenement": {
+				"fr": "Luna 2 : \"Je m'écrase sur la Lune.",
+				"en": "Luna 2: \"I crashed on the Moon.",
+				"es": "Luna 2: \"Me estrello en la Luna\"."
+			},
+			"indice": {
+				"fr": "En France, première année du mandat de Charles de Gaulle.",
+				"en": "In France, the first year of Charles de Gaulle's mandate.",
+				"es": "En Francia, primer año del mandato de Charles de Gaulle."
+			},
+			"difficulte": "difficile",
+			"categorie": 6
+		},
+		{
+			"date": {
+				"fr": "07.10.1959",
+				"en": "10.07.1959",
+				"es": "07.10.1959"
+			},
+			"evenement": {
+				"fr": "Luna 3 : \"Je vois la face cachée de la Lune.",
+				"en": "Luna 3: \"I saw the hidden face of the moon.",
+				"es": "Luna 3: \"Veo la cara oculta de la Luna\"."
+			},
+			"indice": {
+				"fr": "Sortie du film \"La mort aux trousses\" d'Alfred Hitchcock.",
+				"en": "Alfred Hitchcock's film \"North by Northwest\"was released.",
+				"es": "Se proyecta la película Con la muerte en los talones, de Alfred Hitchcock."
+			},
+			"difficulte": "moyen",
+			"categorie": 6,
+			"photo": "photos/47.jpg"
+		},
+		{
+			"date": {
+				"fr": "12.04.1961",
+				"en": "04.12.1961",
+				"es": "12.04.1961"
+			},
+			"evenement": {
+				"fr": "Youri Gagarine : \"Je suis le 1er Homme dans l'espace.",
+				"en": "Youri Gagarine: \"I was the first man to fly into space.",
+				"es": "Yuri Gagarin: ¡Soy el primer hombre en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "La même année, à Berlin le mur se construit.",
+				"en": "The Berlin wall was built in the same year.",
+				"es": "Ese mismo año, se construye el muro de Berlín."
+			},
+			"difficulte": "facile",
+			"categorie": 23,
+			"video": "videos/48.ogv"
+		},
+		{
+			"date": {
+				"fr": "11.07.1962",
+				"en": "07.11.1962",
+				"es": "11.07.1962"
+			},
+			"evenement": {
+				"fr": "Satellite Telstar : \"Je permets la 1ère émission TV en mondovision.",
+				"en": "Telstar Satellite: \"I broadcast the first mondovision TV program.",
+				"es": "Satélite Telstar: \"Yo permito la primera emisión de televisión simultánea a varios países\"."
+			},
+			"indice": {
+				"fr": "Indépendance de l'Algérie.",
+				"en": "Algerian independence.",
+				"es": "Independencia de Argelia."
+			},
+			"difficulte": "moyen",
+			"categorie": 9
+		},
+		{
+			"date": {
+				"fr": "16.06.1963",
+				"en": "06.16.1963",
+				"es": "16.06.1963"
+			},
+			"evenement": {
+				"fr": "Valentina Terechkova : \"Je suis la 1ère femme dans l'espace.",
+				"en": "Valentina Terechkova: \"I was the first woman in space.",
+				"es": "Valentina Terechkova: ¡Soy la primera mujer en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "On invente la souris informatique.",
+				"en": "The computer mouse was invented.",
+				"es": "Se inventa el ratón para los ordenadores."
+			},
+			"difficulte": "moyen",
+			"categorie": 23,
+			"photo": "photos/50.jpg"
+		},
+		{
+			"date": {
+				"fr": "28.11.1964",
+				"en": "11.28.1964",
+				"es": "28.11.1964"
+			},
+			"evenement": {
+				"fr": "La sonde Mariner 4 : \"En route vers Mars.",
+				"en": "Probe Mariner 4: \"Offto Mars.",
+				"es": "La sonda Mariner 4: \"De camino a Marte\"."
+			},
+			"indice": {
+				"fr": "Claude François, chanteur des \"sixties\" est déjà très célèbre.",
+				"en": "Claude François, a \"sixties\" singer, had already risen to fame.",
+				"es": "Claude François, cantante francés de los años 60, ya ha alcanzado la fama."
+			},
+			"difficulte": "facile",
+			"categorie": 2
+		},
+		{
+			"date": {
+				"fr": "18.03.1965",
+				"en": "03.18.1965",
+				"es": "18.03.1965"
+			},
+			"evenement": {
+				"fr": "Alexei Leonov : \"Je suis le 1er piéton de l'espace.",
+				"en": "Alexei Leonov: \"I was the first space pedestrian.",
+				"es": "Alexei Leonov: ¡Soy el primer peatón del espacio!\"."
+			},
+			"indice": {
+				"fr": "Diffusion du premier épisode de \"Belle et Sébastien\" à la télévision Française.",
+				"en": "The first episode of \"Belle et Sébastien\" was broadcast on French television.",
+				"es": "Emisión del primer episodio de la serie Belle et Sébastien en la televisión francesa."
+			},
+			"difficulte": "difficile",
+			"categorie": 23,
+			"photo": "photos/52.jpg"
+		},
+		{
+			"date": {
+				"fr": "26.11.1965",
+				"en": "11.26.1965",
+				"es": "26.11.1965"
+			},
+			"evenement": {
+				"fr": "Astérix : \"Je suis le 1er satellite français.",
+				"en": "Astérix: \"I was the first French satellite.",
+				"es": "Astérix: \"Soy el primer satélite francés\"."
+			},
+			"indice": {
+				"fr": "Cette année sort l'album \"Help!\" Des Beatles.",
+				"en": "The Beatles' album \"Help!\" was released.",
+				"es": "Este año se lanza el álbum Help! de los Beatles."
+			},
+			"difficulte": "facile",
+			"categorie": 15
+		},
+		{
+			"date": {
+				"fr": "03.02.1966",
+				"en": "02.03.1966",
+				"es": "03.02.1966"
+			},
+			"evenement": {
+				"fr": "Luna 9 : \"Je suis la 1ère sonde à me poser sur la Lune.",
+				"en": "Luna 9: I was the first probe to land on the moon.",
+				"es": "Luna 9: \"Soy la primera sonda en posarme en la Luna\"."
+			},
+			"indice": {
+				"fr": "Apparition des premières communautés hippies en Californie.",
+				"en": "The first Hippie communities appear in California.",
+				"es": "Aparecen las primeras comunidades hippies en California."
+			},
+			"difficulte": "moyen",
+			"categorie": 2
+		},
+		{
+			"date": {
+				"fr": "08.09.1966",
+				"en": "09.08.1966",
+				"es": "08.09.1966"
+			},
+			"evenement": {
+				"fr": "Spock : \"Capitaine Kirk, nous quittons le système solaire.",
+				"en": "Spock: \"Captain Kirk, we are leaving the solar system.",
+				"es": "Spock: \"Capitán Kirk, estamos saliendo del sistema solar\"."
+			},
+			"indice": {
+				"fr": "A la fin de cette année, Gerard Oury sort \"La Grande Vadrouille\".",
+				"en": "At the end of this year Gerard Oury's \"La Grande Vadrouille\" was released.",
+				"es": "A finales de ese año, se proyecta la película La gran juerga de Gerard Oury."
+			},
+			"difficulte": "facile",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "27.01.1967",
+				"en": "01.27.1967",
+				"es": "27.01.1967"
+			},
+			"evenement": {
+				"fr": "Un stylo : \"J'ai servi à signer le traité de paix sur l'espace.",
+				"en": "A pen: \"i was used to sign the outer space peace treaty.",
+				"es": "Una pluma estilográfica: \"Yo serví para firmar el tratado de paz para el espacio\"."
+			},
+			"indice": {
+				"fr": "Le même jour, 3 astronautes trouvent la mort dans l'incendie d'Apollo 1.",
+				"en": "On the same day, 3 astronauts perished in the Apollo 1 fire.",
+				"es": "Ese mismo día, 3 astronautas fallecen en el incendio del Apollo 1."
+			},
+			"difficulte": "moyen",
+			"categorie": 12
+		},
+		{
+			"date": {
+				"fr": "18.10.1967",
+				"en": "10.18.1967",
+				"es": "18.10.1967"
+			},
+			"evenement": {
+				"fr": "Venera 4 : \"Transfert de données depuis Vénus vers la Terre en cours…",
+				"en": "Venera 4: \"Data transfer from Venus to Earth in progress…",
+				"es": "Venera 4: \"Enviando datos desde Venus a la Tierra…\"."
+			},
+			"indice": {
+				"fr": "Le même mois, Che Guevara est capturé et abattu.",
+				"en": "In the same month, Che Guevara was captured and killed.",
+				"es": "Ese mismo mes, el Che Guevara es capturado y abatido."
+			},
+			"difficulte": "difficile",
+			"categorie": 2
+		},
+		{
+			"date": {
+				"fr": "02.04.1968",
+				"en": "04.02.1968",
+				"es": "02.04.1968"
+			},
+			"evenement": {
+				"fr": "Stanley Kubrick : \"J'ai créé 2001, l'Odyssée de l'espace.",
+				"en": "Stanley Kubrick: \"I created '2001, A Space Odyssey'.",
+				"es": "Stanley Kubrick: \"Soy el autor de 2001: Una odisea del espacio\"."
+			},
+			"indice": {
+				"fr": "Sortie de la BD \"Astérix aux jeux Olympiques\".",
+				"en": "The comic book \"Astérix at the Olympic Games\" was published.",
+				"es": "Sale al mercado el cómic de Astérix en los Juegos Olímpicos."
+			},
+			"difficulte": "facile",
+			"categorie": 20,
+			"photo": "photos/58.jpg"
+		},
+		{
+			"date": {
+				"fr": "09.04.1968",
+				"en": "04.09.1968",
+				"es": "09.04.1968"
+			},
+			"evenement": {
+				"fr": "Véronique : \"J'inaugure Kourou.",
+				"en": "Veronica: \"I inaugurated Kourou.",
+				"es": "Véronique: \"Inauguro el Puerto Espacial de Kourou\"."
+			},
+			"indice": {
+				"fr": "A cette époque, il n'y a que 2 chaînes de télévision en France.",
+				"en": "At this time, France has only 2 TV channels.",
+				"es": "En esta época, solo existen 2 canales de televisión en Francia."
+			},
+			"difficulte": "moyen",
+			"categorie": 1
+		},
+		{
+			"date": {
+				"fr": "21.07.1969",
+				"en": "07.21.1969",
+				"es": "21.07.1969"
+			},
+			"evenement": {
+				"fr": "Neil Armstrong : \"Un petit pas pour l'Homme…",
+				"en": "Neil Armstrong: \"One small step for man…",
+				"es": "Neil Armstrong: \"Un pequeño paso para el hombre…"
+			},
+			"indice": {
+				"fr": "Quelques semaines plus tard a lieu le festival de Woodstock.",
+				"en": "The Woodstock festival took place a few weeks later.",
+				"es": "Algunas semanas más tarde, se celebra el festival de Woodstock."
+			},
+			"difficulte": "facile",
+			"categorie": 23,
+			"video": "videos/60.ogv"
+		},
+		{
+			"date": {
+				"fr": "17.11.1970",
+				"en": "11.17.1970",
+				"es": "17.11.1970"
+			},
+			"evenement": {
+				"fr": "Lunokhod 1 : \"Je suis le 1er rover téléguidé à la surface de la Lune.",
+				"en": "Lunokhod 1: \"I was the first remote controlled rover on the surface of the Moon.",
+				"es": "Lunokhod 1: \"Soy el primer robot explorador teledirigido en circular por la Luna\"."
+			},
+			"indice": {
+				"fr": "La même année, le Général de Gaulle meurt.",
+				"en": "General de Gaulle died that same year.",
+				"es": "Ese mismo año, fallece el general De Gaulle."
+			},
+			"difficulte": "difficile",
+			"categorie": 6
+		},
+		{
+			"date": {
+				"fr": "19.04.1971",
+				"en": "04.19.1971",
+				"es": "19.04.1971"
+			},
+			"evenement": {
+				"fr": "Saliout 1 : \"Je suis la 1ère station spatiale habitée.",
+				"en": "Saliout1: \"I was the first inhabited space station.",
+				"es": "Saliut 1: \"Soy la primera estación espacial habitada\"."
+			},
+			"indice": {
+				"fr": "Jour de naissance de l'humoriste Gad Elmaleh.",
+				"en": "Birth of the comedian Gad Elmaleh.",
+				"es": "Día del nacimiento del humorista francés Gad Elmaleh."
+			},
+			"difficulte": "facile",
+			"categorie": 16
+		},
+		{
+			"date": {
+				"fr": "31.07.1971",
+				"en": "07.31.1971",
+				"es": "31.07.1971"
+			},
+			"evenement": {
+				"fr": "David Scott : \"Je pilote une Jeep sur la Lune.",
+				"en": "David Scott: \"I drove a Jeep on the Moon.",
+				"es": "David Scott: \"Conduzco un todoterreno por la Luna\"."
+			},
+			"indice": {
+				"fr": "Encore membre des Jackson Five, Michael débute sa carrière solo à 12 ans.",
+				"en": "Still a member of the Jackson Five, Michael began his solo career at 12 years old.",
+				"es": "Siendo aún miembro de los Jackson Five, Michael debuta con solo 12 años."
+			},
+			"difficulte": "moyen",
+			"categorie": 10,
+			"photo": "photos/63.jpg"
+		},
+		{
+			"date": {
+				"fr": "17.07.1975",
+				"en": "07.17.1975",
+				"es": "17.07.1975"
+			},
+			"evenement": {
+				"fr": "Apollo : \"Je me suis connecté à Soyouz dans l'espace.",
+				"en": "Apollo: \"I connected to Soyouz in space.",
+				"es": "Apollo: \"Me acoplé a la nave Soyuz en el espacio\"."
+			},
+			"indice": {
+				"fr": "Fin de la guerre du Viêt Nam.",
+				"en": "End of the War in Vietnam",
+				"es": "Fin de la Guerra de Vietnam."
+			},
+			"difficulte": "moyen",
+			"categorie": 9
+		},
+		{
+			"date": {
+				"fr": "31.05.1975",
+				"en": "05.31.1975",
+				"es": "31.05.1975"
+			},
+			"evenement": {
+				"fr": "Roy Gibson : \"Je suis à la tête de l'ESA à sa création.",
+				"en": "Roy Gibson: \"I was the first Director General of the ESA.",
+				"es": "Roy Gibson: \"Soy el director de la ESA en el momento de su creación\"."
+			},
+			"indice": {
+				"fr": "Bill Gates et Paul Allen créent la société Microsoft.",
+				"en": "Bill Gates and Paul Allen created Microsoft.",
+				"es": "Bill Gates y Paul Allen crean la empresa Microsoft."
+			},
+			"difficulte": "difficile",
+			"categorie": 12
+		},
+		{
+			"date": {
+				"fr": "20.07.1976",
+				"en": "07.20.1976",
+				"es": "20.07.1976"
+			},
+			"evenement": {
+				"fr": "Viking 1 : \"Je suis le 1er vaisseau à me poser sur Mars.",
+				"en": "Viking 1: \"I was the first vessel to land on Mars.",
+				"es": "Viking 1: \"Soy la primera nave que aterriza en Marte\"."
+			},
+			"indice": {
+				"fr": "Les vols commerciaux du Concorde débutent.",
+				"en": "Concord commercial flights begin.",
+				"es": "Comienzan los vuelos comerciales del Concorde."
+			},
+			"difficulte": "moyen",
+			"categorie": 13
+		},
+		{
+			"date": {
+				"fr": "1977",
+				"en": "05.25.1977",
+				"es": "1977"
+			},
+			"evenement": {
+				"fr": "Georges Lucas : \"Sortie de mon 1er film de la saga Star Wars.",
+				"en": "Georges Lucas: \"My 1st Star Wars filmwas released.",
+				"es": "Georges Lucas: \"Se estrena mi primera película de la saga Star Wars\"."
+			},
+			"indice": {
+				"fr": "Harrison Ford interprête Han Solo a 35 ans.",
+				"en": "At 35 years old, Harrison Ford plays Han Solo.",
+				"es": "Harrison Ford interpreta el papel de Han Solo a los 35 años."
+			},
+			"difficulte": "facile",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "24.12.1979",
+				"en": "12.24.1979",
+				"es": "24.12.1979"
+			},
+			"evenement": {
+				"fr": "V. Giscard d'Estaing : \"Ce 1er lancement d'Ariane est une réussite.",
+				"en": "V. Giscard d'Estaing: \"Ariane's maiden flightwas a success.",
+				"es": "V. Giscard d'Estaing: \"El primer lanzamiento de Ariane es todo un éxito\"."
+			},
+			"indice": {
+				"fr": "Margaret Thatcher est Premier ministre du Royaume-Uni.",
+				"en": "Margaret Thatcher is Prime Minister of the United Kingdom.",
+				"es": "Margaret Thatcher es primera ministra del Reino Unido."
+			},
+			"difficulte": "difficile",
+			"categorie": 1,
+			"photo": "photos/68.jpg"
+		},
+		{
+			"date": {
+				"fr": "12.04.1981",
+				"en": "04.12.1981",
+				"es": "12.04.1981"
+			},
+			"evenement": {
+				"fr": "Jimmy Carter : \"Ce 1er vol de la navette américaine est un succès.",
+				"en": "Jimmy Carter: \"The 1st flight of the American shuttle was a success.",
+				"es": "Jimmy Carter: \"El primer vuelo del transbordador americano es todo un éxito\"."
+			},
+			"indice": {
+				"fr": "Quelques jours plus tard, François Mitterrand est élu Président de la république.",
+				"en": "A few days later, François Mitterrand was elected President of the Republic.",
+				"es": "Algunos días más tarde, François Mitterrand es elegido presidente de la República francesa."
+			},
+			"difficulte": "facile",
+			"categorie": 7,
+			"photo": "photos/69.jpg"
+		},
+		{
+			"date": {
+				"fr": "25.06.1982",
+				"en": "06.25.1982",
+				"es": "25.06.1982"
+			},
+			"evenement": {
+				"fr": "Jean-Loup Chrétien : \"Je suis le 1er Français dans l'espace.",
+				"en": "Jean-Loup Chrétien: \"I was the first Frenchman in space.",
+				"es": "Jean-Loup Chrétien: ¡Soy el primer francés en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "Derniers passages télévisés du héros pour enfants Casimir sur TF1.",
+				"en": "The Mysterious Cities of Gold\" series was made.",
+				"es": "Ese mismo año, Felipe González asume como Presidente del Gobierno español"
+			},
+			"difficulte": "moyen",
+			"categorie": 23
+		},
+		{
+			"date": {
+				"fr": "01.12.1982",
+				"en": "12.01.1982",
+				"es": "01.12.1982"
+			},
+			"evenement": {
+				"fr": "E.T. : \"E.T. téléphone maison.",
+				"en": "E.T.: \"E.T. phone home.",
+				"es": "E.T. : \"E.T., mi casa teléfono\"."
+			},
+			"indice": {
+				"fr": "Année de naissance de Tony Parker et Jennifer.",
+				"en": "Birth of Tony Parker and Jennifer.",
+				"es": "Año del nacimiento del jugador de la NBA Tony Parker y la cantante francesa Jennifer."
+			},
+			"difficulte": "facile",
+			"categorie": 8
+		},
+		{
+			"date": {
+				"fr": "07.02.1984",
+				"en": "02.07.1984",
+				"es": "07.02.1984"
+			},
+			"evenement": {
+				"fr": "Bruce McCandless : \"Je teste le fauteuil spatial.",
+				"en": "One of NASA's Boeing 717: \"I made the first ESA Zero-G flight.",
+				"es": "Bruce McCandless: \"Pruebo la Unidad de Maniobra Tripulada\"."
+			},
+			"indice": {
+				"fr": "Lancement de la chaîne Canal + la même année.",
+				"en": "The TV channel Canal + began broadcasting in the same year.",
+				"es": "Lanzamiento del canal de televisión Canal + ese mismo año."
+			},
+			"difficulte": "moyen",
+			"categorie": 21,
+			"photo": "photos/72.jpg"
+		},
+		{
+			"date": {
+				"fr": "13.12.1984",
+				"en": "12.13.1984",
+				"es": "13.12.1984"
+			},
+			"evenement": {
+				"fr": "Un Boeing 717 de la NASA : \"Je fais le 1er vol parabolique de l'ESA.",
+				"en": "Event: 1st parabolic flight.",
+				"es": "Un Boeing 717 de la NASA: \"Yo realizó el primer vuelo parabólico de la ESA\"."
+			},
+			"indice": {
+				"fr": "Sortie au Cinéma de \"SOS Fantômes\" en France.",
+				"en": "Ghostbusters\" released in French cinemas.",
+				"es": "Se proyecta en las salas de cine francesas Cazafantasmas."
+			},
+			"difficulte": "moyen",
+			"categorie": 3,
+			"photo": "photos/73.jpg"
+		},
+		{
+			"date": {
+				"fr": "28.01.1986",
+				"en": "01.28.1986",
+				"es": "28.01.1986"
+			},
+			"evenement": {
+				"fr": "Ronald Reagan : Challenger vient d'exploser après le décollage.",
+				"en": "Ronald Reagan: \"Challenger has just exploded after takeoff.",
+				"es": "Ronald Reagan: El Challenger acaba de explotar poco después de despegar."
+			},
+			"indice": {
+				"fr": "Le même mois, Daniel Balavoine décède sur le Paris-Dakar.",
+				"en": "That same month, Daniel Balavoine died on the Paris-Dakar route.",
+				"es": "Ese mismo mes, fallece el cantante francés Daniel Balavoine en el rally París-Dakar."
+			},
+			"difficulte": "moyen",
+			"categorie": 7
+		},
+		{
+			"date": {
+				"fr": "19.02.1986",
+				"en": "02.19.1986",
+				"es": "19.02.1986"
+			},
+			"evenement": {
+				"fr": "M. Gorbatchev : \"Le 1er élément de la station Mir vient de décoller.",
+				"en": "M. Gorbatchev: \"The 1st element of the Mir station has just taken off.",
+				"es": "M. Gorbachov: \"Acaba de despegar el primer elemento de la estación Mir\"."
+			},
+			"indice": {
+				"fr": "Mir sera en service 15 ans puis détruite volontairement en 2001.",
+				"en": "Mir was to be operated for 15 years and then intentionally destroyed in 2001.",
+				"es": "La estación espacial Mir estará en servicio 15 años antes de ser destruida deliberadamente en el año 2001."
+			},
+			"difficulte": "facile",
+			"categorie": 16
+		},
+		{
+			"date": {
+				"fr": "21.02.1986",
+				"en": "02.21.1986",
+				"es": "21.02.1986"
+			},
+			"evenement": {
+				"fr": "F. Mitterrand : \"La France vient de lancer le satellite Spot-1.",
+				"en": "F. Mitterrand: \"France launched the first Spot-1 satellite.",
+				"es": "F. Mitterrand: \"Francia acaba de lanzar el primer satélite Spot-1\"."
+			},
+			"indice": {
+				"fr": "Spot observera les effets de l'accident de Tchernobyl quelques semaines plus tard.",
+				"en": "Spot observed the effects of the Chernobyl disaster a few weeks later.",
+				"es": "El satélite Spot observará los efectos de la catástrofe de Chernóbil unas semanas después de ocurrir."
+			},
+			"difficulte": "difficile",
+			"categorie": 15
+		},
+		{
+			"date": {
+				"fr": "15.11.1988",
+				"en": "11.15.1988",
+				"es": "15.11.1988"
+			},
+			"evenement": {
+				"fr": "La navette spatiale soviétique : \"Je m'envole !",
+				"en": "The Soviet space rocket: \"I took off!",
+				"es": "Estación Espacial Internacional: \"Mi primer módulo entra en órbita\"."
+			},
+			"indice": {
+				"fr": "L'ONU crée le GIEC chargé de faire une synthèse des études sur le changement climatique.",
+				"en": "The UNO created the IPCC responsible for providing a synthesis report of studies on climate change.",
+				"es": "La ONU crea el grupo intergubernamental de expertos encargado de analizar los estudios sobre el cambio climático."
+			},
+			"difficulte": "difficile",
+			"categorie": 7
+		},
+		{
+			"date": {
+				"fr": "24.04.1990",
+				"en": "04.24.1990",
+				"es": "24.04.1990"
+			},
+			"evenement": {
+				"fr": "Le télecope Hubble : \"Ma mission commence maintenant.",
+				"en": "The Hubble telescope: \"My mission begins now.",
+				"es": "El telescopio Hubble: \"Mi misión empieza ahora\"."
+			},
+			"indice": {
+				"fr": "La même année Renault lance la voiture Clio.",
+				"en": "Renault produced the Clio in the same year.",
+				"es": "Ese mismo año, Renault lanza su modelo de coche Clio."
+			},
+			"difficulte": "facile",
+			"categorie": 4,
+			"photo": "photos/78.jpg"
+		},
+		{
+			"date": {
+				"fr": "02.12.1990",
+				"en": "12.02.1990",
+				"es": "02.12.1990"
+			},
+			"evenement": {
+				"fr": "Toyohiro Akiyama : \"Je suis le 1er journaliste dans l'espace.",
+				"en": "Toyohiro Akiyama: \"I was the first journalist in space.",
+				"es": "Toyohiro Akiyama: ¡Soy el primer periodista en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "29 ans après Youri Gagarine.",
+				"en": "29 years after Youri Gagarine.",
+				"es": "29 años después que Yuri Gagarin."
+			},
+			"difficulte": "moyen",
+			"categorie": 23
+		},
+		{
+			"date": {
+				"fr": "1994",
+				"en": "1994",
+				"es": "1994"
+			},
+			"evenement": {
+				"fr": "La voix du GPS : \"Faites demi-tour dès que possible.",
+				"en": "The Satnav voice: \"Turn round at the next opportunity.",
+				"es": "La voz del GPS: \"Cuando pueda, dé media vuelta\"."
+			},
+			"indice": {
+				"fr": "Inauguration du tunnel sous la Manche la même année.",
+				"en": "The Channel Tunnel was inaugurated the same year.",
+				"es": "Inauguración del túnel del canal de la Mancha ese mismo año."
+			},
+			"difficulte": "facile",
+			"categorie": 15
+		},
+		{
+			"date": {
+				"fr": "22.03.1995",
+				"en": "03.22.1995",
+				"es": "22.03.1995"
+			},
+			"evenement": {
+				"fr": "Valeri Poliakov : \"Je suis de retour du plus long séjour spatial.",
+				"en": "Valeri Poliakov: \"I havereturned from the longest stay in space.",
+				"es": "Valeri Poliakov: \"Regreso después de batir el récord de permanencia en el espacio\"."
+			},
+			"indice": {
+				"fr": "Dans quelques jours, Cap Sciences ouvre au public à Bordeaux.",
+				"en": "A few days later, Cap Sciences opened to the public in Bordeaux.",
+				"es": "Unos días más tarde, Cap Sciences abre las puertas al público en Burdeos."
+			},
+			"difficulte": "moyen",
+			"categorie": 23
+		},
+		{
+			"date": {
+				"fr": "06.10.1995",
+				"en": "10.06.1995",
+				"es": "06.10.1995"
+			},
+			"evenement": {
+				"fr": "Michel Mayor : \"J'ai découvert la 1ère exoplanète.",
+				"en": "Michel Mayor: \"I discovered the first exoplanet.",
+				"es": "Michel Mayor: \"He descubierto el primer exoplaneta\"."
+			},
+			"indice": {
+				"fr": "Les premières Playstation sortent en Europe.",
+				"en": "The first Playstations were available in Europe.",
+				"es": "Salen al mercado europeo las primeras videoconsolas Playstation."
+			},
+			"difficulte": "difficile",
+			"categorie": 22,
+			"photo": "photos/82.jpg"
+		},
+		{
+			"date": {
+				"fr": "17.08.1996",
+				"en": "08.17.1996",
+				"es": "17.08.1996"
+			},
+			"evenement": {
+				"fr": "Claudie Haigneré : \"Je suis la 1ère Française à aller dans l'espace.",
+				"en": "Claudie Haigneré: \"I was the first Frenchwoman to fly to space.",
+				"es": "Claudie Haigneré: ¡Soy la primera mujer francesa en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "Toy Story 1\" sort au cinéma en France en mars de cette année.",
+				"en": "Toy Story 1\" was released in French cinemas in March that year.",
+				"es": "Se proyecta en las salas de cine francesas la película Toy Story en marzo de este mismo año."
+			},
+			"difficulte": "facile",
+			"categorie": 23
+		},
+		{
+			"date": {
+				"fr": "04.07.1997",
+				"en": "07.04.1997",
+				"es": "04.07.1997"
+			},
+			"evenement": {
+				"fr": "Rocky : \"Je touche le sol martien !",
+				"en": "Rocky: \"I touched Martian soil!",
+				"es": "Rocky: \"Toco el suelo de Marte\"."
+			},
+			"indice": {
+				"fr": "Cela fait une semaine que la Cité de l'Espace est ouverte à Toulouse.",
+				"en": "The Cité de l'Espace in Toulouse had been open for a week.",
+				"es": "Una semana antes, se inauguraba en Toulouse la Cité de l'espace."
+			},
+			"difficulte": "moyen",
+			"categorie": 13,
+			"video": "videos/84.ogv"
+		},
+		{
+			"date": {
+				"fr": "30.10.1997",
+				"en": "10.30.1997",
+				"es": "30.10.1997"
+			},
+			"evenement": {
+				"fr": "JM Luton : \"Nous lançons la 5ème génération de fusée Ariane.",
+				"en": "J. M. Luton: \"We launched the fifth-generation Ariane rocket.",
+				"es": "JM Luton: \"Lanzamos la 5ª generación de cohetes Ariane\"."
+			},
+			"indice": {
+				"fr": "Sortie du film \"Titanic\" aux Etats-Unis.",
+				"en": "Titanic\" hit the box offices in the United States.",
+				"es": "Se proyecta la película Titanic en las salas estadounidenses."
+			},
+			"difficulte": "moyen",
+			"categorie": 1
+		},
+		{
+			"date": {
+				"fr": "20.11.1998",
+				"en": "11.20.1998",
+				"es": "20.11.1998"
+			},
+			"evenement": {
+				"fr": "Station Spatiale Internationale : \"Mon 1er module est en orbite.",
+				"en": "International Space Station: \"My first module is in orbit.",
+				"es": "Estación Espacial Internacional: \"Mi primer módulo entra en órbita\"."
+			},
+			"indice": {
+				"fr": "L'équipe de France de football devient championne du monde.",
+				"en": "The French football team became World Champions.",
+				"es": "La selección de fútbol francesa gana la Copa del Mundo."
+			},
+			"difficulte": "facile",
+			"categorie": 16
+		},
+		{
+			"date": {
+				"fr": "23.03.2001",
+				"en": "03.23.2001",
+				"es": "23.03.2001"
+			},
+			"evenement": {
+				"fr": "Michel Tognini : \"Mir est détruite… C’est la fin d'une époque.",
+				"en": "Michel Tognini: \"Mir has been destroyed…It is the end of an era.",
+				"es": "Michel Tognini: \"Se destruye la Mir… Es el fin de una época\"."
+			},
+			"indice": {
+				"fr": "Une vague d'attentats terroristes déferle sur les Etats-Unis.",
+				"en": "A wave of terrorist attacks hit the United States.",
+				"es": "Una ola de atentados terroristas asola los Estados Unidos."
+			},
+			"difficulte": "moyen",
+			"categorie": 16
+		},
+		{
+			"date": {
+				"fr": "28.04.2001",
+				"en": "04.28.2001",
+				"es": "28.04.2001"
+			},
+			"evenement": {
+				"fr": "Denis Tito : \"Je suis le 1er touriste de l'espace.",
+				"en": "Denis Tito: \"I was the first space tourist.",
+				"es": "Denis Tito: ¡Soy el primer turista espacial!\"."
+			},
+			"indice": {
+				"fr": "Un célèbre film \"l'Odyssée de l'espace\" nous avait transporté dans cette année.",
+				"en": "A famous film called \"….a Space Odyssey\" transported us into this year.",
+				"es": "La famosa película 2001: Una odisea del espacio nos asombra este mismo año."
+			},
+			"difficulte": "facile",
+			"categorie": 23
+		},
+		{
+			"date": {
+				"fr": "01.02.2003",
+				"en": "02.01.2003",
+				"es": "01.02.2003"
+			},
+			"evenement": {
+				"fr": "Georges W. Bush : \"L'explosion de Columbia est une tragédie.",
+				"en": "Georges W. Bush: \"The Columbia explosion is a tragedy.",
+				"es": "Georges W. Bush: \"La explosión del Columbia es una tragedia\"."
+			},
+			"indice": {
+				"fr": "Renaud et Axelle Red sont récompensés aux Victoires de la musique pour Manhattan-Kaboul.",
+				"en": "Renaud and Axelle Red are given awards at the \"Victoires de la musique\" for their song \"Manhattan-Kaboul\".",
+				"es": "Renaud Séchan y Axelle Red son premiados en la gala de los Victoires de la música por la canción Manhattan-Kaboul."
+			},
+			"difficulte": "difficile",
+			"categorie": 7,
+			"photo": "photos/89.jpg"
+		},
+		{
+			"date": {
+				"fr": "15.10.2003",
+				"en": "10.15.2003",
+				"es": "15.10.2003"
+			},
+			"evenement": {
+				"fr": "Yang Liwei : \"Je suis le 1er Chinois à aller dans l'espace.",
+				"en": "Yang Liwei: \"I was the first Chinese man in space.",
+				"es": "Yang Liwei: ¡Soy el primer chino en ir al espacio!\"."
+			},
+			"indice": {
+				"fr": "La canicule fait cette année plusieurs milliers de morts en Europe.",
+				"en": "The heatwave in Europe claimed thousands of lives.",
+				"es": "Este año, una ola de calor se cobra miles de víctimas en Europa."
+			},
+			"difficulte": "moyen",
+			"categorie": 23,
+			"photo": "photos/90.jpg"
+		},
+		{
+			"date": {
+				"fr": "03.01.2004",
+				"en": "01.03.2004",
+				"es": "03.01.2004"
+			},
+			"evenement": {
+				"fr": "Le rover Spirit : \"Je me pose sur Mars.",
+				"en": "The Spirit rover : \"I landed on Mars.",
+				"es": "El robot explorador Spirit: \"Aterrizo en Marte\"."
+			},
+			"indice": {
+				"fr": "L'Union Européenne accueille 10 nouveaux membres la même année.",
+				"en": "10 new Member States joined the European Union.",
+				"es": "La Unión Europea admite a 10 nuevos miembros este mismo año."
+			},
+			"difficulte": "difficile",
+			"categorie": 10,
+			"photo": "photos/91.jpg"
+		},
+		{
+			"date": {
+				"fr": "24.01.2004",
+				"en": "01.24.2004",
+				"es": "24.01.2004"
+			},
+			"evenement": {
+				"fr": "Le rover Opportunity : \"A mon tour de me poser sur Mars.",
+				"en": "The Opportunity rover: \"My turn to land on Mars.",
+				"es": "El robot explorador Opportunity: \"Ahora me toca a mí andar por Marte\"."
+			},
+			"indice": {
+				"fr": "Quelques jours après Spirit !",
+				"en": "A few days after Spirit!",
+				"es": "¡Unos días después del lanzamiento de la sonda Spirit!"
+			},
+			"difficulte": "difficile",
+			"categorie": 10
+		},
+		{
+			"date": {
+				"fr": "21.06.2004",
+				"en": "06.21.2004",
+				"es": "21.06.2004"
+			},
+			"evenement": {
+				"fr": "SpaceShipOne : \"Je suis le 1er avion privé a atteindre l'espace.",
+				"en": "SpaceShipOne : \"I completed the first private manned spaceflight.",
+				"es": "SpaceShipOne: \"Soy el primer avión privado en alcanzar la frontera del espacio\"."
+			},
+			"indice": {
+				"fr": "Lancement du réseau social Facebook aux Etats-Unis.",
+				"en": "The social network Facebook came online in the United States.",
+				"es": "Lanzamiento de la red social Facebook en Estados Unidos."
+			},
+			"difficulte": "facile",
+			"categorie": 3
+		},
+		{
+			"date": {
+				"fr": "14.01.2005",
+				"en": "01.14.2005",
+				"es": "14.01.2005"
+			},
+			"evenement": {
+				"fr": "L’atterrisseur Huygens : \"Je me pose sur Titan.",
+				"en": "The Huygens lander: \"I landed on Titan.",
+				"es": "La sonda Huygens: \"Aterrizo en Titán\"."
+			},
+			"indice": {
+				"fr": "Il y a un nouveau Pape cette année là.",
+				"en": "A new Pope was elected.",
+				"es": "Este mismo año, accede al cargo un nuevo Papa."
+			},
+			"difficulte": "difficile",
+			"categorie": 13
+		},
+		{
+			"date": {
+				"fr": "24.08.2006",
+				"en": "08.24.2006",
+				"es": "24.08.2006"
+			},
+			"evenement": {
+				"fr": "L'UAI : \"Pluton n'est plus une planète comme les autres.",
+				"en": "The IAU: \"Pluto is different from the other planets.",
+				"es": "La UAI: \"Plutón ya no es un planeta como los demás\"."
+			},
+			"indice": {
+				"fr": "L'Age de Glace 2\" fait rire sur les écrans de cinéma.",
+				"en": "Ice Age 2\" brought laughter to cinemas.",
+				"es": "Ice Age 2 nos hace desternillar de risa en las pantallas de cine."
+			},
+			"difficulte": "facile",
+			"categorie": 17
+		},
+		{
+			"date": {
+				"fr": "29.05.2009",
+				"en": "05.29.2009",
+				"es": "29.05.2009"
+			},
+			"evenement": {
+				"fr": "L'ISS : \"Ils sont 6 à travailler dans l'espace !",
+				"en": "The ISS: \"There are 6 of them working in space!",
+				"es": "La ISS: \"¡6 personas trabajan en el espacio!\"."
+			},
+			"indice": {
+				"fr": "Sortie du film \"Avatar\" à la fin de cette année.",
+				"en": "Avatar\" was released at the end of this year.",
+				"es": "Se proyecta la película Avatar a finales de este año."
+			},
+			"difficulte": "difficile",
+			"categorie": 16,
+			"video": "videos/96.ogv"
+		},
+		{
+			"date": {
+				"fr": "08.07.2011",
+				"en": "07.08.2011",
+				"es": "08.07.2011"
+			},
+			"evenement": {
+				"fr": "Barack Obama : \"Atlantis est la dernière navette spatiale à décoller.",
+				"en": "Barack Obama: \"Atlantis is the last space shuttle to take off.",
+				"es": "Barack Obama: \"Atlantis es el último transbordador espacial en despegar\"."
+			},
+			"indice": {
+				"fr": "Parution du dernier volet d'Harry Potter.",
+				"en": "The last part of Harry Potter was published.",
+				"es": "Aparece la última entrega de Harry Potter."
+			},
+			"difficulte": "difficile",
+			"categorie": 7,
+			"photo": "photos/97.jpg"
+		},
+		{
+			"date": {
+				"fr": "29.09.2011",
+				"en": "09.29.2011",
+				"es": "29.09.2011"
+			},
+			"evenement": {
+				"fr": "Tiangong 1 : \"Je suis la 1ère station spatiale chinoise en orbite !",
+				"en": "Tiangong 1: \"I am the first Chinese space station to reach orbit!",
+				"es": "Tiangong 1: \"¡Soy la primera estación espacial china en órbita!\"."
+			},
+			"indice": {
+				"fr": "3ème année du premier mandat d'Obama.",
+				"en": "3rd year of Obama's first mandate.",
+				"es": "Tercer año del primer mandato de Obama."
+			},
+			"difficulte": "moyen",
+			"categorie": 16,
+			"photo": "photos/98.jpg"
+		},
+		{
+			"date": {
+				"fr": "06.08.2012",
+				"en": "10.06.2012",
+				"es": "06.08.2012"
+			},
+			"evenement": {
+				"fr": "Curiosity : \"A moi l'exploration martienne.",
+				"en": "Curiosity: \"Off to explore Mars!",
+				"es": "Curiosity: \"La exploración de Marte es cosa mía\"."
+			},
+			"indice": {
+				"fr": "Felix Baumgartner réalise un saut en chute libre à 39 km d'altitude la même année.",
+				"en": "Felix Baumgartner made a successful sky dive from analtitude of 39 km.",
+				"es": "Ese mismo año, Felix Baumgartner realiza un salto en caída libre desde 39 km de altitud."
+			},
+			"difficulte": "facile",
+			"categorie": 10,
+			"photo": "photos/99.jpg"
+		},
+		{
+			"date": {
+				"fr": "25.08.2012",
+				"en": "08.25.2012",
+				"es": "25.08.2012"
+			},
+			"evenement": {
+				"fr": "Voyager 1 : \"Et si je sortais du système solaire ?",
+				"en": "Voyager 1: \"And what if I left the solar system?",
+				"es": "Voyager 1: \"Adiós al sistema solar\"."
+			},
+			"indice": {
+				"fr": "Ce même jour, décès de Neil Armstrong.",
+				"en": "Death of Neil Armstrong.",
+				"es": "Ese mismo día, fallece el ex astronauta Neil Armstrong."
+			},
+			"difficulte": "difficile",
+			"categorie": 2
+		},
+		{
+			"date": {
+				"fr": "15.03.2013",
+				"en": "03.15.2013",
+				"es": "15.03.2013"
+			},
+			"evenement": {
+				"fr": "John Bougeotte : \"J'ai vécu 22 secondes d'impesanteur.",
+				"en": "John Bougeotte: \"I experienced 22 seconds of weightlessness!",
+				"es": "John Bougeotte: \"He experimentado la ingravidez durante 22 segundos\"."
+			},
+			"indice": {
+				"fr": "En Europe, premier vol Zero-G pour le grand public, décollant de Bordeaux.",
+				"en": "In Europe, the first Zero-G flight for the general public takes off from Bordeaux.",
+				"es": "En Europa, despega de Burdeos el primer vuelo de gravedad cero abierto al público en general."
+			},
+			"difficulte": "moyen",
+			"categorie": 3,
+			"photo": "photos/101.jpg"
+		},
+		{
+			"date": {
+				"fr": "23.10.2013",
+				"en": "10.23.2013",
+				"es": "23.10.2013"
+			},
+			"evenement": {
+				"fr": "Sandra Bullock : \"Allez voir Gravity !",
+				"en": "Sandra Bullock: \"Go see Gravity!",
+				"es": "Sandra Bullock: \"¡Tenéis que ver Gravity!\"."
+			},
+			"indice": {
+				"fr": "Ou les Schtroumpfs 2 !",
+				"en": "Or the \"Smurfs 2\" !",
+				"es": "¡O Los pitufos 2!"
+			},
+			"difficulte": "facile",
+			"categorie": 20
+		},
+		{
+			"date": {
+				"fr": "14.12.2013",
+				"en": "12.14.2013",
+				"es": "14.12.2013"
+			},
+			"evenement": {
+				"fr": "La Lune : \"Et maintenant c'est un rover chinois qui m'examine.",
+				"en": "The Moon: \"Now i'm being examined by a Chinese rover.",
+				"es": "La Luna: \"Ahora es un robot chino el que me examina\"."
+			},
+			"indice": {
+				"fr": "Quelques jours plus tôt mourait Nelson Mandela.",
+				"en": "Nelson Mandela died a few days earlier.",
+				"es": "Unos días antes, fallece Nelson Mandela."
+			},
+			"difficulte": "moyen",
+			"categorie": 6
+		},
+		{
+			"date": {
+				"fr": "20.01.2014",
+				"en": "01.20.2014",
+				"es": "20.01.2014"
+			},
+			"evenement": {
+				"fr": "Rosetta : \"Dur dur ce réveil après 10 ans de voyage.",
+				"en": "Rosetta: \"The wake up is not easy after a 10-year voyage.",
+				"es": "Rosetta: \"Qué difícil es despertarse después de 10 años de viaje\"."
+			},
+			"indice": {
+				"fr": "La même année, Rosetta larguera le robot Philae.",
+				"en": "Rosetta releases the robot Philae.",
+				"es": "Ese mismo año, la sonda Rosetta lanza el robot Philae."
+			},
+			"difficulte": "facile",
+			"categorie": 14
+		},
+		{
+			"date": {
+				"fr": "12.11.2014",
+				"en": "11.12.2014",
+				"es": "12.11.2014"
+			},
+			"evenement": {
+				"fr": "Philae : \"Vais-je réussir à me poser sur la comètè Tchouri ?",
+				"en": "Philae : \"Will I succeed in landing on the Churyumov comet?",
+				"es": "Philae \"¿Conseguiré posarme en el cometa Churiúmov?\"."
+			},
+			"indice": {
+				"fr": "Evénement le plus récent de ce jeu !",
+				"en": "The most recent event in this game!",
+				"es": "¡Éste es el acontecimiento más reciente de este juego!"
+			},
+			"difficulte": "facile",
+			"categorie": 14,
+			"photo": "photos/105.jpg"
+		}
+	],
+	"sons": {
+		"clic": "sons/clic.wav",
+		"joueur_arrive": "sons/joueur_arrive.mp3",
+		"carte_posee": "sons/carte_posee.mp3",
+		"bonne_reponse": "sons/bonne_reponse.wav",
+		"mauvaise_reponse": "sons/mauvaise_reponse.wav",
+		"minuteur": "sons/minuteur.wav",
+		"scores": "sons/scores.wav"
+	},
+	"interface": {
+		"facile": {
+			"fr": "Facile",
+			"en": "Easy",
+			"es": "Fácil"
+		},
+		"moyen": {
+			"fr": "Normal",
+			"en": "Normal",
+			"es": "Normal"
+		},
+		"difficile": {
+			"fr": "Difficile",
+			"en": "Hard",
+			"es": "Difícil"
+		},
+		"toucher_ecran": {
+			"fr": "Touchez l'écran pour jouer",
+			"en": "Touch the screen to play",
+			"es": "Tocad la pantalla para jugar"
+		},
+		"precedent": {
+			"fr": "Précédent",
+			"en": "Previous",
+			"es": "Anterior"
+		},
+		"commencer": {
+			"fr": "Commencer",
+			"en": "Start",
+			"es": "Empezar"
+		},
+		"joueur": {
+			"fr": "Joueur",
+			"en": "Player",
+			"es": "Jugador"
+		},
+		"point": {
+			"fr": "point",
+			"en": "point",
+			"es": "punto"
+		},
+		"points": {
+			"fr": "points",
+			"en": "points",
+			"es": "puntos"
+		},
+		"regle_titre": {
+			"fr": "Vous gagnerez :",
+			"en": "You will earn:",
+			"es": "Usted ganará:"
+		},
+		"regle_bien_placee": {
+			"fr": "3 points par réponse juste",
+			"en": "3 points per correct answer",
+			"es": "3 puntos por cada respuesta correcta"
+		},
+		"regle_indice": {
+			"fr": "2 points par réponse juste avec utilisation de l'indice",
+			"en": "2 points per correct answer if you use help",
+			"es": "2 puntos por cada respuesta correcta si se utiliza ayuda"
+		},
+		"regle_vote": {
+			"fr": "1 point par vote juste",
+			"en": "1 point for the correct vote",
+			"es": "1 punto por el voto correcto"
+		},
+		"passe": {
+			"fr": "Passé",
+			"en": "Past",
+			"es": "Pasado"
+		},
+		"futur": {
+			"fr": "Futur",
+			"en": "Future",
+			"es": "Futuro"
+		},
+		"question_vote": {
+			"fr": "La carte est-elle bien placée ?",
+			"en": "Is the card in the right place?",
+			"es": "¿Está bien colocada?"
+		},
+		"bien_placee": {
+			"fr": "Bien placée !",
+			"en": "Right place!",
+			"es": "¡Bien colocada!"
+		},
+		"mal_placee": {
+			"fr": "Mal placée…",
+			"en": "Wrong place…",
+			"es": "Mal colocada…"
+		},
+		"temps_ecoule": {
+			"fr": "Temps écoulé",
+			"en": "Time's up",
+			"es": "Se acabó el tiempo"
+		},
+		"scores": {
+			"fr": "Scores",
+			"en": "Scores",
+			"es": "Puntuaciones"
+		},
+		"rejouer": {
+			"fr": "Rejouer",
+			"en": "Play again",
+			"es": "Otra vez"
+		}
+	},
+	"charte": {
+		"couleurs": {
+			"texte": "#FFFFFF",
+			"succes": "#3CC46B",
+			"erreur": "#E5484D",
+			"fond": "#07142E",
+			"principale": "#2F7FE0",
+			"secondaire": "#132C57"
+		}
+	}
+}
