@@ -11,7 +11,8 @@ const OPTION := Vector2(210, 210)
 const NOM_DU_JEU := "Chronomania"
 ## Rayon du cadran animé de l'écran titre.
 const RAYON_CADRAN := 190.0
-## Sur l'écran titre, les langues défilent : durée de chacune et du fondu, en secondes.
+## Sur l'écran titre et l'écran des langues, les langues défilent : durée de chacune et du
+## fondu, en secondes.
 const DUREE_LANGUE := 4.0
 const FONDU_LANGUE := 0.4
 
@@ -24,6 +25,8 @@ var _cadran := Control.new()
 var _intitules: Array[Array] = []
 var _textes_titre: Array[Label] = []
 var _touchez: Array[Control] = []
+## « Précédent » de l'écran des langues : il défile dans les langues, avec un fondu.
+var _precedents_langue: Array[Control] = []
 var _chrono_langue := 0.0
 
 
@@ -49,9 +52,11 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
-	# Écran titre : les textes passent d'une langue à l'autre, avec un fondu.
+	# Écran titre et écran des langues (tant que le visiteur n'a pas choisi) : les textes
+	# passent d'une langue à l'autre, avec un fondu.
 	var opacite := 1.0
-	if _titre.visible and Localization.get_locales().size() > 1:
+	var defile := _titre.visible or _langue.visible
+	if defile and Localization.get_locales().size() > 1:
 		_chrono_langue += delta
 		if _chrono_langue >= DUREE_LANGUE:
 			_chrono_langue = 0.0
@@ -59,6 +64,8 @@ func _process(delta: float) -> void:
 		opacite = clampf(minf(_chrono_langue, DUREE_LANGUE - _chrono_langue) / FONDU_LANGUE, 0, 1)
 	for label: Label in _textes_titre:
 		label.modulate.a = opacite
+	for precedent: Control in _precedents_langue:
+		precedent.modulate.a = opacite
 	for touchez: Control in _touchez:
 		touchez.modulate.a = opacite * (0.6 + 0.4 * sin(Time.get_ticks_msec() / 300.0))
 	if _titre.visible:
@@ -209,6 +216,8 @@ func _creer_choix(ecran: Control, options: Array[Dictionary], retour: Callable) 
 		Textes.placer(precedent, rect)
 		precedent.pivot_offset = rect.size / 2.0
 		precedent.rotation = PI if haut else 0.0
+		if ecran == _langue:
+			_precedents_langue.append(precedent)
 		precedent.appuye.connect(
 			func() -> void:
 				_bruitage.jouer("clic")
