@@ -1,11 +1,12 @@
 class_name PlaceJoueur
 extends Control
-## Une place autour de la table, dans le cadre de l'ancien jeu. Tournée vers le bord où se
-## tient le joueur : tout ce qu'elle affiche se lit depuis sa place.
+## Une place autour de la table, tournée vers le bord où se tient le joueur : tout ce qu'elle
+## affiche se lit depuis sa place.
 ##
-## Libre : la pilule « rejoindre ». Prise : le cadre, avec le nom et le minuteur en haut, la
-## fenêtre noire (textes, boutons ? ✓ ✗, photo ou vidéo), la pioche à droite (là où arrive la
-## carte en main) et l'onglet des points en bas.
+## Libre : un grand « + » pour rejoindre. Prise : un panneau translucide avec, en haut, la
+## pastille du joueur (à sa couleur), son nom et ses points, puis la barre de temps ; dessous,
+## la fenêtre (textes, boutons ? ✓ ✗, photo ou vidéo) et, à droite, la pioche où arrive la
+## carte en main.
 
 signal rejoint(place: PlaceJoueur)
 signal indice_demande(place: PlaceJoueur)
@@ -13,18 +14,18 @@ signal a_vote(place: PlaceJoueur)
 
 enum Vote { AUCUN, VRAI, FAUX }
 
-## Taille du cadre d'origine.
 const TAILLE := Vector2(536, 394)
-## Centre de la carte en main, dans le repère de la place (zone quadrillée à droite).
-const CENTRE_CARTE := Vector2(406, 204)
-## Zones du cadre, relevées sur cadre_joueur.png.
-const NOM := Rect2(50, 58, 132, 36)
-const MINUTEUR := Rect2(236, 64, 240, 24)
-const POINTS := Rect2(272, 330, 156, 40)
-const FENETRE := Rect2(57, 101, 273, 215)
-const TEXTE := Rect2(68, 108, 251, 104)
-const BAS := Rect2(68, 218, 251, 92)
-const BARRES := 25
+## Centre de la carte en main, dans le repère de la place.
+const CENTRE_CARTE := Vector2(422, 237)
+const PANNEAU := Rect2(14, 26, 508, 342)
+const PASTILLE := Vector2(60, 72)
+const NOM := Rect2(94, 50, 250, 44)
+const POINTS := Rect2(360, 52, 146, 40)
+const MINUTEUR := Rect2(34, 104, 472, 8)
+const FENETRE := Rect2(34, 124, 290, 226)
+const TEXTE := Rect2(46, 132, 266, 118)
+const BAS := Rect2(46, 254, 266, 88)
+const BOUTON := 76.0
 
 var numero := 0
 var a_joueur := false
@@ -33,26 +34,19 @@ var vote := Vote.AUCUN
 var indice_utilise := false
 var partie_parfaite := true
 
-var _rejoindre := BoutonTactile.image(Interface.image("rejoindre"))
-var _halo := Interface.texture("contour_joueur_actif", Rect2(-82, -53, 700, 500))
-var _fond := Interface.texture("fond_cadre_joueur", Rect2(Vector2.ZERO, TAILLE))
-var _cadre := Interface.texture("cadre_joueur", Rect2(Vector2.ZERO, TAILLE))
-var _dos := TextureRect.new()
-var _reste := Interface.label_digital(44)
-var _nom := Interface.label_digital(28, HORIZONTAL_ALIGNMENT_LEFT)
-var _score := Interface.label_digital(30)
-var _texte := Interface.label_gras(20)
-var _bas := Interface.label_digital(54)
-var _indice := BoutonTactile.image(Interface.image("indice"))
-var _vrai := BoutonTactile.image(Interface.image("vote_vrai"), Interface.image("vote_vrai_choisi"))
-var _faux := BoutonTactile.image(Interface.image("vote_faux"), Interface.image("vote_faux_choisi"))
-## Cache le trait de la fenêtre quand les règles l'occupent en entier.
-var _fond_regles := ColorRect.new()
-## Minuteur, dessiné par-dessus le cadre.
-var _minuteur := Control.new()
-var _media_fond := ColorRect.new()
+var _rejoindre := BoutonTactile.symbole("plus", Color.WHITE)
+var _pioche := Control.new()
+var _reste := Style.titre(40)
+var _numero := Style.titre(24, HORIZONTAL_ALIGNMENT_CENTER, Color("#06101f"), 0)
+var _nom := Style.titre(26, HORIZONTAL_ALIGNMENT_LEFT)
+var _score := Style.titre(22)
+var _texte := Style.label(20)
+var _bas := Style.titre(56)
+var _indice := BoutonTactile.symbole("indice", Color.WHITE)
+var _vrai := BoutonTactile.symbole("valider", Color.WHITE)
+var _faux := BoutonTactile.symbole("refuser", Color.WHITE)
+var _media_fond := Panel.new()
 var _media := TextureRect.new()
-var _barres: Array[Texture2D] = []
 var _etat := ""
 var _texte_carte := ""
 var _texte_indice := ""
@@ -68,25 +62,15 @@ func _ready() -> void:
 	size = TAILLE
 	pivot_offset = TAILLE / 2.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for couleur: String in ["blanc", "jaune_clair", "jaune", "orange", "rouge"]:
-		_barres.append(Interface.image("timer_" + couleur))
-	_dos.texture = Content.image("dos_carte")
-	_dos.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	# Le dos prend exactement la place de la face, même si ses proportions diffèrent un peu.
-	_dos.stretch_mode = TextureRect.STRETCH_SCALE
-	_media_fond.color = Color.BLACK
+	_preparer_pioche()
+	_media_fond.add_theme_stylebox_override("panel", Style.boite(Color.BLACK, 16))
 	_media.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_media.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_reste.add_theme_color_override("font_outline_color", Color.BLACK)
+	_reste.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	_reste.add_theme_constant_override("outline_size", 8)
-	var enfants: Array[Control] = [
-		_halo,
-		_fond,
-		_cadre,
-		_fond_regles,
-		_minuteur,
-		_dos,
-		_reste,
+	for enfant: Control in [
+		_pioche,
+		_numero,
 		_nom,
 		_score,
 		_texte,
@@ -97,28 +81,22 @@ func _ready() -> void:
 		_media_fond,
 		_media,
 		_rejoindre,
-	]
-	for enfant: Control in enfants:
+	]:
 		enfant.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(enfant)
-	_fond_regles.color = Color.BLACK
-	Textes.placer(_fond_regles, FENETRE.grow(-3))
-	Textes.placer(_minuteur, Rect2(Vector2.ZERO, TAILLE))
-	_minuteur.draw.connect(_dessiner_minuteur)
-	var taille_main := Carte.TAILLE * Carte.ECHELLE_MAIN
-	var pioche := Rect2(CENTRE_CARTE - taille_main / 2.0, taille_main)
-	Textes.placer(_dos, pioche)
-	Textes.placer(_reste, Rect2(pioche.position.x, pioche.end.y - 62, pioche.size.x, 56))
+	Textes.placer(_numero, Rect2(PASTILLE - Vector2(22, 22), Vector2(44, 44)))
 	Textes.placer(_nom, NOM)
 	Textes.placer(_score, POINTS)
 	Textes.placer(_texte, TEXTE)
 	Textes.placer(_bas, BAS)
-	Textes.placer(_indice, Rect2(158, 226, 70, 73))
-	Textes.placer(_vrai, Rect2(110, 226, 72, 76))
-	Textes.placer(_faux, Rect2(206, 226, 74, 76))
+	var centre_boutons := Vector2(FENETRE.get_center().x, 298)
+	var cote := Vector2(BOUTON, BOUTON)
+	Textes.placer(_indice, Rect2(centre_boutons - cote / 2.0, cote))
+	Textes.placer(_vrai, Rect2(centre_boutons - Vector2(BOUTON * 1.15, 0) - cote / 2.0, cote))
+	Textes.placer(_faux, Rect2(centre_boutons + Vector2(BOUTON * 1.15, 0) - cote / 2.0, cote))
 	Textes.placer(_media_fond, FENETRE)
-	Textes.placer(_media, FENETRE.grow(-2))
-	Textes.placer(_rejoindre, Rect2(27, 78, 482, 237))
+	Textes.placer(_media, FENETRE.grow(-4))
+	Textes.placer(_rejoindre, Rect2(TAILLE / 2.0 - Vector2(75, 75), Vector2(150, 150)))
 	_rejoindre.appuye.connect(func() -> void: rejoint.emit(self))
 	_indice.appuye.connect(_on_indice)
 	_vrai.appuye.connect(_voter.bind(Vote.VRAI))
@@ -132,35 +110,64 @@ func _notification(what: int) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _minuteur_duree > 0.0:
-		_minuteur.queue_redraw()
-	if _halo.visible:
-		_halo.modulate.a = 0.65 + 0.35 * sin(Time.get_ticks_msec() / 220.0)
+	# Le minuteur avance et le halo du joueur actif respire ; la place libre clignote doucement.
+	if _minuteur_duree > 0.0 or _tour or not a_joueur:
+		queue_redraw()
+	if not a_joueur:
+		_rejoindre.modulate.a = 0.75 + 0.25 * sin(Time.get_ticks_msec() / 400.0)
 
 
-## Minuteur de l'ancien jeu : une rangée de barres (blanches, puis jaunes, orange, rouges) qui
-## s'éteignent depuis la gauche. Dessiné par-dessus le cadre.
+func _draw() -> void:
+	if not a_joueur:
+		# Place libre : contour discret autour du « + ».
+		var respire := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 400.0)
+		var bord := Color(1, 1, 1, 0.18 + 0.12 * respire)
+		draw_style_box(Style.boite(Color(1, 1, 1, 0.04), 32, 2, bord), PANNEAU.grow(-20))
+		return
+	var couleur := Style.couleur_joueur(numero)
+	# Panneau, avec un halo à la couleur du joueur quand c'est son tour.
+	var panneau := Style.panneau(26)
+	if _tour:
+		var pulsation := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 220.0)
+		panneau.border_color = couleur
+		panneau.set_border_width_all(3)
+		panneau.shadow_color = Color(couleur, 0.35 + 0.3 * pulsation)
+		panneau.shadow_size = int(18 + 14 * pulsation)
+	draw_style_box(panneau, PANNEAU)
+	# Pastille du joueur et pastille des points.
+	draw_circle(PASTILLE, 22, couleur, true, -1, true)
+	draw_circle(PASTILLE, 27, Color(couleur, 0.35), false, 3.0, true)
+	draw_style_box(Style.boite(Color(couleur, 0.18), 20, 2, Color(couleur, 0.6)), POINTS)
+	_dessiner_minuteur()
+	# Fenêtre des textes.
+	draw_style_box(Style.boite(Color(0, 0, 0, 0.42), 16, 1, Color(1, 1, 1, 0.08)), FENETRE)
+
+
+## Barre de temps : piste discrète, remplissage du vert à l'ambre puis au rouge.
 func _dessiner_minuteur() -> void:
-	if not a_joueur or _minuteur_duree <= 0.0:
+	draw_style_box(Style.boite(Color(1, 1, 1, 0.1), 4), MINUTEUR)
+	if _minuteur_duree <= 0.0:
 		return
 	var ecoule := (Time.get_ticks_msec() - _minuteur_debut) / 1000.0
 	var reste := clampf(1.0 - ecoule / _minuteur_duree, 0.0, 1.0)
-	var allumees := ceili(reste * BARRES)
-	var pas := MINUTEUR.size.x / BARRES
-	for i: int in range(BARRES - allumees, BARRES):
-		var couleur := 0 if i < 10 else (1 if i < 14 else (2 if i < 18 else (3 if i < 22 else 4)))
-		var position_barre := MINUTEUR.position + Vector2(i * pas, 0)
-		_minuteur.draw_texture_rect(_barres[couleur], Rect2(position_barre, Vector2(8, 24)), false)
+	if reste <= 0.0:
+		return
+	var couleur := (
+		Couleurs.succes().lerp(Style.OR, (1.0 - reste) * 2.0)
+		if reste > 0.5
+		else Style.OR.lerp(Couleurs.erreur(), (0.5 - reste) * 2.0)
+	)
+	var rempli := Rect2(MINUTEUR.position, Vector2(MINUTEUR.size.x * reste, MINUTEUR.size.y))
+	draw_style_box(Style.boite(couleur, 4, 0, Color.TRANSPARENT, 8, Color(couleur, 0.5)), rempli)
 
 
 ## Place libre : propose de rejoindre la partie.
 func liberer() -> void:
 	a_joueur = false
-	for enfant: Control in [
-		_halo, _fond, _cadre, _fond_regles, _dos, _reste, _nom, _score, _texte, _bas
-	]:
+	for enfant: Control in [_pioche, _numero, _nom, _score, _texte, _bas]:
 		enfant.visible = false
 	_rejoindre.visible = true
+	_tour = false
 	_cacher_boutons()
 	cacher_media()
 	queue_redraw()
@@ -173,8 +180,9 @@ func inscrire(numero_joueur: int) -> void:
 	score = 0
 	partie_parfaite = true
 	_rejoindre.visible = false
-	for enfant: Control in [_fond, _cadre, _dos, _nom, _score, _texte, _bas]:
+	for enfant: Control in [_pioche, _numero, _nom, _score, _texte, _bas]:
 		enfant.visible = true
+	_couleurs_boutons()
 	_etat = "regles"
 	_rafraichir()
 	queue_redraw()
@@ -195,7 +203,6 @@ func montrer_pioche(nombre: int) -> void:
 func etat_tour(texte_carte: String) -> void:
 	_repos()
 	_tour = true
-	_halo.visible = true
 	indice_utilise = false
 	_indice.visible = true
 	_etat = "carte"
@@ -247,7 +254,7 @@ func cacher_resultat() -> void:
 	_resultat = ""
 	_gain = 0
 	_texte.add_theme_color_override("font_color", Color.WHITE)
-	_bas.add_theme_color_override("font_color", Interface.BLANC_DIGITAL)
+	_bas.add_theme_color_override("font_color", Color.WHITE)
 	_etat = ""
 	_texte_carte = ""
 	_texte_indice = ""
@@ -279,12 +286,51 @@ func demarrer_minuteur(duree: float) -> void:
 func arreter_minuteur() -> void:
 	_minuteur_duree = 0.0
 	_tour = false
-	_halo.visible = false
-	_minuteur.queue_redraw()
+	queue_redraw()
 
 
 func nom_affiche() -> String:
 	return "%s %d" % [tr("joueur"), numero]
+
+
+## Pioche : dos de carte dessiné (panneau sombre et petit cadran), avec le nombre de cartes
+## restantes.
+func _preparer_pioche() -> void:
+	var taille := Carte.TAILLE * Carte.ECHELLE_MAIN
+	Textes.placer(_pioche, Rect2(CENTRE_CARTE - taille / 2.0, taille))
+	_pioche.draw.connect(_dessiner_dos.bind(taille))
+	_pioche.add_child(_reste)
+	Textes.placer(_reste, Rect2(0, taille.y - 58, taille.x, 52))
+
+
+func _dessiner_dos(taille: Vector2) -> void:
+	var accent := Style.accent().lightened(0.25)
+	var corps := Couleurs.secondaire().darkened(0.45)
+	_pioche.draw_style_box(
+		Style.boite(corps, 11, 2, Color(accent, 0.45), 10), Rect2(Vector2.ZERO, taille)
+	)
+	var centre := Vector2(taille.x / 2.0, taille.y * 0.4)
+	var rayon := taille.x * 0.32
+	_pioche.draw_circle(centre, rayon, Color(accent, 0.35), false, 2.0, true)
+	for i: int in 12:
+		var direction := Vector2.from_angle(TAU * i / 12.0)
+		_pioche.draw_line(
+			centre + direction * (rayon - 3.0),
+			centre + direction * (rayon - (9.0 if i % 3 == 0 else 5.0)),
+			Color(accent, 0.6),
+			2.0,
+			true
+		)
+	_pioche.draw_arc(centre, rayon + 8.0, -PI * 0.8, PI * 0.1, 32, Color(accent, 0.5), 3.0, true)
+	_pioche.draw_line(centre, centre + Vector2(rayon * 0.5, -rayon * 0.35), Style.OR, 2.0, true)
+	_pioche.draw_circle(centre, 3.5, Style.OR, true, -1, true)
+
+
+## Boutons ronds : indice à la couleur d'accent, vote vert / rouge.
+func _couleurs_boutons() -> void:
+	_indice.colorer(Style.accent())
+	_vrai.colorer(Couleurs.succes())
+	_faux.colorer(Couleurs.erreur())
 
 
 func _cacher_boutons() -> void:
@@ -298,19 +344,20 @@ func _repos() -> void:
 
 
 func _rafraichir() -> void:
+	_numero.text = str(numero)
 	_nom.text = nom_affiche()
-	Textes.ajuster(_nom, 28, 14)
+	Textes.ajuster(_nom, 26, 14)
 	_score.text = Textes.points(score)
-	Textes.ajuster(_score, 30, 14)
+	Textes.ajuster(_score, 22, 12)
 	_reste.text = str(_cartes_restantes) if _cartes_restantes >= 0 else ""
 	_reste.visible = a_joueur and _cartes_restantes >= 0
 	var texte := ""
 	var bas := ""
-	var taille := 20
+	var taille := 21
 	if not _resultat.is_empty():
 		texte = tr(_resultat)
 		bas = "+%d" % _gain if _gain > 0 else ""
-		taille = 28
+		taille = 30
 	elif _etat == "regles":
 		texte = (
 			"%s\n\n%s\n\n%s\n\n%s"
@@ -318,20 +365,20 @@ func _rafraichir() -> void:
 		)
 	elif _etat == "vote":
 		texte = tr("question_vote")
-		taille = 24
+		taille = 25
 	elif _etat == "carte":
 		texte = _texte_carte
 		if not _texte_indice.is_empty():
-			texte += "\n[ %s ]" % _texte_indice
-	# Les règles occupent toute la fenêtre ; sinon le texte est au-dessus du trait.
+			texte += "\n\n%s" % _texte_indice
+	# Les règles occupent toute la fenêtre ; sinon le texte est au-dessus des boutons.
 	var regles := _etat == "regles" and _resultat.is_empty()
-	_fond_regles.visible = a_joueur and regles
 	var zone := TEXTE.merge(BAS) if regles else TEXTE
 	Textes.placer(_texte, zone)
 	_texte.text = texte
-	Textes.ajuster(_texte, taille if _etat != "regles" else 17, 10)
+	Textes.ajuster(_texte, taille if not regles else 17, 10)
 	_bas.text = bas
-	Textes.ajuster(_bas, 54, 20)
+	Textes.ajuster(_bas, 56, 20)
+	queue_redraw()
 
 
 func _on_indice() -> void:

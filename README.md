@@ -15,11 +15,19 @@ hors ligne. **Un pack = un thème** (Odyssée de l'espace, archéologie, aviatio
 | `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
 | `scenes/jeu/regles.gd` | Règles du jeu (durées, nombre de cartes, points), reprises de l'ancien `config.conf` |
 | `scenes/commun/` | Bouton multitouch, textes ajustés, couleurs de la charte, sons |
+| `scenes/commun/style.gd` | Style graphique : panneaux, couleurs des joueurs, polices, pictogrammes ; tout est dessiné en code |
 | `tools/convertir_theme.py` | Convertit un ancien thème Unity (`Data/Themes/<thème>/`) en pack |
 
 **Places autour de la table** : export `places_actives` de `scenes/jeu/jeu.tscn` (ordre : en bas à
 droite, puis dans le sens inverse des aiguilles d'une montre). Par défaut, les places des petits
 côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`.
+
+**Style** : panneaux sombres translucides, une couleur par joueur, police de titres moderne
+(celle de la charte `polices.titres` si le pack en donne une, sinon Bahnschrift ou Segoe UI
+sous Windows, sinon celle de Godot). La couleur d'accent est `couleurs.principale` de la
+charte. Les cartes montrent le motif central de l'illustration de leur catégorie. Le pack ne
+fournit que les fonds et les illustrations ; `ecrans.accueil` et `dos_carte` ne sont plus
+affichés (écran titre et dos de carte dessinés).
 
 **Tactile** : chaque bouton et chaque carte suit son propre doigt (`BoutonTactile`), pour que
 plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour
