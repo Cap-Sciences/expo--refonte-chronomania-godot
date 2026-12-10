@@ -304,26 +304,7 @@ func _preparer_pioche() -> void:
 
 
 func _dessiner_dos(taille: Vector2) -> void:
-	var accent := Style.accent().lightened(0.25)
-	var corps := Couleurs.secondaire().darkened(0.45)
-	_pioche.draw_style_box(
-		Style.boite(corps, 11, 2, Color(accent, 0.45), 10), Rect2(Vector2.ZERO, taille)
-	)
-	var centre := Vector2(taille.x / 2.0, taille.y * 0.4)
-	var rayon := taille.x * 0.32
-	_pioche.draw_circle(centre, rayon, Color(accent, 0.35), false, 2.0, true)
-	for i: int in 12:
-		var direction := Vector2.from_angle(TAU * i / 12.0)
-		_pioche.draw_line(
-			centre + direction * (rayon - 3.0),
-			centre + direction * (rayon - (9.0 if i % 3 == 0 else 5.0)),
-			Color(accent, 0.6),
-			2.0,
-			true
-		)
-	_pioche.draw_arc(centre, rayon + 8.0, -PI * 0.8, PI * 0.1, 32, Color(accent, 0.5), 3.0, true)
-	_pioche.draw_line(centre, centre + Vector2(rayon * 0.5, -rayon * 0.35), Style.OR, 2.0, true)
-	_pioche.draw_circle(centre, 3.5, Style.OR, true, -1, true)
+	Style.dessiner_dos(_pioche, Rect2(Vector2.ZERO, taille), 11)
 
 
 ## Boutons ronds : indice à la couleur d'accent, vote vert / rouge.

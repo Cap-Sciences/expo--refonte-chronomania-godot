@@ -206,9 +206,12 @@ func _commencer() -> void:
 		App.go_home()
 		return
 	var premiere := _nouvelle_carte(_pioche.pop_front())
-	premiere.position = FRISE.get_center() - Carte.TAILLE / 2.0
+	# Première carte : elle arrive face cachée au centre de la frise et se retourne.
+	premiere.aller_vers(FRISE.get_center(), 0.0, 1.0, 0.0)
+	premiere.montrer_dos()
 	premiere.reveler_date()
 	_frise.poser(premiere, 0)
+	premiere.retourner(true, 0.35, 0.5)
 	_maj_pioche()
 	var index := 0
 	while not _pioche.is_empty() and is_inside_tree():
@@ -236,7 +239,7 @@ func _jouer_tour(place: PlaceJoueur) -> void:
 		else:
 			joueur.etat_spectateur(_evenement.texte())
 	_carte = _nouvelle_carte(_evenement)
-	_carte.aller_vers(place.centre_carte(), place.rotation, Carte.ECHELLE_MAIN, 0.0)
+	_carte.piocher(place.centre_carte(), place.rotation)
 	_carte.lachee.connect(_on_carte_lachee)
 	_carte.deplacable = true
 	place.demarrer_minuteur(Regles.TEMPS_JEU)

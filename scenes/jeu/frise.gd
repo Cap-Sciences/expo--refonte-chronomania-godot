@@ -59,6 +59,7 @@ func poser(carte: Carte, index: int) -> void:
 	_trou = -1
 	centrer_sur(_cartes.find(carte))
 	_disposer(0.35)
+	carte.atterrir(0.3)
 
 
 ## Remet les cartes dans l'ordre chronologique (après le résultat d'une carte mal placée).
