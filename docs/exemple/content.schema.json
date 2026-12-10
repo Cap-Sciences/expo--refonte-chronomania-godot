@@ -1,0 +1,33 @@
+{
+	"schema": 1,
+	"programme": "exemple",
+	"version_contenu": 1,
+	"charte": {
+		"couleurs": ["fond", "texte", "principale"],
+		"polices": ["texte"]
+	},
+	"emplacements": [
+		{ "id": "titre", "type": "texte", "libelle": "Titre", "traduit": true, "max": 40, "lignes": 1 },
+		{ "id": "sous_titre", "type": "texte", "libelle": "Invitation", "aide": "Phrase qui invite à toucher l'écran.", "traduit": true, "max": 80, "lignes": 2 },
+		{ "id": "fond", "type": "image", "libelle": "Fond de l'accueil", "aide": "Sans texte : tout texte est un emplacement texte.", "ratio": [16, 9], "taille_min": [320, 180] },
+		{
+			"id": "reperes",
+			"type": "liste",
+			"libelle": "Repères de la frise",
+			"min": 1,
+			"max": 8,
+			"champs": [
+				{ "id": "annee", "type": "nombre", "libelle": "Année", "entier": true },
+				{ "id": "texte", "type": "texte", "libelle": "Texte", "traduit": true, "max": 120, "lignes": 3 }
+			]
+		},
+		{
+			"id": "interface",
+			"type": "groupe",
+			"libelle": "Textes de l'interface",
+			"champs": [
+				{ "id": "commencer", "type": "texte", "libelle": "Bouton « Commencer »", "traduit": true, "max": 20 }
+			]
+		}
+	]
+}

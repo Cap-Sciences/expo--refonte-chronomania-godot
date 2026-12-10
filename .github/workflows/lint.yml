@@ -1,0 +1,21 @@
+name: Lint GDScript
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gdlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "gdtoolkit==4.5.0"
+      - name: gdlint
+        run: gdlint autoloads core scenes config
+      - name: gdformat
+        run: gdformat --check autoloads core scenes config

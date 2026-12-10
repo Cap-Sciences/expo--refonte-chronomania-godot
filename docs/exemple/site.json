@@ -1,0 +1,6 @@
+{
+	"name": "Bruxelles",
+	"locales": ["nl", "fr"],
+	"default_locale": "nl",
+	"idle_timeout": 120
+}

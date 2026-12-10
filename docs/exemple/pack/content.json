@@ -1,0 +1,25 @@
+{
+	"titre": { "fr": "Bienvenue", "en": "Welcome", "nl": "Welkom" },
+	"sous_titre": {
+		"fr": "Touchez l'écran pour commencer",
+		"en": "Touch the screen to start",
+		"nl": "Raak het scherm aan om te beginnen"
+	},
+	"fond": "images/fond.png",
+	"reperes": [
+		{
+			"annee": 1923,
+			"texte": { "fr": "Ouverture du musée", "en": "The museum opens", "nl": "Het museum gaat open" }
+		},
+		{
+			"annee": 1969,
+			"texte": { "fr": "Premiers pas sur la Lune", "en": "First steps on the Moon", "nl": "Eerste stappen op de maan" }
+		}
+	],
+	"interface": {
+		"commencer": { "fr": "Démarrer", "en": "Start", "nl": "Beginnen" }
+	},
+	"charte": {
+		"couleurs": { "fond": "#08264A", "texte": "#FFFFFF", "principale": "#F2A900" }
+	}
+}

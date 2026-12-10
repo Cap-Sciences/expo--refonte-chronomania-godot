@@ -1,0 +1,8 @@
+{
+	"id": "exemple",
+	"version": "1.0.0",
+	"locales": ["fr", "en", "nl"],
+	"default_locale": "fr",
+	"programme": "exemple",
+	"version_contenu": 1
+}

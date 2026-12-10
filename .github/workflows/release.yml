@@ -1,0 +1,142 @@
+name: Release
+
+# Pousser un tag vX.Y.Z → exporte Linux x86_64 + arm64 et publie une release GitHub.
+# Avant l'export, le pack intégré doit passer --validate (schéma de contenu compris). Le schéma
+# (content.schema.json, s'il existe) est joint à la release : <programme>-<version>-schema.json,
+# avec le pack intégré : <programme>-<version>-contenu.zip (le CMS en préremplit les thématiques).
+# Lancement manuel (onglet Actions) → exporte seulement, builds disponibles en artefacts.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  APP_NAME: ${{ github.event.repository.name }}
+  ARCHITECTURES: "x86_64 arm64"
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  export:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Déterminer la version
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+              echo "::error::Tag « $GITHUB_REF_NAME » invalide : attendu vX.Y.Z ou vX.Y.Z-suffixe (ex. v1.0.0, v1.0.0-rc1)"
+              exit 1
+            fi
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          sed -i "s|^config/version=.*|config/version=\"$VERSION\"|" project.godot
+
+      # Le fichier de templates officiel pèse ~1,3 Go : on ne garde en cache que Linux.
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-linux-templates
+
+      - name: Installer Godot et les templates Linux
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          templates=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p ~/godot "$templates"
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q -j /tmp/templates.tpz "templates/linux_release.*" "templates/version.txt" -d "$templates"
+          rm /tmp/godot.zip /tmp/templates.tpz
+
+      - name: Importer le projet
+        run: |
+          ~/godot/godot --headless --import 2>&1 | tee import.log
+          if grep -E "SCRIPT ERROR|Parse Error|Failed loading resource" import.log; then
+            echo "::error::Erreurs à l'import du projet"
+            exit 1
+          fi
+
+      # Le pack intégré est le repli de chaque borne : il doit être complet et valide.
+      - name: Vérifier le contenu
+        run: ~/godot/godot --headless -- --validate
+
+      - name: Exporter
+        run: |
+          mkdir -p dist
+          for arch in $ARCHITECTURES; do
+            name="${APP_NAME}-${VERSION}-linux-${arch}"
+            mkdir -p "build/$name"
+            ~/godot/godot --headless --export-release "Linux $arch" "build/$name/${APP_NAME}.${arch}"
+            test -s "build/$name/${APP_NAME}.${arch}"
+            chmod +x "build/$name/${APP_NAME}.${arch}"
+            tar -czf "dist/$name.tar.gz" -C build "$name"
+          done
+          # Après l'export : Godot exporte tous les .json du projet, dist/ compris.
+          if [[ -f content.schema.json ]]; then
+            programme=$(python3 -c 'import json; print(json.load(open("content.schema.json", encoding="utf-8"))["programme"])')
+            cp content.schema.json "dist/${programme}-${VERSION}-schema.json"
+            # Pack intégré (contenu par défaut du jeu), sans les fichiers d'import de Godot.
+            (cd content && zip -qr "../dist/${programme}-${VERSION}-contenu.zip" . -x '*.import')
+          fi
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: builds-linux
+          path: |
+            dist/*.tar.gz
+            dist/*-schema.json
+            dist/*-contenu.zip
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: builds-linux
+          path: dist
+
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Release déjà créée depuis l'interface GitHub : on y ajoute les builds
+          # en gardant son titre, ses notes et son statut.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            exit 0
+          fi
+
+          flags=()
+          # Un tag comme v1.2.0-rc1 est publié en pré-release.
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            "${flags[@]}"

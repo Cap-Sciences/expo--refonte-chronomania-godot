@@ -1,0 +1,17 @@
+# Fins de ligne normalisées en LF
+* text=auto eol=lf
+
+# Binaires
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.blend binary
+*.aseprite binary
+*.ase binary

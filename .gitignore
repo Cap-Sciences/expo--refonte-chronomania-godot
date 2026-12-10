@@ -1,0 +1,13 @@
+# Godot 4
+.godot/
+/android/
+
+# Exports
+/build/
+*.tmp
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

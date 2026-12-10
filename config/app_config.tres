@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AppConfig" format=3 uid="uid://cypm56svtssie"]
+
+[ext_resource type="Script" uid="uid://b3ai8i30rrkvq" path="res://config/app_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+osc_enabled = true

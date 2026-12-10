@@ -1,0 +1,6 @@
+{
+	"id": "vide",
+	"version": "0.0.0",
+	"locales": ["fr", "en"],
+	"default_locale": "fr"
+}
