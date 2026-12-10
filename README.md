@@ -1,4 +1,46 @@
-# Template d'interactif d'exposition
+# Chronomania
+
+Jeu de frise chronologique pour table tactile, de 1 à 6 joueurs autour de la table. Chacun son
+tour, un joueur pose sa carte événement sur la frise ; les autres votent « bien placée ? ». La
+date se révèle, les points tombent, puis la photo ou la vidéo de l'événement s'affiche.
+
+Refonte en Godot de Chronomania v1.17 (Unity 5.6, 2017), sans Navinum ni Spinetix : le jeu tourne
+hors ligne. **Un pack = un thème** (Odyssée de l'espace, archéologie, aviation, climat, économie).
+
+| Où | Quoi |
+|---|---|
+| `content.schema.json` | Ce que la médiation peut changer : titre, fonds, dos de carte, catégories, cartes (date, événement, indice, difficulté, photo ou vidéo), sons, textes de l'interface |
+| `content/` | Pack intégré : le thème Odyssée de l'espace |
+| `scenes/main/` | Accueil : langue et difficulté |
+| `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
+| `scenes/jeu/regles.gd` | Règles du jeu (durées, nombre de cartes, points), reprises de l'ancien `config.conf` |
+| `scenes/commun/` | Bouton multitouch, textes ajustés, couleurs de la charte, sons |
+| `tools/convertir_theme.py` | Convertit un ancien thème Unity (`Data/Themes/<thème>/`) en pack |
+
+**Places autour de la table** : export `places_actives` de `scenes/jeu/jeu.tscn` (ordre : en bas à
+droite, puis dans le sens inverse des aiguilles d'une montre). Par défaut, les places des petits
+côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`.
+
+**Tactile** : chaque bouton et chaque carte suit son propre doigt (`BoutonTactile`), pour que
+plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour
+essayer le jeu à la souris ; l'émulation tactile → souris est coupée (sinon un doigt compterait
+deux fois).
+
+**Convertir un ancien thème** (Python 3.8+ et Pillow) :
+
+```bash
+python tools/convertir_theme.py "<Data/Themes/aviation>" <pack de sortie> --sons "<Assets/Data/11_Son>"
+godot --headless -- --validate --content <pack de sortie absolu>
+```
+
+Le script lit les CSV avec leurs guillemets (les `;` dans un texte ne cassent plus une carte),
+trie les cartes par NUMERO (l'ordre chronologique), recadre la face des anciennes textures de
+catégories, ramène les fonds à 1920 × 1080, réencode les images que Godot refuse (CMYK, faux PNG)
+et renomme les vidéos `.ogg` (Theora) en `.ogv`.
+
+---
+
+## Socle : template d'interactif d'exposition
 
 Base de départ pour les interactifs d'exposition (bornes, écrans tactiles, dispositifs à boutons) sous **Godot 4.7**, en **GDScript**.
 

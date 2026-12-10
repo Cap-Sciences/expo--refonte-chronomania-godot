@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1_config")
 osc_enabled = true
+locales = PackedStringArray("fr", "en", "es")

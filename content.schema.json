@@ -1,0 +1,103 @@
+{
+	"schema": 1,
+	"programme": "chronomania",
+	"version_contenu": 1,
+	"charte": {
+		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
+		"polices": ["titres", "texte"]
+	},
+	"emplacements": [
+		{ "id": "titre", "type": "texte", "libelle": "Titre du thème", "aide": "Affiché sur l'accueil, par exemple « Odyssée de l'espace ».", "traduit": true, "max": 40, "lignes": 1 },
+		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "traduit": true, "max": 120, "lignes": 2 },
+		{
+			"id": "ecrans",
+			"type": "groupe",
+			"libelle": "Fonds d'écran",
+			"champs": [
+				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi des choix de langue et de difficulté.", "ratio": [16, 9], "taille_min": [1280, 720] },
+				{ "id": "accueil", "type": "image", "libelle": "Écran titre", "aide": "Le logo Chronomania sur fond sombre. Vide : le fond de la table.", "optionnel": true, "ratio": [16, 9], "taille_min": [1280, 720] }
+			]
+		},
+		{ "id": "dos_carte", "type": "image", "libelle": "Dos des cartes", "aide": "Le dos de la pioche, en portrait (par exemple 266 × 432).", "taille_min": [100, 150] },
+		{
+			"id": "categories",
+			"type": "liste",
+			"libelle": "Catégories de cartes",
+			"aide": "Chaque carte prend l'illustration de sa catégorie. Une carte désigne sa catégorie par son numéro : 1 pour la première de cette liste, 2 pour la deuxième…",
+			"min": 1,
+			"max": 40,
+			"champs": [
+				{ "id": "nom", "type": "texte", "libelle": "Nom", "aide": "Pour s'y retrouver dans le CMS : il n'est pas affiché dans le jeu.", "optionnel": true, "max": 40 },
+				{ "id": "image", "type": "image", "libelle": "Illustration de la carte", "aide": "La face de la carte, debout (360 × 614), avec ses deux bandes blanches pour la date. Le jeu écrit l'événement en haut et en bas, la date dans les bandes.", "ratio": [360, 614], "taille_min": [180, 307] }
+			]
+		},
+		{
+			"id": "evenements",
+			"type": "liste",
+			"libelle": "Cartes événements",
+			"aide": "Dans l'ordre chronologique : c'est l'ordre de cette liste, pas la date affichée, qui décide de la bonne place sur la frise. Il faut au moins 25 cartes par difficulté pour une partie à 6 joueurs.",
+			"min": 10,
+			"max": 300,
+			"champs": [
+				{ "id": "date", "type": "texte", "libelle": "Date affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle »…", "traduit": true, "max": 30, "lignes": 1 },
+				{ "id": "evenement", "type": "texte", "libelle": "Événement", "traduit": true, "max": 120, "lignes": 4 },
+				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère d'époque, proposé au joueur contre un point.", "traduit": true, "max": 130, "lignes": 4 },
+				{
+					"id": "difficulte",
+					"type": "choix",
+					"libelle": "Difficulté",
+					"options": [
+						{ "valeur": "facile", "libelle": "Facile" },
+						{ "valeur": "moyen", "libelle": "Moyen" },
+						{ "valeur": "difficile", "libelle": "Difficile" }
+					]
+				},
+				{ "id": "categorie", "type": "nombre", "libelle": "Catégorie", "aide": "Numéro de la catégorie dans la liste « Catégories de cartes ».", "entier": true, "min": 1, "max": 40 },
+				{ "id": "photo", "type": "image", "libelle": "Photo", "aide": "Montrée aux joueurs après le résultat. Une photo ou une vidéo, pas les deux.", "optionnel": true },
+				{ "id": "video", "type": "video", "libelle": "Vidéo", "aide": "Courte (moins de 30 s), sans son indispensable : elle passe dans chaque zone de joueur.", "optionnel": true, "duree_max": 60 }
+			]
+		},
+		{
+			"id": "sons",
+			"type": "groupe",
+			"libelle": "Sons",
+			"champs": [
+				{ "id": "clic", "type": "son", "libelle": "Bouton touché", "optionnel": true, "duree_max": 2 },
+				{ "id": "joueur_arrive", "type": "son", "libelle": "Un joueur rejoint la partie", "optionnel": true, "duree_max": 3 },
+				{ "id": "carte_posee", "type": "son", "libelle": "Carte posée sur la frise", "optionnel": true, "duree_max": 3 },
+				{ "id": "bonne_reponse", "type": "son", "libelle": "Carte bien placée", "optionnel": true, "duree_max": 5 },
+				{ "id": "mauvaise_reponse", "type": "son", "libelle": "Carte mal placée", "optionnel": true, "duree_max": 5 },
+				{ "id": "minuteur", "type": "son", "libelle": "Tic du minuteur", "optionnel": true, "duree_max": 1 },
+				{ "id": "scores", "type": "son", "libelle": "Affichage des scores", "optionnel": true, "duree_max": 10 }
+			]
+		},
+		{
+			"id": "interface",
+			"type": "groupe",
+			"libelle": "Textes de l'interface",
+			"champs": [
+				{ "id": "toucher_ecran", "type": "texte", "libelle": "Écran titre : « Touchez l'écran pour jouer »", "traduit": true, "max": 40 },
+				{ "id": "precedent", "type": "texte", "libelle": "Bouton « Précédent »", "aide": "Retour à l'écran d'avant (langue, difficulté).", "traduit": true, "max": 14 },
+				{ "id": "facile", "type": "texte", "libelle": "Difficulté « Facile »", "traduit": true, "max": 14 },
+				{ "id": "moyen", "type": "texte", "libelle": "Difficulté « Normal »", "traduit": true, "max": 14 },
+				{ "id": "difficile", "type": "texte", "libelle": "Difficulté « Difficile »", "traduit": true, "max": 14 },
+				{ "id": "commencer", "type": "texte", "libelle": "Bouton « Commencer »", "traduit": true, "max": 18 },
+				{ "id": "joueur", "type": "texte", "libelle": "Nom d'un joueur", "aide": "Suivi de son numéro : « Joueur 3 ».", "traduit": true, "max": 12 },
+				{ "id": "point", "type": "texte", "libelle": "Score : « point » (singulier)", "traduit": true, "max": 10 },
+				{ "id": "points", "type": "texte", "libelle": "Score : « points » (pluriel)", "traduit": true, "max": 10 },
+				{ "id": "regle_titre", "type": "texte", "libelle": "Règle des points : titre", "aide": "Montrée dans la place d'un joueur inscrit, avant la partie. Par exemple « Vous gagnerez : ».", "traduit": true, "max": 30 },
+				{ "id": "regle_bien_placee", "type": "texte", "libelle": "Règle : carte bien placée", "traduit": true, "max": 60, "lignes": 2 },
+				{ "id": "regle_indice", "type": "texte", "libelle": "Règle : bien placée avec l'indice", "traduit": true, "max": 70, "lignes": 2 },
+				{ "id": "regle_vote", "type": "texte", "libelle": "Règle : vote juste", "traduit": true, "max": 60, "lignes": 2 },
+				{ "id": "passe", "type": "texte", "libelle": "Bout gauche de la frise : « Passé »", "traduit": true, "max": 8 },
+				{ "id": "futur", "type": "texte", "libelle": "Bout droit de la frise : « Futur »", "traduit": true, "max": 8 },
+				{ "id": "question_vote", "type": "texte", "libelle": "Question du vote", "aide": "Au-dessus des boutons ✓ et ✗ des autres joueurs.", "traduit": true, "max": 40, "lignes": 2 },
+				{ "id": "bien_placee", "type": "texte", "libelle": "Résultat : bien placée", "traduit": true, "max": 24 },
+				{ "id": "mal_placee", "type": "texte", "libelle": "Résultat : mal placée", "traduit": true, "max": 24 },
+				{ "id": "temps_ecoule", "type": "texte", "libelle": "Le joueur n'a pas posé à temps", "traduit": true, "max": 24 },
+				{ "id": "scores", "type": "texte", "libelle": "Titre des scores", "traduit": true, "max": 20 },
+				{ "id": "rejouer", "type": "texte", "libelle": "Bouton « Rejouer »", "traduit": true, "max": 14 }
+			]
+		}
+	]
+}

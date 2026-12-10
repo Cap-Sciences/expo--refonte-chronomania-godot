@@ -1,6 +1,12 @@
 {
-	"id": "vide",
-	"version": "0.0.0",
-	"locales": ["fr", "en"],
-	"default_locale": "fr"
+	"id": "odyssee",
+	"version": "1.0.0",
+	"locales": [
+		"fr",
+		"en",
+		"es"
+	],
+	"default_locale": "fr",
+	"programme": "chronomania",
+	"version_contenu": 1
 }
