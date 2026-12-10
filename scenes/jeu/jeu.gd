@@ -19,20 +19,20 @@ const PLACES := [
 	[Vector2(328, 871), 0.0],
 ]
 const FRISE := Rect2(110, 370, 1700, 340)
-## Bulles PASSÉ (bout gauche) et FUTUR (bout droit) de la frise, à demi hors de l'écran.
+## Pastilles PASSÉ (bout gauche) et FUTUR (bout droit) de la frise, verticales.
 const BULLES := [Vector2(44, 540), Vector2(1876, 540)]
+const TAILLE_BULLE := Vector2(60, 220)
 
 ## Places utilisées sur cette table (même ordre que PLACES). Ancien réglage
 ## « PlayerPositions : 101101 » : les deux places des petits côtés sont fermées.
 @export var places_actives: Array[bool] = [true, false, true, true, false, true]
 
 var _bruitage := Bruitage.new()
-var _fond := TextureRect.new()
 var _frise := Frise.new()
 var _couche := Control.new()
 var _places: Array[PlaceJoueur] = []
 var _joueurs: Array[PlaceJoueur] = []
-var _commencer_partie := BoutonTactile.new("commencer", 64)
+var _commencer_partie := BoutonTactile.new("commencer", 46)
 var _bulles: Array[Label] = []
 var _video := VideoStreamPlayer.new()
 var _attente := Timer.new()
@@ -50,12 +50,7 @@ func _ready() -> void:
 	add_child(_bruitage)
 	_attente.one_shot = true
 	add_child(_attente)
-	_fond.texture = Content.image("ecrans.table")
-	_fond.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_fond.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_fond.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_fond)
-	Textes.placer(_fond, Rect2(0, 0, 1920, 1080))
+	Style.ajouter_fond(self, "ecrans.table")
 	_creer_bouts_frise()
 	add_child(_frise)
 	Textes.placer(_frise, FRISE)
@@ -72,11 +67,11 @@ func _ready() -> void:
 		_places.append(place)
 	# Bouton unique, sur la frise, comme dans l'ancien jeu.
 	add_child(_commencer_partie)
-	Textes.placer(_commencer_partie, Rect2(700, 470, 520, 140))
+	Textes.placer(_commencer_partie, Rect2(730, 488, 460, 104))
 	_commencer_partie.appuye.connect(_commencer)
 	# Retour à l'accueil : petite maison, dans deux coins opposés de la table.
-	for coin: Rect2 in [Rect2(1862, 1022, 46, 46), Rect2(12, 12, 46, 46)]:
-		var maison := BoutonTactile.image(Interface.image("accueil"))
+	for coin: Rect2 in [Rect2(1852, 1012, 52, 52), Rect2(16, 16, 52, 52)]:
+		var maison := BoutonTactile.symbole("maison", Color(1, 1, 1, 0.55))
 		add_child(maison)
 		Textes.placer(maison, coin)
 		maison.pivot_offset = coin.size / 2.0
@@ -118,29 +113,48 @@ func _process(delta: float) -> void:
 # --- Avant la partie -------------------------------------------------------------------
 
 
-## Trait lumineux de la frise, d'un bord à l'autre, et bulles PASSÉ / FUTUR à ses bouts.
+## Trait lumineux de la frise, d'un bord à l'autre, avec des graduations, et pastilles
+## PASSÉ / FUTUR à ses bouts.
 func _creer_bouts_frise() -> void:
-	add_child(Interface.texture("frise", Rect2(0, 540 - 63.5, 1920, 127)))
-	var bulles := Control.new()
-	bulles.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bulles)
-	Textes.placer(bulles, Rect2(0, 0, 1920, 1080))
-	bulles.draw.connect(_dessiner_bulles.bind(bulles))
+	var ligne := Control.new()
+	ligne.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(ligne)
+	Textes.placer(ligne, Rect2(0, 0, 1920, 1080))
+	ligne.draw.connect(_dessiner_frise.bind(ligne))
 	for i: int in BULLES.size():
-		var label := Interface.label_digital(30)
+		var label := Style.titre(24, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, 4)
 		add_child(label)
-		Textes.placer(label, Rect2(BULLES[i] - Vector2(80, 20), Vector2(160, 40)))
-		label.pivot_offset = Vector2(80, 20)
+		var taille := Vector2(TAILLE_BULLE.y - 20, TAILLE_BULLE.x)
+		Textes.placer(label, Rect2(BULLES[i] - taille / 2.0, taille))
+		label.pivot_offset = taille / 2.0
 		# PASSÉ se lit de bas en haut, FUTUR de haut en bas : chacun depuis son bout.
 		label.rotation = -PI / 2.0 if i == 0 else PI / 2.0
 		_bulles.append(label)
 
 
-func _dessiner_bulles(calque: Control) -> void:
+func _dessiner_frise(calque: Control) -> void:
+	var accent := Style.accent().lightened(0.2)
+	var debut := BULLES[0].x + TAILLE_BULLE.x / 2.0
+	var fin := BULLES[1].x - TAILLE_BULLE.x / 2.0
+	# Lueur large et douce, puis trait fin et net.
+	for couche: Array in [[26.0, 0.05], [12.0, 0.12], [5.0, 0.3], [2.0, 0.95]]:
+		calque.draw_line(
+			Vector2(debut, 540), Vector2(fin, 540), Color(accent, couche[1]), couche[0], true
+		)
+	# Graduations, plus marquées toutes les cinq.
+	var pas := 48.0
+	var x := 960.0 - floorf((960.0 - debut) / pas) * pas
+	while x <= fin:
+		var grande := posmod(roundi((x - 960.0) / pas), 5) == 0
+		var demi := 12.0 if grande else 6.0
+		var couleur := Color(accent, 0.6 if grande else 0.3)
+		calque.draw_line(Vector2(x, 540 - demi), Vector2(x, 540 + demi), couleur, 2.0, true)
+		x += pas
 	for centre: Vector2 in BULLES:
-		calque.draw_circle(centre, 78.0, Color(0.36, 0.6, 0.85, 0.3))
-		calque.draw_circle(centre, 58.0, Color(0.36, 0.62, 0.88, 0.45))
-		calque.draw_circle(centre, 34.0, Color(0.45, 0.72, 0.95, 0.55))
+		var rect := Rect2(centre - TAILLE_BULLE / 2.0, TAILLE_BULLE)
+		var boite := Style.boite(Color(Style.PANNEAU, 0.9), 30, 2, Color(accent, 0.7), 18)
+		boite.shadow_color = Color(accent, 0.35)
+		calque.draw_style_box(boite, rect)
 
 
 func _on_rejoint(place: PlaceJoueur) -> void:
@@ -192,9 +206,12 @@ func _commencer() -> void:
 		App.go_home()
 		return
 	var premiere := _nouvelle_carte(_pioche.pop_front())
-	premiere.position = FRISE.get_center() - Carte.TAILLE / 2.0
+	# Première carte : elle arrive face cachée au centre de la frise et se retourne.
+	premiere.aller_vers(FRISE.get_center(), 0.0, 1.0, 0.0)
+	premiere.montrer_dos()
 	premiere.reveler_date()
 	_frise.poser(premiere, 0)
+	premiere.retourner(true, 0.35, 0.5)
 	_maj_pioche()
 	var index := 0
 	while not _pioche.is_empty() and is_inside_tree():
@@ -222,7 +239,7 @@ func _jouer_tour(place: PlaceJoueur) -> void:
 		else:
 			joueur.etat_spectateur(_evenement.texte())
 	_carte = _nouvelle_carte(_evenement)
-	_carte.aller_vers(place.centre_carte(), place.rotation, Carte.ECHELLE_MAIN, 0.0)
+	_carte.piocher(place.centre_carte(), place.rotation)
 	_carte.lachee.connect(_on_carte_lachee)
 	_carte.deplacable = true
 	place.demarrer_minuteur(Regles.TEMPS_JEU)
