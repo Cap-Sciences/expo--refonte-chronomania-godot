@@ -11,4 +11,5 @@
 Thumbs.db
 .vscode/
 .idea/
-localization/translations.es.translation
+# Traductions générées par Godot depuis translations.csv
+localization/*.translation

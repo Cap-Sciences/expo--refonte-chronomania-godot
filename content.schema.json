@@ -14,11 +14,9 @@
 			"type": "groupe",
 			"libelle": "Fonds d'écran",
 			"champs": [
-				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi des choix de langue et de difficulté.", "ratio": [16, 9], "taille_min": [1280, 720] },
-				{ "id": "accueil", "type": "image", "libelle": "Écran titre", "aide": "Le logo Chronomania sur fond sombre. Vide : le fond de la table.", "optionnel": true, "ratio": [16, 9], "taille_min": [1280, 720] }
+				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi de l'écran titre et des choix de langue et de difficulté.", "ratio": [16, 9], "taille_min": [1280, 720] }
 			]
 		},
-		{ "id": "dos_carte", "type": "image", "libelle": "Dos des cartes", "aide": "Le dos de la pioche, en portrait (par exemple 266 × 432).", "taille_min": [100, 150] },
 		{
 			"id": "categories",
 			"type": "liste",

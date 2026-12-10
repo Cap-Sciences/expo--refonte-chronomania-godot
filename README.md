@@ -9,7 +9,7 @@ hors ligne. **Un pack = un thème** (Odyssée de l'espace, archéologie, aviatio
 
 | Où | Quoi |
 |---|---|
-| `content.schema.json` | Ce que la médiation peut changer : titre, fonds, dos de carte, catégories, cartes (date, événement, indice, difficulté, photo ou vidéo), sons, textes de l'interface |
+| `content.schema.json` | Ce que la médiation peut changer : titre, fond de la table, catégories, cartes (date, événement, indice, difficulté, photo ou vidéo), sons, textes de l'interface |
 | `content/` | Pack intégré : le thème Odyssée de l'espace |
 | `scenes/main/` | Accueil : langue et difficulté |
 | `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
@@ -26,8 +26,8 @@ côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`.
 (celle de la charte `polices.titres` si le pack en donne une, sinon Bahnschrift ou Segoe UI
 sous Windows, sinon celle de Godot). La couleur d'accent est `couleurs.principale` de la
 charte. Les cartes montrent le motif central de l'illustration de leur catégorie. Le pack ne
-fournit que les fonds et les illustrations ; `ecrans.accueil` et `dos_carte` ne sont plus
-affichés (écran titre et dos de carte dessinés).
+fournit que le fond de la table et les illustrations : l'écran titre et le dos des cartes
+sont dessinés.
 
 **Tactile** : chaque bouton et chaque carte suit son propre doigt (`BoutonTactile`), pour que
 plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour
@@ -88,8 +88,6 @@ localization/    # translations.csv : nom de chaque langue (+ .translation gén�
 docs/            # documentation et exemple de pack (ignorés par Godot)
 scenes/
   main/          # scène de démarrage, vide (aussi l'écran de retour après veille)
-assets/          # ressources partagées (audio, polices, images)
-addons/          # plugins tiers
 ```
 
 | Autoload | Rôle |
@@ -123,7 +121,7 @@ Le contenu propre à l'interactif (textes, images, sons, vidéos) ne fait pas pa
 
 ```gdscript
 %Titre.text = Content.text("titre")
-%Fond.texture = Content.image("ecrans.accueil")
+%Fond.texture = Content.image("ecrans.table")
 ```
 
 L'ancien accès libre (`Content.load_json`, `Content.localize`) marche encore pour les projets sans schéma ; il sera retiré une fois les jeux migrés.
