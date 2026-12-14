@@ -42,7 +42,6 @@ static var _titres_espaces := {}
 static var _texte: Font
 static var _point: Texture2D
 static var _reflet: Texture2D
-static var _dominantes := {}
 
 
 static func accent() -> Color:
@@ -55,38 +54,6 @@ static func couleur_joueur(numero: int) -> Color:
 
 static func couleur_rarete(difficulte: String) -> Color:
 	return RARETE.get(difficulte, RARETE["facile"])
-
-
-## Couleur dominante d'une illustration (moyenne des pixels colorés, sans les blancs), pour
-## teinter la carte. Calculée une fois par image.
-static func couleur_dominante(texture: Texture2D, repli: Color) -> Color:
-	if texture == null:
-		return repli
-	if _dominantes.has(texture):
-		return _dominantes[texture]
-	var image := texture.get_image()
-	var resultat := repli
-	if image != null:
-		if image.is_compressed():
-			image.decompress()
-		image.resize(24, 40, Image.INTERPOLATE_BILINEAR)
-		var somme := Vector3.ZERO
-		var poids := 0.0
-		for y: int in image.get_height():
-			for x: int in image.get_width():
-				var pixel := image.get_pixel(x, y)
-				# Les silhouettes blanches et les noirs ne disent rien de la couleur.
-				if pixel.s < 0.12 or pixel.v < 0.12:
-					continue
-				var p := pixel.s
-				somme += Vector3(pixel.r, pixel.g, pixel.b) * p
-				poids += p
-		if poids > 0.0:
-			var moyenne := somme / poids
-			resultat = Color(moyenne.x, moyenne.y, moyenne.z)
-			resultat = Color.from_hsv(resultat.h, clampf(resultat.s * 1.2, 0.35, 0.85), 0.5)
-	_dominantes[texture] = resultat
-	return resultat
 
 
 ## Bande de reflet (dégradé transparent → blanc → transparent), pour l'effet « brillant ».
@@ -105,12 +72,12 @@ static func reflet() -> Texture2D:
 	return _reflet
 
 
-## Dos de carte : panneau sombre, petit cadran (graduations, arc, aiguille dorée).
+## Dos de carte : panneau sombre et cadran, identiques à l'endroit et à l'envers.
 static func dessiner_dos(item: CanvasItem, rect: Rect2, rayon_coins: int) -> void:
 	var accent_clair := accent().lightened(0.25)
 	var corps := Couleurs.secondaire().darkened(0.45)
 	item.draw_style_box(boite(corps, rayon_coins, 2, Color(accent_clair, 0.45), 10), rect)
-	var centre := rect.position + Vector2(rect.size.x / 2.0, rect.size.y * 0.42)
+	var centre := rect.position + rect.size / 2.0
 	var rayon := rect.size.x * 0.32
 	item.draw_circle(centre, rayon, Color(accent_clair, 0.35), false, 2.0, true)
 	for i: int in 12:
@@ -123,8 +90,12 @@ static func dessiner_dos(item: CanvasItem, rect: Rect2, rayon_coins: int) -> voi
 			true
 		)
 	var arc := Color(accent_clair, 0.5)
-	item.draw_arc(centre, rayon + 8.0, -PI * 0.8, PI * 0.1, 32, arc, 3.0, true)
-	item.draw_line(centre, centre + Vector2(rayon * 0.5, -rayon * 0.35), OR, 2.0, true)
+	for demi_tour: float in [0.0, PI]:
+		item.draw_arc(
+			centre, rayon + 8.0, demi_tour - PI * 0.8, demi_tour - PI * 0.2, 32, arc, 3.0, true
+		)
+		var aiguille := Vector2(rayon * 0.5, -rayon * 0.35).rotated(demi_tour)
+		item.draw_line(centre, centre + aiguille, OR, 2.0, true)
 	item.draw_circle(centre, 3.5, OR, true, -1, true)
 
 

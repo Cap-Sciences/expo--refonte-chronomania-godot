@@ -3,14 +3,23 @@ extends RefCounted
 ## Tirage des cartes d'une partie, et contrôles du contenu que le schéma ne peut pas faire.
 
 
-## Toutes les cartes du pack, dans l'ordre chronologique.
+## Toutes les cartes du pack, dans l'ordre chronologique : par année, puis dans l'ordre de
+## la liste à année égale. S'il manque une année, tout le pack garde l'ordre de la liste.
 static func evenements() -> Array[Evenement]:
 	var resultat: Array[Evenement] = []
-	var rang := 0
 	for item: ContentItem in Content.list("evenements"):
-		resultat.append(Evenement.new(item, rang))
-		rang += 1
+		resultat.append(Evenement.new(item, resultat.size()))
+	if resultat.all(func(carte: Evenement) -> bool: return carte.a_annee()):
+		resultat.sort_custom(_avant)
+		for i: int in resultat.size():
+			resultat[i].rang = i
 	return resultat
+
+
+static func _avant(a: Evenement, b: Evenement) -> bool:
+	if a.annee() != b.annee():
+		return a.annee() < b.annee()
+	return a.numero < b.numero
 
 
 ## Tire au hasard `nombre` cartes de la difficulté demandée. S'il en manque, la partie se
@@ -33,16 +42,18 @@ static func tirer(niveau: String, nombre: int) -> Array[Evenement]:
 
 ## Contrôles propres au jeu, signalés dans l'overlay F12 et par --validate.
 static func verifier() -> void:
-	var nb_categories := Content.list("categories").size()
+	var codes: Array[String] = []
+	for item: ContentItem in Content.list("categories"):
+		var code := item.text("code")
+		if code in codes:
+			Content.report_error("categories : le code « %s » est utilisé deux fois" % code)
+		codes.append(code)
 	var par_niveau: Dictionary[String, int] = {}
 	for evenement: Evenement in evenements():
-		var numero := evenement.rang + 1
-		if evenement.categorie() < 1 or evenement.categorie() > nb_categories:
+		var numero := evenement.numero
+		if evenement.categorie() not in codes:
 			Content.report_error(
-				(
-					"evenements[%d] : catégorie %d inconnue (le pack en a %d)"
-					% [numero, evenement.categorie(), nb_categories]
-				)
+				"evenements[%d] : famille « %s » inconnue" % [numero, evenement.categorie()]
 			)
 		if evenement.a_photo() and evenement.a_video():
 			Content.report_error(

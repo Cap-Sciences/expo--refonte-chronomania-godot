@@ -9,13 +9,14 @@ hors ligne. **Un pack = un thème** (Odyssée de l'espace, archéologie, aviatio
 
 | Où | Quoi |
 |---|---|
-| `content.schema.json` | Ce que la médiation peut changer : titre, fond de la table, catégories, cartes (date, événement, indice, difficulté, photo ou vidéo), sons, textes de l'interface |
+| `content.schema.json` | Ce que la médiation peut changer : titre, fond de la table, familles de cartes (nom, illustration), cartes (date, année, événement, indice, difficulté, famille, photo ou vidéo), sons, textes de l'interface |
 | `content/` | Pack intégré : le thème Odyssée de l'espace |
 | `scenes/main/` | Accueil : langue et difficulté |
 | `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
 | `scenes/jeu/regles.gd` | Règles du jeu (durées, nombre de cartes, points), reprises de l'ancien `config.conf` |
 | `scenes/commun/` | Bouton multitouch, textes ajustés, couleurs de la charte, sons |
 | `scenes/commun/style.gd` | Style graphique : panneaux, couleurs des joueurs, polices, pictogrammes ; tout est dessiné en code |
+| `tools/illustrations/` | Sources SVG des illustrations d'Odyssée de l'espace et leur rendu en PNG |
 | `tools/convertir_theme.py` | Convertit un ancien thème Unity (`Data/Themes/<thème>/`) en pack |
 
 **Places autour de la table** : export `places_actives` de `scenes/jeu/jeu.tscn` (ordre : en bas à
@@ -25,16 +26,21 @@ côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`.
 **Style** : panneaux sombres translucides, une couleur par joueur, police de titres moderne
 (celle de la charte `polices.titres` si le pack en donne une, sinon Bahnschrift ou Segoe UI
 sous Windows, sinon celle de Godot). La couleur d'accent est `couleurs.principale` de la
-charte. Les cartes montrent le motif central de l'illustration de leur catégorie. Le pack ne
-fournit que le fond de la table et les illustrations : l'écran titre et le dos des cartes
-sont dessinés.
+charte. Une carte est la même à l'endroit et à
+l'envers : dessin de sa famille (ou de la carte) répété tête-bêche, nom, date et événement
+des deux côtés, fond à la couleur de la famille. Le pack ne fournit que le fond de la table et les
+illustrations : l'écran titre et le dos des cartes sont dessinés.
+
+**Ordre chronologique** : le jeu trie les cartes sur leur champ `annee` (1969, ou 1969.0721 pour
+préciser le 21 juillet), pas sur la date affichée ni sur leur place dans la liste.
 
 **Tactile** : chaque bouton et chaque carte suit son propre doigt (`BoutonTactile`), pour que
 plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour
 essayer le jeu à la souris ; l'émulation tactile → souris est coupée (sinon un doigt compterait
 deux fois).
 
-**Convertir un ancien thème** (Python 3.8+ et Pillow) :
+**Convertir un ancien thème** (Python 3.8+ et Pillow). Le script produit encore l'ancien format
+(`version_contenu` 1), que le jeu refuse désormais : il reste à l'adapter.
 
 ```bash
 python tools/convertir_theme.py "<Data/Themes/aviation>" <pack de sortie> --sons "<Assets/Data/11_Son>"
