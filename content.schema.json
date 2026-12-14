@@ -1,7 +1,7 @@
 {
 	"schema": 1,
 	"programme": "chronomania",
-	"version_contenu": 1,
+	"version_contenu": 2,
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
 		"polices": ["titres", "texte"]
@@ -20,24 +20,27 @@
 		{
 			"id": "categories",
 			"type": "liste",
-			"libelle": "Catégories de cartes",
-			"aide": "Chaque carte prend l'illustration de sa catégorie. Une carte désigne sa catégorie par son numéro : 1 pour la première de cette liste, 2 pour la deuxième…",
+			"libelle": "Familles de cartes",
+			"aide": "Une famille donne aux cartes leur dessin, leur couleur et le nom affiché dessus. Une carte désigne sa famille par son code.",
 			"min": 1,
 			"max": 40,
 			"champs": [
-				{ "id": "nom", "type": "texte", "libelle": "Nom", "aide": "Pour s'y retrouver dans le CMS : il n'est pas affiché dans le jeu.", "optionnel": true, "max": 40 },
-				{ "id": "image", "type": "image", "libelle": "Illustration de la carte", "aide": "La face de la carte, debout (360 × 614), avec ses deux bandes blanches pour la date. Le jeu écrit l'événement en haut et en bas, la date dans les bandes.", "ratio": [360, 614], "taille_min": [180, 307] }
+				{ "id": "code", "type": "texte", "libelle": "Code", "aide": "Un mot court, sans espace, unique : « lune ». Les cartes le recopient.", "max": 30 },
+				{ "id": "nom", "type": "texte", "libelle": "Nom affiché", "traduit": true, "max": 26, "lignes": 1 },
+				{ "id": "couleur", "type": "couleur", "libelle": "Couleur des cartes", "aide": "Fond des cartes de la famille. Assez foncée pour qu'un dessin clair ressorte." },
+				{ "id": "image", "type": "image", "libelle": "Dessin", "aide": "Le sujet seul, sur fond transparent, sans texte ni cadre. Le jeu l'affiche deux fois, tête-bêche, pour que la carte se lise dans les deux sens.", "ratio": [1, 1], "taille_min": [300, 300] }
 			]
 		},
 		{
 			"id": "evenements",
 			"type": "liste",
 			"libelle": "Cartes événements",
-			"aide": "Dans l'ordre chronologique : c'est l'ordre de cette liste, pas la date affichée, qui décide de la bonne place sur la frise. Il faut au moins 25 cartes par difficulté pour une partie à 6 joueurs.",
+			"aide": "Le jeu range les cartes d'après leur année, quel que soit leur ordre dans la liste. Il faut au moins 25 cartes par difficulté pour une partie à 6 joueurs.",
 			"min": 10,
 			"max": 300,
 			"champs": [
 				{ "id": "date", "type": "texte", "libelle": "Date affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle »…", "traduit": true, "max": 30, "lignes": 1 },
+				{ "id": "annee", "type": "nombre", "libelle": "Année (pour le classement)", "aide": "Non affichée. 1969, ou -240 avant J.-C. Pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969." },
 				{ "id": "evenement", "type": "texte", "libelle": "Événement", "traduit": true, "max": 120, "lignes": 4 },
 				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère d'époque, proposé au joueur contre un point.", "traduit": true, "max": 130, "lignes": 4 },
 				{
@@ -50,7 +53,8 @@
 						{ "valeur": "difficile", "libelle": "Difficile" }
 					]
 				},
-				{ "id": "categorie", "type": "nombre", "libelle": "Catégorie", "aide": "Numéro de la catégorie dans la liste « Catégories de cartes ».", "entier": true, "min": 1, "max": 40 },
+				{ "id": "categorie", "type": "texte", "libelle": "Famille", "aide": "Le code d'une famille de la liste « Familles de cartes ».", "max": 30 },
+				{ "id": "illustration", "type": "image", "libelle": "Illustration propre à la carte", "aide": "Facultative : remplace le dessin de la famille. Image carrée, affichée deux fois, tête-bêche.", "optionnel": true, "ratio": [1, 1], "taille_min": [300, 300] },
 				{ "id": "photo", "type": "image", "libelle": "Photo", "aide": "Montrée aux joueurs après le résultat. Une photo ou une vidéo, pas les deux.", "optionnel": true },
 				{ "id": "video", "type": "video", "libelle": "Vidéo", "aide": "Courte (moins de 30 s), sans son indispensable : elle passe dans chaque zone de joueur.", "optionnel": true, "duree_max": 60 }
 			]

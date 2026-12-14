@@ -1,12 +1,12 @@
 class_name Carte
 extends Control
-## Une carte événement, dessinée comme une carte de collection :
-## - le fond prend la couleur de son illustration, en dégradé vers la nuit, avec un cadran en
-##   filigrane ; l'illustration se fond dans le fond ;
+## Une carte événement, dessinée comme une carte à jouer : elle est la même à l'endroit et à
+## l'envers, pour se lire des deux côtés de la table.
+## - le fond prend la couleur de sa famille au centre et s'assombrit vers les deux bouts ;
+## - le dessin est répété tête-bêche ;
+## - le nom de la famille, la date et l'événement sont écrits des deux côtés ;
 ## - le liseret dit la difficulté, comme la rareté dans les jeux de cartes (argent, bleu,
 ##   violet) ;
-## - la date est sur deux plaques (une par côté de la table), l'événement écrit en bas, et en
-##   haut tête-bêche quand la carte est sur la frise ;
 ## - un reflet brillant la traverse quand on la prend, qu'elle se retourne ou qu'elle se pose.
 ##
 ## Animation : la carte se dessine dans un « visuel » séparé de sa position. Il s'incline
@@ -20,14 +20,16 @@ const TAILLE := Vector2(186, 318)
 ## Carte en main : 213 px de haut (elle tient sous le minuteur de la place).
 const ECHELLE_MAIN := 0.67
 const RAYON := 18
-## Zones de la carte. Les plaques de date chevauchent les bords de l'illustration.
+## Zones de la carte, symétriques par rapport à son centre.
 const TEXTE_HAUT := Rect2(12, 8, 162, 54)
 const DATE_HAUT := Rect2(36, 64, 114, 28)
-const IMAGE := Rect2(8, 74, 170, 170)
+const FAMILLE_HAUT := Rect2(24, 94, 138, 15)
+## Les deux exemplaires du dessin, côte à côte et décalés, entre les deux noms de famille.
+const DESSIN_HAUT := Rect2(12, 109, 84, 84)
+const DESSIN_BAS := Rect2(90, 125, 84, 84)
+const FAMILLE_BAS := Rect2(24, 209, 138, 15)
 const DATE_BAS := Rect2(36, 226, 114, 28)
 const TEXTE_BAS := Rect2(12, 256, 162, 54)
-## Motif central des faces de catégorie (format du schéma : 360 × 614), sans les bandes.
-const MOTIF := Rect2(23, 151, 314, 314)
 ## Inclinaison selon la vitesse (radians par pixel/seconde) et inclinaison maximale.
 const INCLINAISON := 0.00042
 const INCLINAISON_MAX := 0.32
@@ -45,7 +47,6 @@ var deplacable := false:
 var _doigt := -1
 var _prise := Vector2.ZERO
 var _tween: Tween
-var _sur_frise := false
 var _date_visible := false
 var _bien_placee := false
 var _face_visible := true
@@ -64,7 +65,8 @@ var _face := Control.new()
 var _corps := Control.new()
 var _degrade := TextureRect.new()
 var _filigrane := Control.new()
-var _image := TextureRect.new()
+var _dessin_haut := TextureRect.new()
+var _dessin_bas := TextureRect.new()
 var _reflet := TextureRect.new()
 var _cadre := Control.new()
 var _dos := Control.new()
@@ -72,6 +74,8 @@ var _texte_haut := Style.label(15)
 var _texte_bas := Style.label(15)
 var _date_haut := Style.titre(20, HORIZONTAL_ALIGNMENT_CENTER, Color("#241a00"), 1)
 var _date_bas := Style.titre(20, HORIZONTAL_ALIGNMENT_CENTER, Color("#241a00"), 1)
+var _famille_haut := Style.label(11)
+var _famille_bas := Style.label(11)
 var _resultat := Control.new()
 var _lueurs := CPUParticles2D.new()
 var _eclat := CPUParticles2D.new()
@@ -88,12 +92,12 @@ func _init(carte: Evenement) -> void:
 
 
 func _ready() -> void:
-	var face := evenement.illustration()
-	_image.texture = _motif(face)
-	var teinte := Style.couleur_dominante(face, Couleurs.principale())
-	_degrade.texture = _degrade_vertical(teinte)
+	var dessin := evenement.illustration()
+	_dessin_haut.texture = dessin
+	_dessin_bas.texture = dessin
+	_degrade.texture = _degrade_vertical(evenement.couleur(Couleurs.principale()))
 	_position_avant = global_position
-	_disposer()
+	_rafraichir()
 
 
 func _notification(what: int) -> void:
@@ -137,13 +141,6 @@ func est_tenue() -> bool:
 ## Centre de la carte, en coordonnées globales.
 func centre_global() -> Vector2:
 	return get_global_transform() * (TAILLE / 2.0)
-
-
-## Carte en main (lue depuis la place du joueur) ou sur la frise (lue des deux côtés).
-func mode_frise(sur_frise: bool) -> void:
-	_sur_frise = sur_frise
-	if is_node_ready():
-		_disposer()
 
 
 ## Date révélée : les plaques deviennent dorées et les chiffres apparaissent en grossissant.
@@ -348,7 +345,7 @@ func _arreter_tween() -> void:
 func _construire() -> void:
 	for noeud: Control in [_ombre, _visuel, _face, _corps, _cadre, _dos, _resultat, _filigrane]:
 		noeud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for image: TextureRect in [_degrade, _image, _reflet]:
+	for image: TextureRect in [_degrade, _dessin_haut, _dessin_bas, _reflet]:
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	add_child(_ombre)
@@ -371,12 +368,16 @@ func _construire() -> void:
 	_filigrane.draw.connect(_dessiner_filigrane)
 	_corps.add_child(_filigrane)
 	Textes.placer(_filigrane, Rect2(Vector2.ZERO, TAILLE))
-	_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var matiere := ShaderMaterial.new()
 	matiere.shader = SHADER
-	_image.material = matiere
-	_corps.add_child(_image)
-	Textes.placer(_image, IMAGE)
+	for dessin: TextureRect in [_dessin_haut, _dessin_bas]:
+		dessin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		dessin.material = matiere
+		_corps.add_child(dessin)
+	Textes.placer(_dessin_haut, DESSIN_HAUT)
+	Textes.placer(_dessin_bas, DESSIN_BAS)
+	_dessin_haut.pivot_offset = DESSIN_HAUT.size / 2.0
+	_dessin_haut.rotation = PI
 	# Reflet : bande claire, en diagonale, ajoutée à la lumière de la carte.
 	_reflet.texture = Style.reflet()
 	_reflet.stretch_mode = TextureRect.STRETCH_SCALE
@@ -390,8 +391,13 @@ func _construire() -> void:
 	_cadre.draw.connect(_dessiner_cadre)
 	_face.add_child(_cadre)
 	Textes.placer(_cadre, Rect2(Vector2.ZERO, TAILLE))
-	for label: Label in [_texte_haut, _texte_bas, _date_haut, _date_bas]:
+	var labels := [_texte_haut, _texte_bas, _date_haut, _date_bas, _famille_haut, _famille_bas]
+	for label: Label in labels:
 		_face.add_child(label)
+	for label: Label in [_famille_haut, _famille_bas]:
+		label.uppercase = true
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	for label: Label in [_texte_haut, _texte_bas]:
 		label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
 		label.add_theme_constant_override("shadow_offset_x", 0)
@@ -401,8 +407,10 @@ func _construire() -> void:
 	Textes.placer(_texte_bas, TEXTE_BAS)
 	Textes.placer(_date_haut, DATE_HAUT)
 	Textes.placer(_date_bas, DATE_BAS)
+	Textes.placer(_famille_haut, FAMILLE_HAUT)
+	Textes.placer(_famille_bas, FAMILLE_BAS)
 	# Ce qui est en haut de la carte se lit depuis l'autre côté de la table.
-	for haut: Label in [_texte_haut, _date_haut]:
+	for haut: Label in [_texte_haut, _date_haut, _famille_haut]:
 		haut.pivot_offset = haut.size / 2.0
 		haut.rotation = PI
 	_date_bas.pivot_offset = _date_bas.size / 2.0
@@ -415,13 +423,6 @@ func _construire() -> void:
 	_visuel.add_child(_resultat)
 	Textes.placer(_resultat, Rect2(TAILLE / 2.0 - Vector2(70, 70), Vector2(140, 140)))
 	_resultat.pivot_offset = Vector2(70, 70)
-
-
-func _disposer() -> void:
-	# En main, l'événement n'est écrit qu'en bas : le joueur le lit depuis sa place.
-	_texte_haut.visible = _sur_frise
-	_date_haut.visible = _sur_frise
-	_rafraichir()
 
 
 func _rafraichir() -> void:
@@ -438,6 +439,10 @@ func _rafraichir() -> void:
 		Textes.ajuster(label, 20, 10)
 	for label: Label in [_texte_haut, _texte_bas]:
 		Textes.ajuster(label, 15, 9)
+	var famille := evenement.nom_famille()
+	for label: Label in [_famille_haut, _famille_bas]:
+		label.text = famille
+		Textes.ajuster(label, 11, 8)
 	_cadre.queue_redraw()
 
 
@@ -451,17 +456,18 @@ func _dessiner_corps() -> void:
 	_corps.draw_style_box(Style.boite(Color("#070c1a"), RAYON), Rect2(Vector2.ZERO, TAILLE))
 
 
-## Cadran en filigrane, dans le coin, pour la texture du fond.
+## Cadrans en filigrane, dans deux coins opposés, pour la texture du fond.
 func _dessiner_filigrane() -> void:
-	var centre := Vector2(TAILLE.x * 0.85, TAILLE.y * 0.12)
+	var coin := Vector2(TAILLE.x * 0.85, TAILLE.y * 0.12)
 	var couleur := Color(1, 1, 1, 0.07)
-	for rayon: float in [60.0, 84.0, 108.0]:
-		_filigrane.draw_arc(centre, rayon, 0.0, TAU, 64, couleur, 1.5, true)
-	for i: int in 24:
-		var direction := Vector2.from_angle(TAU * i / 24.0)
-		_filigrane.draw_line(
-			centre + direction * 64.0, centre + direction * 72.0, couleur, 1.5, true
-		)
+	for centre: Vector2 in [coin, TAILLE - coin]:
+		for rayon: float in [60.0, 84.0, 108.0]:
+			_filigrane.draw_arc(centre, rayon, 0.0, TAU, 64, couleur, 1.5, true)
+		for i: int in 24:
+			var direction := Vector2.from_angle(TAU * i / 24.0)
+			_filigrane.draw_line(
+				centre + direction * 64.0, centre + direction * 72.0, couleur, 1.5, true
+			)
 
 
 ## Liseré de rareté, plaques de date.
@@ -477,9 +483,11 @@ func _dessiner_cadre() -> void:
 	_cadre.draw_style_box(
 		Style.boite(Color.TRANSPARENT, RAYON - 4, 1, Color(1, 1, 1, 0.18)), rect.grow(-5)
 	)
+	if not _famille_bas.text.is_empty():
+		var etiquette := Style.boite(Color(0.03, 0.05, 0.12, 0.72), 8)
+		_cadre.draw_style_box(etiquette, FAMILLE_BAS)
+		_cadre.draw_style_box(etiquette, FAMILLE_HAUT)
 	for plaque: Rect2 in [DATE_HAUT, DATE_BAS]:
-		if plaque == DATE_HAUT and not _sur_frise:
-			continue
 		_dessiner_plaque(plaque)
 
 
@@ -518,36 +526,19 @@ func _dessiner_resultat() -> void:
 	Style.dessiner_symbole(_resultat, symbole, Rect2(36, 36, 68, 68), Color.WHITE, 10.0)
 
 
-## Motif central de la face de catégorie (sans les bandes de l'ancien format) ; le shader
-## fond ses bords.
-func _motif(face: Texture2D) -> Texture2D:
-	if face == null:
-		return null
-	var taille_face := face.get_size()
-	var echelle := taille_face / Vector2(360, 614)
-	var decoupe := AtlasTexture.new()
-	decoupe.atlas = face
-	decoupe.region = Rect2(MOTIF.position * echelle, MOTIF.size * echelle)
-	var zone := Rect2(decoupe.region.position / taille_face, decoupe.region.size / taille_face)
-	(_image.material as ShaderMaterial).set_shader_parameter(
-		"zone", Vector4(zone.position.x, zone.position.y, zone.size.x, zone.size.y)
-	)
-	return decoupe
-
-
-## Fond de la carte : couleur de l'illustration en haut, nuit en bas.
+## Fond de la carte : couleur de la famille au centre, nuit aux deux bouts.
 func _degrade_vertical(teinte: Color) -> Texture2D:
 	var degrade := Gradient.new()
-	degrade.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-	degrade.colors = PackedColorArray(
-		[teinte.lightened(0.1), teinte.darkened(0.55), Color("#070c1a")]
-	)
+	degrade.offsets = PackedFloat32Array([0.0, 0.22, 0.5, 0.78, 1.0])
+	var nuit := Color("#070c1a")
+	var bord := teinte.darkened(0.55)
+	degrade.colors = PackedColorArray([nuit, bord, teinte.lightened(0.12), bord, nuit])
 	var texture := GradientTexture2D.new()
 	texture.gradient = degrade
 	texture.fill_from = Vector2(0.5, 0.0)
 	texture.fill_to = Vector2(0.5, 1.0)
 	texture.width = 8
-	texture.height = 64
+	texture.height = 128
 	return texture
 
 

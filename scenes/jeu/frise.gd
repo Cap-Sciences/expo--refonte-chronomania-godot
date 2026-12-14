@@ -46,7 +46,6 @@ func nombre() -> int:
 ## Pose une carte à l'index donné (elle quitte son calque en gardant sa place à l'écran).
 func poser(carte: Carte, index: int) -> void:
 	carte.reparent(_contenu, true)
-	carte.mode_frise(true)
 	_cartes.insert(clampi(index, 0, _cartes.size()), carte)
 	_trou = -1
 	centrer_sur(_cartes.find(carte))
