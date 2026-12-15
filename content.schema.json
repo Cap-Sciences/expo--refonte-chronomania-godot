@@ -2,19 +2,33 @@
 	"schema": 1,
 	"programme": "chronomania",
 	"version_contenu": 2,
+	"jeu": {
+		"principe": "Chronomania est un jeu de frise chronologique pour table tactile, de un à six joueurs placés autour de la table. À son tour, chacun reçoit une carte « événement » dont la date est cachée et la pose sur la frise, entre des cartes déjà posées. Les autres joueurs votent pour dire si elle est bien placée, puis la date se révèle. Quand la pioche est vide, on compare les scores.",
+		"public": "Tout public : familles, groupes scolaires, visiteurs d'un musée de sciences, en libre accès sur une borne, sans explication préalable.",
+		"ton": "Clair, factuel et vivant. Des phrases courtes, lues en quelques secondes autour d'une table et traduites dans plusieurs langues. Pas de jargon : un nom propre ou un chiffre précis vaut mieux qu'un adjectif.",
+		"regles": [
+			"Un joueur dispose de 30 secondes pour poser sa carte ; les autres ont 10 secondes pour voter si elle est bien placée.",
+			"Carte bien placée : 3 points, ou 2 points si le joueur a demandé l'indice avant de poser. Vote juste : 1 point.",
+			"L'indice se demande avant de poser : il doit aider à situer l'époque sans nommer l'événement ni donner sa date.",
+			"Une partie tire de 9 à 25 cartes de la difficulté choisie, selon le nombre de joueurs, carte de départ comprise. Pour une partie à six joueurs, il faut au moins 13 cartes faciles, 19 normales et 25 difficiles.",
+			"Les cartes sont rangées par année, quel que soit leur ordre dans la liste ; deux événements de la même année se départagent par le jour.",
+			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes."
+		],
+		"contenu": "Une thématique complète comprend : un titre et une accroche, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
+	},
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
 		"polices": ["titres", "texte"]
 	},
 	"emplacements": [
-		{ "id": "titre", "type": "texte", "libelle": "Titre du thème", "aide": "Affiché sur l'accueil, par exemple « Odyssée de l'espace ».", "traduit": true, "max": 40, "lignes": 1 },
-		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "traduit": true, "max": 120, "lignes": 2 },
+		{ "id": "titre", "type": "texte", "libelle": "Titre du thème", "aide": "Affiché sur l'accueil, par exemple « Odyssée de l'espace ».", "consignes": "Le nom de la thématique, court, sans sous-titre : un sujet, une époque ou un lieu. Il s'affiche en grand sur l'écran d'accueil.", "exemple": "Odyssée de l'espace", "traduit": true, "max": 40, "lignes": 1 },
+		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "consignes": "Une invitation à jouer qui rappelle le principe (remettre l'histoire dans l'ordre, chacun son tour), sans citer de date précise.", "exemple": "Remettez l'histoire dans l'ordre : chacun son tour, placez votre carte sur la frise.", "traduit": true, "max": 120, "lignes": 2 },
 		{
 			"id": "ecrans",
 			"type": "groupe",
 			"libelle": "Fonds d'écran",
 			"champs": [
-				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi de l'écran titre et des choix de langue et de difficulté.", "ratio": [16, 9], "taille_min": [1280, 720] }
+				{ "id": "table", "type": "image", "libelle": "Fond de la table de jeu", "aide": "Sans texte. Image 1920 × 1080, vue d'en haut : les joueurs sont tout autour. Fond aussi de l'écran titre et des choix de langue et de difficulté.", "consignes": "Une ambiance qui évoque la thématique, avec des zones sombres et peu chargées : les cartes et les textes doivent rester lisibles par-dessus.", "ratio": [16, 9], "taille_min": [1280, 720] }
 			]
 		},
 		{
@@ -22,41 +36,47 @@
 			"type": "liste",
 			"libelle": "Familles de cartes",
 			"aide": "Une famille donne aux cartes leur dessin, leur couleur et le nom affiché dessus. Une carte désigne sa famille par son code.",
+			"consignes": "Regrouper les cartes en une dizaine de grandes familles de sujets, équilibrées (aucune ne dépasse un quart des cartes), faciles à reconnaître par leur dessin.",
 			"min": 1,
 			"max": 40,
+			"cible": 8,
 			"champs": [
-				{ "id": "code", "type": "texte", "libelle": "Code", "aide": "Un mot court, sans espace, unique : « lune ». Les cartes le recopient.", "max": 30 },
-				{ "id": "nom", "type": "texte", "libelle": "Nom affiché", "traduit": true, "max": 26, "lignes": 1 },
-				{ "id": "couleur", "type": "couleur", "libelle": "Couleur des cartes", "aide": "Fond des cartes de la famille. Assez foncée pour qu'un dessin clair ressorte." },
-				{ "id": "image", "type": "image", "libelle": "Dessin", "aide": "Le sujet seul, sur fond transparent, sans texte ni cadre. Le jeu l'affiche deux fois, tête-bêche, pour que la carte se lise dans les deux sens.", "ratio": [1, 1], "taille_min": [300, 300] }
+				{ "id": "code", "type": "texte", "libelle": "Code", "aide": "Un mot court, sans espace, unique : « lune ». Les cartes le recopient.", "consignes": "Un mot en minuscules, sans accent ni espace, tiré du nom de la famille. Il ne change plus une fois les cartes écrites.", "exemple": "lune", "max": 30 },
+				{ "id": "nom", "type": "texte", "libelle": "Nom affiché", "consignes": "Un à trois mots que comprend un enfant, dans chaque langue. Le nom de la famille s'imprime sur les cartes.", "exemple": "La Lune", "traduit": true, "max": 26, "lignes": 1 },
+				{ "id": "couleur", "type": "couleur", "libelle": "Couleur des cartes", "aide": "Fond des cartes de la famille. Assez foncée pour qu'un dessin clair ressorte.", "consignes": "Foncée et sobre. Deux familles voisines doivent se distinguer au premier coup d'œil.", "exemple": "#434795" },
+				{ "id": "image", "type": "image", "libelle": "Dessin", "aide": "Le sujet seul, sur fond transparent, sans texte ni cadre. Le jeu l'affiche deux fois, tête-bêche, pour que la carte se lise dans les deux sens.", "consignes": "Un motif simple en aplat, de une à trois couleurs claires, qui évoque la famille sans la nommer. Aucun texte, aucun cadre.", "ratio": [1, 1], "taille_min": [300, 300] }
 			]
 		},
 		{
 			"id": "evenements",
 			"type": "liste",
 			"libelle": "Cartes événements",
-			"aide": "Le jeu range les cartes d'après leur année, quel que soit leur ordre dans la liste. Il faut au moins 25 cartes par difficulté pour une partie à 6 joueurs.",
+			"aide": "Le jeu range les cartes d'après leur année, quel que soit leur ordre dans la liste. Il faut au moins 13 cartes faciles, 19 normales et 25 difficiles pour une partie à 6 joueurs.",
+			"consignes": "Chaque carte est un fait daté, que le joueur peut situer par déduction et non par chance. Répartir les cartes sur toutes les familles et sur les trois difficultés.",
 			"min": 10,
 			"max": 300,
+			"cible": 100,
 			"champs": [
-				{ "id": "date", "type": "texte", "libelle": "Date affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle »…", "traduit": true, "max": 30, "lignes": 1 },
-				{ "id": "annee", "type": "nombre", "libelle": "Année (pour le classement)", "aide": "Non affichée. 1969, ou -240 avant J.-C. Pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969." },
-				{ "id": "evenement", "type": "texte", "libelle": "Événement", "traduit": true, "max": 120, "lignes": 4 },
-				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère d'époque, proposé au joueur contre un point.", "traduit": true, "max": 130, "lignes": 4 },
+				{ "id": "date", "type": "texte", "libelle": "Date affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle »…", "consignes": "La date comme on veut la lire, dans l'usage de chaque langue (jour.mois.année en français, mois.jour.année en anglais). Sans l'événement, sans commentaire.", "exemple": "21.07.1969", "traduit": true, "max": 30, "lignes": 1 },
+				{ "id": "annee", "type": "nombre", "libelle": "Année (pour le classement)", "aide": "Non affichée. 1969, ou -240 avant J.-C. Pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969, -44,0315 pour le 15 mars 44 avant J.-C. Sans mois ni jour connus, l'année seule suffit.", "consignes": "Doit correspondre exactement à la date affichée. Avant J.-C. : un nombre négatif.", "exemple": 1969.0721 },
+				{ "id": "evenement", "type": "texte", "libelle": "Événement", "consignes": "Une phrase qui dit ce qui s'est passé, sans la date ni l'année et sans repère d'époque : le joueur doit pouvoir le situer par déduction. Un fait vérifiable, connu de plusieurs sources.", "exemple": "Neil Armstrong pose le pied sur la Lune.", "traduit": true, "max": 120, "lignes": 4 },
+				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère d'époque, proposé au joueur contre un point.", "consignes": "Un repère d'un autre domaine, de la même époque (une naissance, une œuvre, une invention) qui aide à situer l'année sans nommer l'événement ni donner sa date. Un fait exact, vérifié.", "exemple": "La même année, les Beatles publient l'album « Abbey Road ».", "traduit": true, "max": 130, "lignes": 4 },
 				{
 					"id": "difficulte",
 					"type": "choix",
 					"libelle": "Difficulté",
+					"consignes": "Facile : connu de presque tout le monde. Moyen : connu des curieux. Difficile : réservé aux passionnés. Viser un tiers de cartes pour chaque niveau.",
+					"exemple": "facile",
 					"options": [
 						{ "valeur": "facile", "libelle": "Facile" },
 						{ "valeur": "moyen", "libelle": "Moyen" },
 						{ "valeur": "difficile", "libelle": "Difficile" }
 					]
 				},
-				{ "id": "categorie", "type": "texte", "libelle": "Famille", "aide": "Le code d'une famille de la liste « Familles de cartes ».", "max": 30 },
-				{ "id": "illustration", "type": "image", "libelle": "Illustration propre à la carte", "aide": "Facultative : remplace le dessin de la famille. Image carrée, affichée deux fois, tête-bêche.", "optionnel": true, "ratio": [1, 1], "taille_min": [300, 300] },
-				{ "id": "photo", "type": "image", "libelle": "Photo", "aide": "Montrée aux joueurs après le résultat. Une photo ou une vidéo, pas les deux.", "optionnel": true },
-				{ "id": "video", "type": "video", "libelle": "Vidéo", "aide": "Courte (moins de 30 s), sans son indispensable : elle passe dans chaque zone de joueur.", "optionnel": true, "duree_max": 60 }
+				{ "id": "categorie", "type": "texte", "libelle": "Famille", "aide": "Le code d'une famille de la liste « Familles de cartes ».", "consignes": "Recopier exactement le code d'une famille de la liste « Familles de cartes ». Chaque famille doit avoir plusieurs cartes.", "exemple": "lune", "reference": "categories.code", "max": 30 },
+				{ "id": "illustration", "type": "image", "libelle": "Illustration propre à la carte", "aide": "Facultative : remplace le dessin de la famille. Image carrée, affichée deux fois, tête-bêche.", "consignes": "À n'utiliser que si le dessin de la famille ne convient pas à cette carte. Même style que les dessins des familles.", "optionnel": true, "ratio": [1, 1], "taille_min": [300, 300] },
+				{ "id": "photo", "type": "image", "libelle": "Photo", "aide": "Montrée aux joueurs après le résultat. Une photo ou une vidéo, pas les deux.", "consignes": "Une photo dont on a les droits, lisible sur une table tactile, sans texte ajouté.", "optionnel": true },
+				{ "id": "video", "type": "video", "libelle": "Vidéo", "aide": "Courte (moins de 30 s), sans son indispensable : elle passe dans chaque zone de joueur.", "consignes": "Une courte séquence, sans son indispensable.", "optionnel": true, "duree_max": 60 }
 			]
 		},
 		{
@@ -77,6 +97,7 @@
 			"id": "interface",
 			"type": "groupe",
 			"libelle": "Textes de l'interface",
+			"consignes": "Ces textes sont les mêmes d'une thématique à l'autre : reprendre ceux du pack d'Odyssée de l'espace et les traduire dans chaque langue, sans changer le sens des règles.",
 			"champs": [
 				{ "id": "toucher_ecran", "type": "texte", "libelle": "Écran titre : « Touchez l'écran pour jouer »", "traduit": true, "max": 40 },
 				{ "id": "precedent", "type": "texte", "libelle": "Bouton « Précédent »", "aide": "Retour à l'écran d'avant (langue, difficulté).", "traduit": true, "max": 14 },
@@ -88,9 +109,9 @@
 				{ "id": "point", "type": "texte", "libelle": "Score : « point » (singulier)", "traduit": true, "max": 10 },
 				{ "id": "points", "type": "texte", "libelle": "Score : « points » (pluriel)", "traduit": true, "max": 10 },
 				{ "id": "regle_titre", "type": "texte", "libelle": "Règle des points : titre", "aide": "Montrée dans la place d'un joueur inscrit, avant la partie. Par exemple « Vous gagnerez : ».", "traduit": true, "max": 30 },
-				{ "id": "regle_bien_placee", "type": "texte", "libelle": "Règle : carte bien placée", "traduit": true, "max": 60, "lignes": 2 },
-				{ "id": "regle_indice", "type": "texte", "libelle": "Règle : bien placée avec l'indice", "traduit": true, "max": 70, "lignes": 2 },
-				{ "id": "regle_vote", "type": "texte", "libelle": "Règle : vote juste", "traduit": true, "max": 60, "lignes": 2 },
+				{ "id": "regle_bien_placee", "type": "texte", "libelle": "Règle : carte bien placée", "consignes": "Doit annoncer 3 points, comme le jeu les attribue.", "exemple": "3 points par réponse juste", "traduit": true, "max": 60, "lignes": 2 },
+				{ "id": "regle_indice", "type": "texte", "libelle": "Règle : bien placée avec l'indice", "consignes": "Doit annoncer 2 points, comme le jeu les attribue.", "exemple": "2 points par réponse juste avec utilisation de l'indice", "traduit": true, "max": 70, "lignes": 2 },
+				{ "id": "regle_vote", "type": "texte", "libelle": "Règle : vote juste", "consignes": "Doit annoncer 1 point, comme le jeu l'attribue.", "exemple": "1 point par vote juste", "traduit": true, "max": 60, "lignes": 2 },
 				{ "id": "passe", "type": "texte", "libelle": "Bout gauche de la frise : « Passé »", "traduit": true, "max": 8 },
 				{ "id": "futur", "type": "texte", "libelle": "Bout droit de la frise : « Futur »", "traduit": true, "max": 8 },
 				{ "id": "question_vote", "type": "texte", "libelle": "Question du vote", "aide": "Au-dessus des boutons ✓ et ✗ des autres joueurs.", "traduit": true, "max": 40, "lignes": 2 },

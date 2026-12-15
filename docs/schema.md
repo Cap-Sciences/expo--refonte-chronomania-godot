@@ -91,6 +91,7 @@ Il est à la racine du projet Godot, écrit à la main et versionné avec le cod
 | `schema` | oui | Version de **ce format** de schéma. Aujourd'hui `1`. |
 | `programme` | oui | Nom du programme, le même que son dossier sur les bornes (`/opt/apps/<programme>`) : `tornados`, `memory-poker`… |
 | `version_contenu` | oui | Version du **contenu attendu** par ce programme (entier). Voir « Compatibilité ». |
+| `jeu` | non | Description du jeu, en lecture seule, pour qui rédige ou génère un contenu. Voir « Décrire le jeu à qui remplit le contenu ». |
 | `charte` | non | Rôles de la charte graphique que le jeu utilise. Voir « La charte graphique ». |
 | `emplacements` | oui | La liste des emplacements, dans l'ordre où le CMS les présente. |
 
@@ -102,6 +103,8 @@ Il est à la racine du projet Godot, écrit à la main et versionné avec le cod
 | `type` | oui | Voir le tableau des types. |
 | `libelle` | oui | Nom affiché dans le CMS, en français, pour une personne qui n'est pas développeuse. |
 | `aide` | non | Une phrase d'aide sous le champ dans le CMS. |
+| `consignes` | non | Ce qu'il faut savoir pour bien remplir l'emplacement : ton, longueur visée, pièges. S'adresse à qui rédige ou génère le contenu. Le jeu ne la lit pas. |
+| `exemple` | non | Une valeur réelle, du type de l'emplacement (`texte`, `nombre`, `oui_non`, `choix`, `couleur`), écrite pour une seule langue. Vérifiée comme une valeur du pack. |
 | `traduit` | non | `true` : une valeur par langue (`{ "fr": …, "en": … }`). Par défaut `false`. Possible pour `texte`, `image` (texte dessiné, une image par langue), `son` et `video` (une voix off par langue). |
 | `optionnel` | non | `true` : le pack peut laisser l'emplacement vide, et le jeu doit s'en passer. Par défaut, tout est obligatoire. |
 
@@ -115,11 +118,28 @@ images, sons, vidéos, charte). Les **règles** (durée d'une partie, nombre de 
 permises, chronomètre…) restent dans le jeu, réglées par le développeur, et n'apparaissent pas dans
 le CMS. La médiation ne peut donc pas rendre un jeu injouable depuis le CMS.
 
+## Décrire le jeu à qui remplit le contenu
+
+Le schéma dit **quoi** saisir ; le bloc `jeu` dit **pour quoi faire**, afin qu'une personne ou un
+générateur remplisse les emplacements en comprenant le jeu. Il est en lecture seule : il décrit les
+règles, il ne les règle pas (voir plus haut).
+
+| Clé | Obligatoire | Rôle |
+|---|---|---|
+| `principe` | oui | Ce qu'est le jeu et comment on y joue, en quelques phrases. |
+| `public` | non | À qui il s'adresse. |
+| `ton` | non | Le ton des textes. |
+| `regles` | non | Les règles utiles à qui rédige, une phrase chacune (ce que rapporte un indice, combien de cartes dans une partie…). |
+| `contenu` | non | Ce que doit contenir une thématique complète, et comment le répartir. |
+
+Les chiffres cités ici sont recopiés du code : quand une règle change dans le jeu, il faut mettre
+le texte à jour.
+
 ## Les types
 
 | Type | Valeur dans `content.json` | Contraintes possibles |
 |---|---|---|
-| `texte` | une chaîne | `min`, `max` (nombre de caractères), `lignes` (nombre de lignes au plus) |
+| `texte` | une chaîne | `min`, `max` (nombre de caractères), `lignes` (nombre de lignes au plus), `reference` (voir « Référence à une autre liste ») |
 | `nombre` | un nombre | `min`, `max`, `entier` (`true` : sans décimale), `unite` (affichée dans le CMS : `"s"`, `"px"`) |
 | `oui_non` | `true` ou `false` | aucune |
 | `choix` | une des `valeur` des options | `options` : `[{ "valeur": …, "libelle": … }]` (obligatoire) |
@@ -129,7 +149,7 @@ le CMS. La médiation ne peut donc pas rendre un jeu injouable depuis le CMS.
 | `video` | un chemin, ou un objet avec sous-titres | `formats`, `taille_max`, `duree_max`, `sous_titres` |
 | `police` | un chemin de fichier | `formats` |
 | `groupe` | un objet `{ <id du champ>: valeur, … }` | `champs` (obligatoire) |
-| `liste` | un tableau d'objets | `champs` (obligatoire), `min`, `max`, `fixes` |
+| `liste` | un tableau d'objets | `champs` (obligatoire), `min`, `max`, `fixes`, `cible` (nombre d'éléments visé) |
 
 **`oui_non` : à utiliser seulement pour montrer ou cacher un élément de contenu selon la
 thématique** (les crédits sous les images, un logo partenaire…). Une règle du jeu n'en est pas un
@@ -223,9 +243,20 @@ d'en retirer. Chaque élément du pack porte alors son `id` :
 
 Valeur : `"cartes": [ { "id": "poumon", "nom": { "fr": "Poumon", "en": "Lung" }, "image": "cartes/poumon.png" }, … ]`.
 
+**Nombre visé.** `cible` dit combien d'éléments on attend d'une thématique complète (« 100 cartes »),
+alors que `min` et `max` sont les bornes que le jeu accepte. Elle doit rester entre les deux, et
+n'a pas de sens avec `fixes`. Elle ne sert qu'à celui qui remplit la liste : le jeu ne la vérifie pas.
+
 Une liste peut contenir des groupes, et une liste peut être imbriquée dans une autre (les images
 d'un thème de professeur démoniak, par exemple). Il n'y a pas de limite de profondeur, mais au-delà
 de deux niveaux, le formulaire du CMS devient difficile à lire.
+
+### Référence à une autre liste
+
+Un champ `texte` peut n'accepter que les valeurs d'un champ d'une liste de premier niveau, avec
+`"reference": "<liste>.<champ>"` : par exemple `"reference": "categories.code"` sur la famille d'une
+carte. Le champ visé doit être un `texte` non traduit. Le jeu signale (sans bloquer) une valeur qui
+ne figure pas dans la liste ; le CMS pourra en faire un menu.
 
 ## La charte graphique
 
@@ -364,6 +395,10 @@ fichier (`questions.json`, `themes.json`…).
 
 - **Ajouter un emplacement optionnel**, assouplir une contrainte, changer un libellé : la version
   ne change pas. Un ancien pack reste valide.
+- **Ajouter `jeu`, `consignes`, `exemple`, `reference` ou `cible`** : la version ne change pas,
+  ces clés ne changent pas la forme du contenu. Un template qui ne les connaît pas refuse le
+  schéma (« clé inconnue ») : un jeu qui les utilise demande ce template ou un plus récent. Le
+  CMS les ignore tant qu'il ne les lit pas.
 - **Retirer ou renommer un emplacement**, changer son type, ajouter un emplacement obligatoire,
   durcir une contrainte : on incrémente `version_contenu`.
 

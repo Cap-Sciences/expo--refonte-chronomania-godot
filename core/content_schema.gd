@@ -26,11 +26,18 @@ const FORMATS := {
 	"police": ["ttf", "otf", "woff", "woff2"],
 }
 
-## Clés communes à tous les emplacements.
-const COMMON_KEYS := ["id", "type", "libelle", "aide", "traduit", "optionnel"]
+## Clés du bloc `jeu` : le jeu décrit, en lecture seule, à qui rédige ou génère un contenu.
+const JEU_KEYS := ["principe", "public", "ton", "regles", "contenu"]
+## Clés communes à tous les emplacements. `consignes` et `exemple` guident celui qui remplit
+## l'emplacement (la médiation ou un générateur) : le jeu ne les lit pas.
+const COMMON_KEYS := [
+	"id", "type", "libelle", "aide", "consignes", "exemple", "traduit", "optionnel"
+]
+## Types dont `exemple` est une valeur simple, vérifiée comme une valeur du pack.
+const EXAMPLE_TYPES := ["texte", "nombre", "oui_non", "choix", "couleur"]
 ## Clés propres à chaque type.
 const TYPE_KEYS := {
-	"texte": ["min", "max", "lignes"],
+	"texte": ["min", "max", "lignes", "reference"],
 	"nombre": ["min", "max", "entier", "unite"],
 	"oui_non": [],
 	"choix": ["options"],
@@ -40,7 +47,7 @@ const TYPE_KEYS := {
 	"video": ["formats", "taille_max", "duree_max", "sous_titres"],
 	"police": ["formats"],
 	"groupe": ["champs"],
-	"liste": ["champs", "min", "max", "fixes"],
+	"liste": ["champs", "min", "max", "fixes", "cible"],
 }
 ## Types qui acceptent `traduit` : un texte, une voix off, une image dont le texte est dessiné
 ## (une image par langue, voir docs/schema.md « Le texte dessiné dans une image »).
@@ -95,13 +102,17 @@ func _error(message: String) -> void:
 
 
 func _check() -> void:
-	_check_keys(data, ["schema", "programme", "version_contenu", "charte", "emplacements"], "")
+	_check_keys(
+		data, ["schema", "programme", "version_contenu", "jeu", "charte", "emplacements"], ""
+	)
 	if not is_int(data.get("schema")) or int(data.get("schema")) != FORMAT:
 		_error('"schema" doit valoir %d (format compris par ce template)' % FORMAT)
 	if not data.get("programme") is String or str(data.get("programme")).is_empty():
 		_error('"programme" manquant')
 	if not is_int(data.get("version_contenu")) or int(data.get("version_contenu")) < 1:
 		_error('"version_contenu" doit être un entier positif')
+	if data.has("jeu"):
+		_check_jeu(data.jeu)
 	if data.has("charte"):
 		_check_charte(data.charte)
 	if not data.get("emplacements") is Array:
@@ -109,6 +120,7 @@ func _check() -> void:
 		return
 	_check_fields(data.emplacements, "")
 	_check_interface(data.emplacements)
+	_check_references(data.emplacements, "")
 
 
 ## Le groupe réservé `interface` : seulement des textes traduits, dont l'identifiant sert de clé
@@ -130,6 +142,27 @@ func _check_interface(fields: Array) -> void:
 						% [INTERFACE, child.get("id")]
 					)
 				)
+
+
+## Le bloc `jeu` : un objet de textes (et une liste de règles), dont `principe` est obligatoire.
+func _check_jeu(jeu: Variant) -> void:
+	if not jeu is Dictionary:
+		_error('"jeu" doit être un objet')
+		return
+	_check_keys(jeu, JEU_KEYS, "jeu")
+	if not jeu.get("principe") is String or str(jeu.get("principe")).strip_edges().is_empty():
+		_error('jeu : "principe" manquant')
+	for key: String in ["public", "ton", "contenu"]:
+		if jeu.has(key) and (not jeu[key] is String or str(jeu[key]).strip_edges().is_empty()):
+			_error('jeu : "%s" doit être un texte non vide' % key)
+	if jeu.has("regles"):
+		var rules: Variant = jeu.regles
+		if not rules is Array or (rules as Array).is_empty():
+			_error('jeu : "regles" doit être une liste non vide de textes')
+		else:
+			for rule: Variant in rules:
+				if not rule is String or str(rule).strip_edges().is_empty():
+					_error('jeu : chaque règle de "regles" doit être un texte non vide')
 
 
 func _check_charte(charte: Variant) -> void:
@@ -179,6 +212,11 @@ func _check_field(field: Dictionary, where: String) -> void:
 	if not field.get("libelle") is String or str(field.get("libelle")).strip_edges().is_empty():
 		_error('%s : "libelle" manquant' % where)
 	_check_type(field, "aide", TYPE_STRING, where)
+	if (
+		field.has("consignes")
+		and (not field.consignes is String or str(field.consignes).strip_edges().is_empty())
+	):
+		_error('%s : "consignes" doit être un texte non vide' % where)
 	_check_type(field, "traduit", TYPE_BOOL, where)
 	_check_type(field, "optionnel", TYPE_BOOL, where)
 	if field.get("traduit") == true and type not in TRANSLATABLE:
@@ -188,10 +226,14 @@ func _check_field(field: Dictionary, where: String) -> void:
 				% [where, type]
 			)
 		)
+	if field.has("exemple"):
+		_check_example(field, type, where)
 	match type:
 		"texte":
 			_check_range(field, where, true)
 			_check_count(field, "lignes", where)
+			if field.has("reference") and not field.reference is String:
+				_error('%s : "reference" doit valoir "liste.champ"' % where)
 		"nombre":
 			_check_type(field, "min", TYPE_FLOAT, where)
 			_check_type(field, "max", TYPE_FLOAT, where)
@@ -220,6 +262,80 @@ func _check_field(field: Dictionary, where: String) -> void:
 			_check_range(field, where, false)
 			if field.has("fixes"):
 				_check_fixes(field, where)
+			if field.has("cible"):
+				_check_target(field, where)
+
+
+## `exemple` : une valeur du pack, d'un seul exemplaire (pas par langue), du type de l'emplacement.
+func _check_example(field: Dictionary, type: String, where: String) -> void:
+	if type not in EXAMPLE_TYPES:
+		_error('%s : pas d\'"exemple" pour un emplacement %s' % [where, type])
+		return
+	var example: Variant = field.exemple
+	var valid := false
+	match type:
+		"texte":
+			valid = example is String
+		"nombre":
+			valid = _is_number(example)
+		"oui_non":
+			valid = example is bool
+		"couleur":
+			valid = PackChecker.is_color(example)
+		"choix":
+			var options: Variant = field.get("options")
+			if options is Array:
+				for option: Variant in options:
+					if option is Dictionary and option.get("valeur") == example:
+						valid = true
+			else:
+				valid = true  # Les options mal formées sont déjà signalées.
+	if not valid:
+		_error('%s : "exemple" n\'est pas une valeur valide pour ce type' % where)
+
+
+## `cible` : le nombre d'éléments visé pour une liste, dans ses bornes.
+func _check_target(field: Dictionary, where: String) -> void:
+	if field.has("fixes"):
+		_error('%s : "fixes" impose déjà le nombre d\'éléments (retirer "cible")' % where)
+		return
+	_check_count(field, "cible", where)
+	if not is_int(field.cible):
+		return
+	if is_int(field.get("min")) and field.cible < field.min:
+		_error('%s : "cible" plus petite que "min"' % where)
+	if is_int(field.get("max")) and field.cible > field.max:
+		_error('%s : "cible" plus grande que "max"' % where)
+
+
+## `reference` : « liste.champ », un champ texte d'une liste de premier niveau, dont les valeurs
+## sont les seules permises ici.
+func _check_references(fields: Array, parent: String) -> void:
+	for field: Variant in fields:
+		if not field is Dictionary:
+			continue
+		var where := _join(parent, str(field.get("id", "")))
+		if field.get("type") == "texte" and field.get("reference") is String:
+			_check_reference(field, where)
+		if field.get("type") in ["groupe", "liste"] and field.get("champs") is Array:
+			_check_references(field.champs, where)
+
+
+func _check_reference(field: Dictionary, where: String) -> void:
+	var parts := str(field.reference).split(".")
+	if parts.size() != 2:
+		_error('%s : "reference" doit valoir "liste.champ"' % where)
+		return
+	var target: Variant = null
+	for top: Variant in get_emplacements():
+		if top is Dictionary and top.get("id") == parts[0] and top.get("type") == "liste":
+			for child: Variant in top.get("champs", []):
+				if child is Dictionary and child.get("id") == parts[1]:
+					target = child
+	if target == null:
+		_error('%s : "reference" %s ne désigne aucun champ d\'une liste' % [where, field.reference])
+	elif target.get("type") != "texte" or target.get("traduit", false):
+		_error('%s : "reference" %s doit désigner un texte non traduit' % [where, field.reference])
 
 
 func _check_children(field: Dictionary, where: String) -> void:
