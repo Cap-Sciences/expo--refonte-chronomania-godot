@@ -37,8 +37,12 @@ func a_annee() -> bool:
 	return _item.has("annee")
 
 
+## Année de classement. Avant J.-C., le jour s'ajoute à l'année : -44,0315 (15 mars) se range
+## après -44,0101 (1er janvier), pas avant.
 func annee() -> float:
-	return _item.number("annee")
+	var valeur := _item.number("annee")
+	var entiere := float(int(valeur))
+	return entiere + absf(valeur - entiere)
 
 
 ## Code de la famille de la carte.

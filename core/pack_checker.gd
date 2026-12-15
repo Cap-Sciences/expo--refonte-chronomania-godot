@@ -202,6 +202,20 @@ func _check_text(field: Dictionary, value: Variant, where: String) -> void:
 		_error("%s : %d caractères, %d au plus" % [where, text.length(), field.max])
 	if field.has("lignes") and text.count("\n") + 1 > int(field.lignes):
 		_error("%s : %d lignes, %d au plus" % [where, text.count("\n") + 1, field.lignes])
+	if field.has("reference") and text not in _reference_values(str(field.reference)):
+		_error('%s : "%s" ne figure pas parmi les valeurs de %s' % [where, text, field.reference])
+
+
+## Valeurs d'un champ de liste désigné par une `reference` (« liste.champ »).
+func _reference_values(reference: String) -> Array:
+	var parts := reference.split(".")
+	var values := []
+	var items: Variant = content.get(parts[0]) if parts.size() == 2 else null
+	if items is Array:
+		for item: Variant in items:
+			if item is Dictionary and item.get(parts[1]) is String:
+				values.append(item[parts[1]])
+	return values
 
 
 func _check_number(field: Dictionary, value: Variant, where: String) -> void:
