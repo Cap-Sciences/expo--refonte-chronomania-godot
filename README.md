@@ -5,19 +5,23 @@ tour, un joueur pose sa carte événement sur la frise ; les autres votent « bi
 date se révèle, les points tombent, puis la photo ou la vidéo de l'événement s'affiche.
 
 Refonte en Godot de Chronomania v1.17 (Unity 5.6, 2017), sans Navinum ni Spinetix : le jeu tourne
-hors ligne. **Un pack = un thème** (Odyssée de l'espace, archéologie, aviation, climat, économie).
+hors ligne.
+
+**Le jeu n'a pas de thèmes à lui** : son contenu vient de la thématique de l'exposition, saisie
+dans le CMS, qui habille tous ses interactifs à la fois. Le pack intégré (`odyssee`, sur l'espace)
+sert de démonstration et de repli.
 
 | Où | Quoi |
 |---|---|
-| `content.schema.json` | Ce que la médiation peut changer : titre, fond de la table, familles de cartes (nom, illustration), cartes (date, année, événement, indice, difficulté, famille, photo ou vidéo), sons, textes de l'interface |
-| `content/` | Pack intégré : le thème Odyssée de l'espace |
+| `content.schema.json` | Ce que la médiation peut changer : sous-titre et accroche de l'accueil, fond de la table, familles de cartes (nom, illustration), cartes (date, année, événement, indice, difficulté, famille, photo ou vidéo), sons, textes de l'interface |
+| `content/` | Pack intégré : démonstration et repli, sur l'espace |
 | `scenes/main/` | Accueil : langue et difficulté |
 | `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
 | `scenes/jeu/regles.gd` | Règles du jeu (durées, nombre de cartes, points), reprises de l'ancien `config.conf` |
 | `scenes/commun/` | Bouton multitouch, textes ajustés, couleurs de la charte, sons |
 | `scenes/commun/style.gd` | Style graphique : panneaux, couleurs des joueurs, polices, pictogrammes ; tout est dessiné en code |
-| `tools/illustrations/` | Sources SVG des illustrations d'Odyssée de l'espace et leur rendu en PNG |
-| `tools/convertir_theme.py` | Convertit un ancien thème Unity (`Data/Themes/<thème>/`) en pack |
+| `tools/illustrations/` | Sources SVG des illustrations du pack intégré et leur rendu en PNG |
+| `tools/controler_schema.py` | Vérifie que la description du jeu dans le schéma suit les règles du code |
 
 **Places autour de la table** : export `places_actives` de `scenes/jeu/jeu.tscn` (ordre : en bas à
 droite, puis dans le sens inverse des aiguilles d'une montre). Par défaut, les places des petits
@@ -38,19 +42,6 @@ préciser le 21 juillet), pas sur la date affichée ni sur leur place dans la li
 plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour
 essayer le jeu à la souris ; l'émulation tactile → souris est coupée (sinon un doigt compterait
 deux fois).
-
-**Convertir un ancien thème** (Python 3.8+ et Pillow). Le script produit encore l'ancien format
-(`version_contenu` 1), que le jeu refuse désormais : il reste à l'adapter.
-
-```bash
-python tools/convertir_theme.py "<Data/Themes/aviation>" <pack de sortie> --sons "<Assets/Data/11_Son>"
-godot --headless -- --validate --content <pack de sortie absolu>
-```
-
-Le script lit les CSV avec leurs guillemets (les `;` dans un texte ne cassent plus une carte),
-trie les cartes par NUMERO (l'ordre chronologique), recadre la face des anciennes textures de
-catégories, ramène les fonds à 1920 × 1080, réencode les images que Godot refuse (CMYK, faux PNG)
-et renomme les vidéos `.ogg` (Theora) en `.ogv`.
 
 ---
 
