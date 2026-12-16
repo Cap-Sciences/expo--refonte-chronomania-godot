@@ -22,14 +22,18 @@ const ECHELLE_MAIN := 0.67
 const RAYON := 18
 ## Zones de la carte, symétriques par rapport à son centre.
 const TEXTE_HAUT := Rect2(12, 8, 162, 54)
-const DATE_HAUT := Rect2(36, 64, 114, 28)
+const DATE_HAUT := Rect2(14, 64, 158, 28)
 const FAMILLE_HAUT := Rect2(24, 94, 138, 15)
 ## Les deux exemplaires du dessin, côte à côte et décalés, entre les deux noms de famille.
 const DESSIN_HAUT := Rect2(12, 109, 84, 84)
 const DESSIN_BAS := Rect2(90, 125, 84, 84)
 const FAMILLE_BAS := Rect2(24, 209, 138, 15)
-const DATE_BAS := Rect2(36, 226, 114, 28)
+const DATE_BAS := Rect2(14, 226, 158, 28)
 const TEXTE_BAS := Rect2(12, 256, 162, 54)
+## La plaque de date s'élargit avec le texte, de cette largeur à celle de DATE_HAUT ; le texte
+## reste à DATE_MARGE de ses bouts en pointe.
+const PLAQUE_MIN := 114.0
+const DATE_MARGE := 16.0
 ## Inclinaison selon la vitesse (radians par pixel/seconde) et inclinaison maximale.
 const INCLINAISON := 0.00042
 const INCLINAISON_MAX := 0.32
@@ -48,6 +52,7 @@ var _doigt := -1
 var _prise := Vector2.ZERO
 var _tween: Tween
 var _date_visible := false
+var _largeur_plaque := PLAQUE_MIN
 var _bien_placee := false
 var _face_visible := true
 var _rarete := Color.WHITE
@@ -405,8 +410,11 @@ func _construire() -> void:
 		label.add_theme_constant_override("shadow_outline_size", 4)
 	Textes.placer(_texte_haut, TEXTE_HAUT)
 	Textes.placer(_texte_bas, TEXTE_BAS)
-	Textes.placer(_date_haut, DATE_HAUT)
-	Textes.placer(_date_bas, DATE_BAS)
+	var marge := Vector2(DATE_MARGE, 0)
+	Textes.placer(_date_haut, Rect2(DATE_HAUT.position + marge, DATE_HAUT.size - marge * 2))
+	Textes.placer(_date_bas, Rect2(DATE_BAS.position + marge, DATE_BAS.size - marge * 2))
+	for label: Label in [_date_haut, _date_bas]:
+		label.add_theme_constant_override("line_spacing", -3)
 	Textes.placer(_famille_haut, FAMILLE_HAUT)
 	Textes.placer(_famille_bas, FAMILLE_BAS)
 	# Ce qui est en haut de la carte se lit depuis l'autre côté de la table.
@@ -436,7 +444,7 @@ func _rafraichir() -> void:
 		label.add_theme_color_override(
 			"font_color", Color("#241a00") if _date_visible else Color(_rarete, 0.9)
 		)
-		Textes.ajuster(label, 20, 10)
+		_ajuster_date(label)
 	for label: Label in [_texte_haut, _texte_bas]:
 		Textes.ajuster(label, 15, 9)
 	var famille := evenement.nom_famille()
@@ -444,6 +452,20 @@ func _rafraichir() -> void:
 		label.text = famille
 		Textes.ajuster(label, 11, 8)
 	_cadre.queue_redraw()
+
+
+## La date tient sur une ligne tant qu'elle reste lisible, sinon sur deux ; la plaque suit.
+func _ajuster_date(label: Label) -> void:
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	Textes.ajuster(label, 20, 13)
+	var police := label.get_theme_font("font")
+	var taille := label.get_theme_font_size("font_size")
+	var largeur := police.get_string_size(label.text.to_upper(), 0, -1, taille).x
+	_largeur_plaque = clampf(largeur + DATE_MARGE * 2.5, PLAQUE_MIN, DATE_BAS.size.x)
+	if largeur > label.size.x:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		Textes.ajuster(label, 13, 9)
+		_largeur_plaque = DATE_BAS.size.x
 
 
 func _dessiner_ombre() -> void:
@@ -488,7 +510,8 @@ func _dessiner_cadre() -> void:
 		_cadre.draw_style_box(etiquette, FAMILLE_BAS)
 		_cadre.draw_style_box(etiquette, FAMILLE_HAUT)
 	for plaque: Rect2 in [DATE_HAUT, DATE_BAS]:
-		_dessiner_plaque(plaque)
+		var retrait := (plaque.size.x - _largeur_plaque) / 2.0
+		_dessiner_plaque(plaque.grow_individual(-retrait, 0, -retrait, 0))
 
 
 ## Plaque de date en forme d'étiquette (bouts en pointe) : dorée si la date est révélée.
