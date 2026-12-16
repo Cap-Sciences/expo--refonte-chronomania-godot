@@ -14,14 +14,14 @@
 			"Les cartes sont rangées par année, quel que soit leur ordre dans la liste ; deux événements de la même année se départagent par le jour.",
 			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes."
 		],
-		"contenu": "Une thématique complète comprend : un titre et une accroche, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
+		"contenu": "Une thématique complète comprend : un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
 	},
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
 		"polices": ["titres", "texte"]
 	},
 	"emplacements": [
-		{ "id": "titre", "type": "texte", "libelle": "Titre du thème", "aide": "Affiché sur l'accueil, par exemple « Odyssée de l'espace ».", "consignes": "Le nom de la thématique, court, sans sous-titre : un sujet, une époque ou un lieu. Il s'affiche en grand sur l'écran d'accueil.", "exemple": "Odyssée de l'espace", "traduit": true, "max": 40, "lignes": 1 },
+		{ "id": "titre", "type": "texte", "libelle": "Sous-titre de l'accueil", "aide": "Sous le nom du jeu, sur l'écran d'accueil : le sujet de l'exposition, par exemple « Odyssée de l'espace ».", "consignes": "Le sujet de la thématique en quelques mots : un domaine, une époque ou un lieu. Il s'affiche sous le nom du jeu, qui ne change pas.", "exemple": "Odyssée de l'espace", "traduit": true, "max": 40, "lignes": 1 },
 		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "consignes": "Une invitation à jouer qui rappelle le principe (remettre l'histoire dans l'ordre, chacun son tour), sans citer de date précise.", "exemple": "Remettez l'histoire dans l'ordre : chacun son tour, placez votre carte sur la frise.", "traduit": true, "max": 120, "lignes": 2 },
 		{
 			"id": "ecrans",
@@ -97,7 +97,7 @@
 			"id": "interface",
 			"type": "groupe",
 			"libelle": "Textes de l'interface",
-			"consignes": "Ces textes sont les mêmes d'une thématique à l'autre : reprendre ceux du pack d'Odyssée de l'espace et les traduire dans chaque langue, sans changer le sens des règles.",
+			"consignes": "Ces textes sont les mêmes d'une thématique à l'autre : reprendre ceux du pack intégré de démonstration et les traduire dans chaque langue, sans changer le sens des règles.",
 			"champs": [
 				{ "id": "toucher_ecran", "type": "texte", "libelle": "Écran titre : « Touchez l'écran pour jouer »", "traduit": true, "max": 40 },
 				{ "id": "precedent", "type": "texte", "libelle": "Bouton « Précédent »", "aide": "Retour à l'écran d'avant (langue, difficulté).", "traduit": true, "max": 14 },

@@ -76,7 +76,7 @@ func _process(delta: float) -> void:
 
 
 ## Cadran animé au centre ; dans chaque moitié (celle du haut retournée) : le nom du jeu, le
-## thème, l'accroche et l'invitation à toucher l'écran.
+## sous-titre, l'accroche et l'invitation à toucher l'écran.
 func _creer_titre() -> void:
 	_ajouter_ecran(_titre)
 	_titre.add_child(_cadran)
@@ -93,13 +93,15 @@ func _creer_titre() -> void:
 		jeu.add_theme_constant_override("shadow_offset_y", 4)
 		moitie.add_child(jeu)
 		Textes.placer(jeu, Rect2(160, 206, 1600, 104))
-		var theme := Style.titre(34, HORIZONTAL_ALIGNMENT_CENTER, Style.accent().lightened(0.35), 8)
-		moitie.add_child(theme)
-		Textes.placer(theme, Rect2(260, 312, 1400, 48))
+		var sous_titre := Style.titre(
+			34, HORIZONTAL_ALIGNMENT_CENTER, Style.accent().lightened(0.35), 8
+		)
+		moitie.add_child(sous_titre)
+		Textes.placer(sous_titre, Rect2(260, 312, 1400, 48))
 		var accroche := Style.label(24, HORIZONTAL_ALIGNMENT_CENTER, Style.TEXTE_DOUX)
 		moitie.add_child(accroche)
 		Textes.placer(accroche, Rect2(360, 364, 1200, 64))
-		_textes_titre.append_array([theme, accroche])
+		_textes_titre.append_array([sous_titre, accroche])
 		var touchez := BoutonTactile.new("toucher_ecran", 22)
 		touchez.aspect = "discret"
 		moitie.add_child(touchez)
