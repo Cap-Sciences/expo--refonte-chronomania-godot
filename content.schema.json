@@ -1,21 +1,21 @@
 {
 	"schema": 1,
 	"programme": "chronomania",
-	"version_contenu": 3,
+	"version_contenu": 4,
 	"jeu": {
-		"principe": "Chronomania est un jeu de classement pour table tactile, de un à six joueurs placés autour de la table. À son tour, chacun reçoit une carte dont la valeur est cachée et la pose sur la frise, entre des cartes déjà posées, de la plus petite valeur à la plus grande. Deux classements sont possibles, au choix du pack : « chronologie » (la valeur est une date, la frise va du passé au futur) ou « grandeur » (la valeur est une mesure : une longueur, une vitesse, un volume, une durée…, la frise va du plus petit au plus grand). Les autres joueurs votent pour dire si la carte est bien placée, puis la valeur se révèle. Quand la pioche est vide, on compare les scores.",
+		"principe": "Chronomania est un jeu de classement pour table tactile, de un à six joueurs placés autour de la table (quatre places aux grands côtés, six si la table a aussi de la place aux petits côtés). À son tour, chacun reçoit une carte dont la valeur est cachée et la pose sur la frise, entre des cartes déjà posées, de la plus petite valeur à la plus grande. Deux classements sont possibles, au choix du pack : « chronologie » (la valeur est une date, la frise va du passé au futur) ou « grandeur » (la valeur est une mesure : une longueur, une vitesse, un volume, une durée…, la frise va du plus petit au plus grand). Les autres joueurs votent pour dire si la carte est bien placée, puis la valeur se révèle. Quand la pioche est vide, on compare les scores.",
 		"public": "Tout public : familles, groupes scolaires, visiteurs d'un musée de sciences, en libre accès sur une borne, sans explication préalable.",
 		"ton": "Clair, factuel et vivant. Des phrases courtes, lues en quelques secondes autour d'une table et traduites dans plusieurs langues. Pas de jargon : un nom propre ou un chiffre précis vaut mieux qu'un adjectif.",
 		"regles": [
 			"Un joueur dispose de 30 secondes pour poser sa carte ; les autres ont 10 secondes pour voter si elle est bien placée.",
 			"Carte bien placée : 3 points, ou 2 points si le joueur a demandé l'indice avant de poser. Vote juste : 1 point.",
 			"L'indice se demande avant de poser : il doit aider à situer la carte (l'époque, ou l'ordre de grandeur) sans nommer l'élément ni donner sa valeur.",
-			"Une partie tire de 9 à 25 cartes de la difficulté choisie, selon le nombre de joueurs, carte de départ comprise. Pour une partie à six joueurs, il faut au moins 13 cartes faciles, 19 normales et 25 difficiles.",
+			"Une partie tire de 9 à 25 cartes de la difficulté choisie, selon le nombre de joueurs, carte de départ comprise. Il faut au moins 10 cartes faciles, 17 normales et 22 difficiles avec 4 places, et 13 cartes faciles, 19 normales et 25 difficiles avec 6 places.",
 			"Les cartes sont rangées par valeur croissante, quel que soit leur ordre dans la liste. Deux cartes de même valeur peuvent se placer dans n'importe quel ordre. En chronologie, la valeur est l'année, et deux événements de la même année se départagent par le jour.",
 			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes.",
 			"Toutes les cartes d'un pack se classent selon le même critère : pour une autre grandeur (par exemple des longueurs puis des volumes), faire un autre pack."
 		],
-		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
+		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), le nombre de places autour de la table, un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
 	},
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
@@ -32,6 +32,19 @@
 			"options": [
 				{ "valeur": "chronologie", "libelle": "Chronologie (des dates)" },
 				{ "valeur": "grandeur", "libelle": "Grandeur (une mesure)" }
+			]
+		},
+		{
+			"id": "places",
+			"type": "choix",
+			"libelle": "Places autour de la table",
+			"aide": "4 places aux grands côtés de la table, ou 6 avec les deux petits côtés. Dépend de la table, pas de la thématique : 4 par défaut.",
+			"consignes": "Laisser vide pour 4 places. Choisir 6 seulement si la table est assez grande pour que des joueurs se tiennent aussi aux petits côtés. Avec 6 places, il faut plus de cartes (13 faciles, 19 normales, 25 difficiles).",
+			"exemple": "4",
+			"optionnel": true,
+			"options": [
+				{ "valeur": "4", "libelle": "4 places" },
+				{ "valeur": "6", "libelle": "6 places" }
 			]
 		},
 		{ "id": "nom_du_jeu", "type": "texte", "libelle": "Nom du jeu", "aide": "Le grand titre de l'écran d'accueil. Facultatif : sans réponse, le jeu s'appelle « Chronomania ».", "consignes": "Laisser vide pour garder « Chronomania ». Sinon un nom court qui évoque le principe du classement (un mot ou deux), dans chaque langue si besoin.", "exemple": "Chronomania", "traduit": true, "optionnel": true, "max": 24, "lignes": 1 },
@@ -65,7 +78,7 @@
 			"id": "evenements",
 			"type": "liste",
 			"libelle": "Cartes",
-			"aide": "Le jeu range les cartes d'après leur valeur, quel que soit leur ordre dans la liste. Il faut au moins 13 cartes faciles, 19 normales et 25 difficiles pour une partie à 6 joueurs.",
+			"aide": "Le jeu range les cartes d'après leur valeur, quel que soit leur ordre dans la liste. Il faut au moins 10 cartes faciles, 17 normales et 22 difficiles avec 4 places, 13 faciles, 19 normales et 25 difficiles avec 6 places.",
 			"consignes": "Chaque carte est un fait daté (chronologie) ou un élément mesurable (grandeur), que le joueur peut situer par déduction et non par chance. En grandeur, éviter deux valeurs presque égales : on ne pourrait pas les départager. Répartir les cartes sur toutes les familles et sur les trois difficultés.",
 			"min": 10,
 			"max": 300,

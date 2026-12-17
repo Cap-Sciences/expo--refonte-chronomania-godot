@@ -44,9 +44,16 @@ static func nombre_cartes(joueurs: int, niveau: String) -> int:
 	return int(ligne[maxi(DIFFICULTES.find(niveau), 0)]) + 1
 
 
-## Plus grand nombre de cartes qu'une partie peut demander pour une difficulté.
+## Nombre de places autour de la table : 4 (les grands côtés) ou 6 (avec les petits côtés).
+## Le pack le choisit (emplacement `places`) ; sans réponse, 4.
+static func places() -> int:
+	return 6 if Content.choice("places") == "6" else 4
+
+
+## Plus grand nombre de cartes qu'une partie peut demander pour une difficulté, selon le
+## nombre de places de la table.
 static func cartes_max(niveau: String) -> int:
 	var plus_grand := 0
-	for joueurs: int in range(1, CARTES.size() + 1):
+	for joueurs: int in range(1, places() + 1):
 		plus_grand = maxi(plus_grand, nombre_cartes(joueurs, niveau))
 	return plus_grand

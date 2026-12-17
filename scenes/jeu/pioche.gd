@@ -69,7 +69,7 @@ static func verifier() -> void:
 		if par_niveau.get(niveau, 0) < besoin:
 			Content.report_error(
 				(
-					"evenements : %d cartes « %s », il en faut %d pour une partie à 6 joueurs"
-					% [par_niveau.get(niveau, 0), niveau, besoin]
+					"evenements : %d cartes « %s », il en faut %d pour une table à %d places"
+					% [par_niveau.get(niveau, 0), niveau, besoin, Regles.places()]
 				)
 			)

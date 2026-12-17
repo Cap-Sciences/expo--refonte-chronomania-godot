@@ -42,8 +42,12 @@ def main():
         "points avec indice": ("%d points si" % c["POINTS_AVEC_INDICE"], texte),
         "point de vote": ("%d point." % c["POINTS_VOTE"], texte),
         "cartes minimum": ("de %d à %d cartes" % (min(l[0] for l in tableau) + 1, max(l[2] for l in tableau) + 1), texte),
-        "cartes par difficulté": (
+        "cartes par difficulté, 6 places": (
             "%d cartes faciles, %d normales et %d difficiles" % tuple(max(l[i] for l in tableau) + 1 for i in range(3)),
+            texte,
+        ),
+        "cartes par difficulté, 4 places": (
+            "%d cartes faciles, %d normales et %d difficiles" % tuple(max(l[i] for l in tableau[:4]) + 1 for i in range(3)),
             texte,
         ),
     }

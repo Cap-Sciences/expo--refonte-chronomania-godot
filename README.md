@@ -1,6 +1,6 @@
 # Chronomania
 
-Jeu de classement pour table tactile, de 1 à 6 joueurs autour de la table. Chacun son tour, un
+Jeu de classement pour table tactile, de 1 à 4 joueurs (6 selon la table) autour de la table. Chacun son tour, un
 joueur pose sa carte sur la frise ; les autres votent « bien placée ? ». La valeur de la carte se
 révèle, les points tombent, puis la photo ou la vidéo s'affiche. Le pack choisit le classement :
 une frise chronologique (des événements du plus ancien au plus récent) ou une grandeur (des
@@ -26,8 +26,14 @@ sert de démonstration et de repli.
 | `tools/controler_schema.py` | Vérifie que la description du jeu dans le schéma suit les règles du code |
 
 **Places autour de la table** : export `places_actives` de `scenes/jeu/jeu.tscn` (ordre : en bas à
-droite, puis dans le sens inverse des aiguilles d'une montre). Par défaut, les places des petits
-côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`.
+droite, puis dans le sens inverse des aiguilles d'une montre). Par défaut (4 places), les places des petits
+côtés sont fermées, comme l'ancien réglage `PlayerPositions : 101101`. Le pack peut ouvrir les six
+places (emplacement `places`, 4 ou 6) ; il faut alors plus de cartes (13, 19 et 25 au lieu de 10, 17
+et 22).
+
+**Rejoindre en cours de partie** : une place libre garde son « + » pendant la partie. Le nouveau
+joueur lit les règles, puis entre au début du tour suivant (jouer, voter), à zéro point. Plus d'arrivée
+une fois la dernière carte piochée ni sur l'écran des scores. Règle dans le code, rien à régler dans le pack.
 
 **Style** : panneaux sombres translucides, une couleur par joueur, police de titres moderne
 (celle de la charte `polices.titres` si le pack en donne une, sinon Bahnschrift ou Segoe UI
