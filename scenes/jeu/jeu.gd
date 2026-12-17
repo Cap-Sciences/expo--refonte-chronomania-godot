@@ -7,9 +7,10 @@ extends Control
 ## joueurs (Regles.TEMPS_VOTE), résultat et points, photo ou vidéo, carte remise à sa place.
 
 const SCENE_JEU := "res://scenes/jeu/jeu.tscn"
-## Les six places : centre et rotation (vers le bord où se tient le joueur). Dans l'ordre de
-## l'ancien jeu : en bas à droite, puis dans le sens inverse des aiguilles d'une montre. Les
-## quatre places des grands côtés sont dans les coins, comme avant.
+## Les places d'une table à 4 places (six, dont deux fermées) : centre et rotation (vers le bord
+## où se tient le joueur). Dans l'ordre de l'ancien jeu : en bas à droite, puis dans le sens
+## inverse des aiguilles d'une montre. Les quatre places des grands côtés sont dans les coins,
+## comme avant.
 const PLACES := [
 	[Vector2(1592, 871), 0.0],
 	[Vector2(1700, 540), -PI / 2.0],
@@ -18,13 +19,25 @@ const PLACES := [
 	[Vector2(220, 540), PI / 2.0],
 	[Vector2(328, 871), 0.0],
 ]
+## Les six places d'une table à 6 places : trois par grand côté, car les petits côtés sont
+## occupés par la frise. Même ordre de jeu (sens inverse des aiguilles d'une montre) ; les quatre
+## coins sont à la même place que sur une table à 4 places.
+const PLACES_A_6 := [
+	[Vector2(1592, 871), 0.0],
+	[Vector2(1592, 209), PI],
+	[Vector2(960, 209), PI],
+	[Vector2(328, 209), PI],
+	[Vector2(328, 871), 0.0],
+	[Vector2(960, 871), 0.0],
+]
 const FRISE := Rect2(110, 370, 1700, 340)
 ## Pastilles PASSÉ (bout gauche) et FUTUR (bout droit) de la frise, verticales.
 const BULLES := [Vector2(44, 540), Vector2(1876, 540)]
 const TAILLE_BULLE := Vector2(60, 220)
 
-## Places utilisées sur cette table (même ordre que PLACES). Ancien réglage
-## « PlayerPositions : 101101 » : les deux places des petits côtés sont fermées.
+## Places utilisées sur une table à 4 places (même ordre que PLACES). Ancien réglage
+## « PlayerPositions : 101101 » : les deux places des petits côtés sont fermées. Une table à 6
+## places (emplacement `places` du pack) utilise PLACES_A_6, toutes ouvertes.
 @export var places_actives: Array[bool] = [true, false, true, true, false, true]
 
 var _bruitage := Bruitage.new()
@@ -38,6 +51,9 @@ var _video := VideoStreamPlayer.new()
 var _attente := Timer.new()
 var _pioche: Array[Evenement] = []
 var _en_partie := false
+var _terminee := false
+## Joueurs arrivés en cours de partie : ils entrent au début du tour suivant.
+var _arrivants: Array[PlaceJoueur] = []
 var _carte: Carte
 var _evenement: Evenement
 var _courant: PlaceJoueur
@@ -54,13 +70,15 @@ func _ready() -> void:
 	_creer_bouts_frise()
 	add_child(_frise)
 	Textes.placer(_frise, FRISE)
-	for i: int in PLACES.size():
+	var a_six := Regles.places() == 6
+	var disposition: Array = PLACES_A_6 if a_six else PLACES
+	for i: int in disposition.size():
 		var place := PlaceJoueur.new()
 		add_child(place)
-		var centre: Vector2 = PLACES[i][0]
+		var centre: Vector2 = disposition[i][0]
 		place.position = centre - PlaceJoueur.TAILLE / 2.0
-		place.rotation = PLACES[i][1]
-		place.visible = i < places_actives.size() and places_actives[i]
+		place.rotation = disposition[i][1]
+		place.visible = a_six or (i < places_actives.size() and places_actives[i])
 		place.rejoint.connect(_on_rejoint)
 		place.indice_demande.connect(_on_indice_demande)
 		place.a_vote.connect(_on_a_vote)
@@ -157,11 +175,17 @@ func _dessiner_frise(calque: Control) -> void:
 		calque.draw_style_box(boite, rect)
 
 
+## On peut rejoindre avant la partie, ou pendant : le nouveau joueur lit les règles, puis entre
+## dans la partie au tour suivant (il ne vote pas à mi-chemin d'un vote). Plus de carte à
+## piocher, plus d'arrivée : il ne jouerait pas.
 func _on_rejoint(place: PlaceJoueur) -> void:
-	if _en_partie or place.a_joueur:
+	if place.a_joueur or _terminee or (_en_partie and _pioche.is_empty()):
 		return
 	_bruitage.jouer("joueur_arrive")
 	place.inscrire(_places.filter(func(p: PlaceJoueur) -> bool: return p.visible).find(place) + 1)
+	if _en_partie:
+		_arrivants.append(place)
+		_maj_pioche()
 	_maj_accueil_joueurs()
 
 
@@ -180,7 +204,7 @@ func _rafraichir() -> void:
 
 ## Le nombre de cartes restantes s'affiche sur la pioche de chaque joueur.
 func _maj_pioche() -> void:
-	for joueur: PlaceJoueur in _joueurs:
+	for joueur: PlaceJoueur in _joueurs + _arrivants:
 		joueur.montrer_pioche(_pioche.size() if _en_partie else -1)
 
 
@@ -193,11 +217,10 @@ func _commencer() -> void:
 	_bruitage.jouer("clic")
 	_en_partie = true
 	_joueurs.clear()
+	# Les places libres restent visibles : on peut encore rejoindre la partie.
 	for place: PlaceJoueur in _places:
 		if place.a_joueur:
 			_joueurs.append(place)
-		else:
-			place.visible = false
 	_maj_accueil_joueurs()
 	_pioche = Pioche.tirer(
 		Regles.difficulte, Regles.nombre_cartes(_joueurs.size(), Regles.difficulte)
@@ -229,6 +252,8 @@ func _nouvelle_carte(evenement: Evenement) -> Carte:
 
 
 func _jouer_tour(place: PlaceJoueur) -> void:
+	_joueurs.append_array(_arrivants)
+	_arrivants.clear()
 	_evenement = _pioche.pop_front()
 	_maj_pioche()
 	_courant = place
@@ -370,6 +395,7 @@ func _montrer_media(evenement: Evenement) -> void:
 
 func _afficher_scores() -> void:
 	_en_partie = false
+	_terminee = true
 	for joueur: PlaceJoueur in _joueurs:
 		joueur.etat_repos()
 	_bruitage.jouer("scores")
