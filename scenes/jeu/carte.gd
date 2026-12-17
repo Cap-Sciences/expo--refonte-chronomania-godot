@@ -149,7 +149,7 @@ func centre_global() -> Vector2:
 
 
 ## Date révélée : les plaques deviennent dorées et les chiffres apparaissent en grossissant.
-func reveler_date(montrer := true) -> void:
+func reveler_valeur(montrer := true) -> void:
 	var avant := _date_visible
 	_date_visible = montrer
 	_rafraichir()
@@ -438,7 +438,7 @@ func _rafraichir() -> void:
 	_texte_haut.text = texte
 	_texte_bas.text = texte
 	# Date cachée : la plaque reste, avec un point d'interrogation discret.
-	var date := evenement.date() if _date_visible else "?"
+	var date := evenement.valeur_affichee() if _date_visible else "?"
 	for label: Label in [_date_haut, _date_bas]:
 		label.text = date
 		label.add_theme_color_override(
@@ -478,10 +478,18 @@ func _dessiner_corps() -> void:
 	_corps.draw_style_box(Style.boite(Color("#070c1a"), RAYON), Rect2(Vector2.ZERO, TAILLE))
 
 
-## Cadrans en filigrane, dans deux coins opposés, pour la texture du fond.
+## Cadrans (ou règles graduées, en grandeur) en filigrane, dans deux coins opposés, pour la
+## texture du fond.
 func _dessiner_filigrane() -> void:
 	var coin := Vector2(TAILLE.x * 0.85, TAILLE.y * 0.12)
 	var couleur := Color(1, 1, 1, 0.07)
+	if not Evenement.est_chronologie():
+		for centre: Vector2 in [coin, TAILLE - coin]:
+			for decalage: float in [-18.0, 0.0, 18.0]:
+				Style.dessiner_regle(
+					_filigrane, centre + Vector2(0.0, decalage), 100.0, 10, 8.0, couleur
+				)
+		return
 	for centre: Vector2 in [coin, TAILLE - coin]:
 		for rayon: float in [60.0, 84.0, 108.0]:
 			_filigrane.draw_arc(centre, rayon, 0.0, TAU, 64, couleur, 1.5, true)

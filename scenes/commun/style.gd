@@ -72,12 +72,44 @@ static func reflet() -> Texture2D:
 	return _reflet
 
 
-## Dos de carte : panneau sombre et cadran, identiques à l'endroit et à l'envers.
+## Règle graduée horizontale centrée sur `centre` : un trait et `graduations` intervalles, avec
+## des repères de part et d'autre (un sur cinq plus long). Elle se lit pareil retournée d'un
+## demi-tour quand `graduations` est un multiple de 10.
+static func dessiner_regle(
+	item: CanvasItem,
+	centre: Vector2,
+	longueur: float,
+	graduations: int,
+	haut: float,
+	couleur: Color
+) -> void:
+	var demi := Vector2(longueur / 2.0, 0.0)
+	item.draw_line(centre - demi, centre + demi, couleur, 2.0, true)
+	for i: int in graduations + 1:
+		var x := -longueur / 2.0 + longueur * i / graduations
+		var repere := haut if i % 5 == 0 else haut * 0.5
+		item.draw_line(
+			centre + Vector2(x, -repere), centre + Vector2(x, repere), couleur, 2.0, true
+		)
+
+
+## Dos de carte : panneau sombre et cadran (une règle graduée si le pack classe des grandeurs),
+## identiques à l'endroit et à l'envers.
 static func dessiner_dos(item: CanvasItem, rect: Rect2, rayon_coins: int) -> void:
 	var accent_clair := accent().lightened(0.25)
 	var corps := Couleurs.secondaire().darkened(0.45)
 	item.draw_style_box(boite(corps, rayon_coins, 2, Color(accent_clair, 0.45), 10), rect)
 	var centre := rect.position + rect.size / 2.0
+	if not Evenement.est_chronologie():
+		var longueur := rect.size.x * 0.7
+		var ecart := rect.size.y * 0.2
+		dessiner_regle(item, centre, longueur, 10, 14.0, Color(accent_clair, 0.6))
+		for sens: float in [-1.0, 1.0]:
+			var bord := centre + Vector2(0.0, ecart * sens)
+			dessiner_regle(item, bord, longueur, 10, 7.0, Color(accent_clair, 0.3))
+		item.draw_line(centre - Vector2(0, 24), centre + Vector2(0, 24), OR, 2.0, true)
+		item.draw_circle(centre, 4.0, OR, true, -1, true)
+		return
 	var rayon := rect.size.x * 0.32
 	item.draw_circle(centre, rayon, Color(accent_clair, 0.35), false, 2.0, true)
 	for i: int in 12:

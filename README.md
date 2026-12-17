@@ -1,8 +1,10 @@
 # Chronomania
 
-Jeu de frise chronologique pour table tactile, de 1 à 6 joueurs autour de la table. Chacun son
-tour, un joueur pose sa carte événement sur la frise ; les autres votent « bien placée ? ». La
-date se révèle, les points tombent, puis la photo ou la vidéo de l'événement s'affiche.
+Jeu de classement pour table tactile, de 1 à 6 joueurs autour de la table. Chacun son tour, un
+joueur pose sa carte sur la frise ; les autres votent « bien placée ? ». La valeur de la carte se
+révèle, les points tombent, puis la photo ou la vidéo s'affiche. Le pack choisit le classement :
+une frise chronologique (des événements du plus ancien au plus récent) ou une grandeur (des
+longueurs, des vitesses, des volumes… du plus petit au plus grand).
 
 Refonte en Godot de Chronomania v1.17 (Unity 5.6, 2017), sans Navinum ni Spinetix : le jeu tourne
 hors ligne.
@@ -13,7 +15,7 @@ sert de démonstration et de repli.
 
 | Où | Quoi |
 |---|---|
-| `content.schema.json` | Ce que la médiation peut changer : sous-titre et accroche de l'accueil, fond de la table, familles de cartes (nom, illustration), cartes (date, année, événement, indice, difficulté, famille, photo ou vidéo), sons, textes de l'interface |
+| `content.schema.json` | Ce que la médiation peut changer : nom du jeu (facultatif), sous-titre et accroche de l'accueil, fond de la table, familles de cartes (nom, illustration), type de classement, cartes (valeur affichée, valeur de classement, élément, indice, difficulté, famille, photo ou vidéo), sons, textes de l'interface |
 | `content/` | Pack intégré : démonstration et repli, sur l'espace |
 | `scenes/main/` | Accueil : langue et difficulté |
 | `scenes/jeu/` | La partie : `jeu.gd` (déroulé), `frise.gd`, `carte.gd`, `place_joueur.gd`, `tableau_scores.gd` |
@@ -35,8 +37,12 @@ l'envers : dessin de sa famille (ou de la carte) répété tête-bêche, nom, da
 des deux côtés, fond à la couleur de la famille. Le pack ne fournit que le fond de la table et les
 illustrations : l'écran titre et le dos des cartes sont dessinés.
 
-**Ordre chronologique** : le jeu trie les cartes sur leur champ `annee` (1969, ou 1969.0721 pour
-préciser le 21 juillet), pas sur la date affichée ni sur leur place dans la liste.
+**Classement** : le jeu trie les cartes sur leur champ `valeur`, pas sur la valeur affichée ni sur
+leur place dans la liste. Le champ `classement` du pack vaut `chronologie` (par défaut : la valeur
+est une année, 1969, ou 1969.0721 pour préciser le 21 juillet) ou `grandeur` (la mesure telle
+quelle, dans une unité commune à toutes les cartes). Deux cartes de même valeur se placent dans
+n'importe quel ordre. Les deux bouts de la frise (`bout_gauche`, `bout_droit`) viennent du pack :
+« Passé » et « Futur », ou « Plus petit » et « Plus grand ».
 
 **Tactile** : chaque bouton et chaque carte suit son propre doigt (`BoutonTactile`), pour que
 plusieurs joueurs puissent voter en même temps. L'émulation souris → tactile est activée pour

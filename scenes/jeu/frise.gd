@@ -1,7 +1,7 @@
 class_name Frise
 extends Control
-## La frise chronologique, au centre de la table (le trait lumineux et les bulles PASSÉ /
-## FUTUR sont dessinés par la table). Les cartes y sont alignées de gauche à droite ; on la
+## La frise de classement, au centre de la table (le trait lumineux et les bulles des deux bouts
+## sont dessinés par la table). Les cartes y sont alignées de gauche à droite ; on la
 ## fait défiler au doigt quand elles ne tiennent plus.
 
 const ESPACE := Carte.TAILLE.x + 22.0
@@ -53,7 +53,7 @@ func poser(carte: Carte, index: int) -> void:
 	carte.atterrir(0.3)
 
 
-## Remet les cartes dans l'ordre chronologique (après le résultat d'une carte mal placée).
+## Remet les cartes dans l'ordre du classement (après le résultat d'une carte mal placée).
 func ranger() -> void:
 	_cartes.sort_custom(
 		func(a: Carte, b: Carte) -> bool: return a.evenement.rang < b.evenement.rang
@@ -66,8 +66,8 @@ func est_bien_placee(carte: Carte) -> bool:
 	if index < 0:
 		return false
 	var rang := carte.evenement.rang
-	var avant_ok := index == 0 or _cartes[index - 1].evenement.rang < rang
-	var apres_ok := index == _cartes.size() - 1 or _cartes[index + 1].evenement.rang > rang
+	var avant_ok := index == 0 or _cartes[index - 1].evenement.rang <= rang
+	var apres_ok := index == _cartes.size() - 1 or _cartes[index + 1].evenement.rang >= rang
 	return avant_ok and apres_ok
 
 

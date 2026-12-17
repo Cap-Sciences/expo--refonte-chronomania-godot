@@ -171,8 +171,8 @@ func _maj_accueil_joueurs() -> void:
 
 
 func _rafraichir() -> void:
-	_bulles[0].text = tr("passe")
-	_bulles[1].text = tr("futur")
+	_bulles[0].text = tr("bout_gauche")
+	_bulles[1].text = tr("bout_droit")
 	for bulle: Label in _bulles:
 		Textes.ajuster(bulle, 30, 14)
 	_maj_pioche()
@@ -209,7 +209,7 @@ func _commencer() -> void:
 	# Première carte : elle arrive face cachée au centre de la frise et se retourne.
 	premiere.aller_vers(FRISE.get_center(), 0.0, 1.0, 0.0)
 	premiere.montrer_dos()
-	premiere.reveler_date()
+	premiere.reveler_valeur()
 	_frise.poser(premiere, 0)
 	premiere.retourner(true, 0.35, 0.5)
 	_maj_pioche()
@@ -323,7 +323,7 @@ func _on_a_vote(_place: PlaceJoueur) -> void:
 
 
 func _montrer_resultat(place: PlaceJoueur, bien_placee: bool) -> void:
-	_carte.reveler_date()
+	_carte.reveler_valeur()
 	_carte.montrer_resultat(bien_placee)
 	_bruitage.jouer("bonne_reponse" if bien_placee else "mauvaise_reponse")
 	var bonne_reponse := PlaceJoueur.Vote.VRAI if bien_placee else PlaceJoueur.Vote.FAUX
