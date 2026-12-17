@@ -1,28 +1,42 @@
 {
 	"schema": 1,
 	"programme": "chronomania",
-	"version_contenu": 2,
+	"version_contenu": 3,
 	"jeu": {
-		"principe": "Chronomania est un jeu de frise chronologique pour table tactile, de un à six joueurs placés autour de la table. À son tour, chacun reçoit une carte « événement » dont la date est cachée et la pose sur la frise, entre des cartes déjà posées. Les autres joueurs votent pour dire si elle est bien placée, puis la date se révèle. Quand la pioche est vide, on compare les scores.",
+		"principe": "Chronomania est un jeu de classement pour table tactile, de un à six joueurs placés autour de la table. À son tour, chacun reçoit une carte dont la valeur est cachée et la pose sur la frise, entre des cartes déjà posées, de la plus petite valeur à la plus grande. Deux classements sont possibles, au choix du pack : « chronologie » (la valeur est une date, la frise va du passé au futur) ou « grandeur » (la valeur est une mesure : une longueur, une vitesse, un volume, une durée…, la frise va du plus petit au plus grand). Les autres joueurs votent pour dire si la carte est bien placée, puis la valeur se révèle. Quand la pioche est vide, on compare les scores.",
 		"public": "Tout public : familles, groupes scolaires, visiteurs d'un musée de sciences, en libre accès sur une borne, sans explication préalable.",
 		"ton": "Clair, factuel et vivant. Des phrases courtes, lues en quelques secondes autour d'une table et traduites dans plusieurs langues. Pas de jargon : un nom propre ou un chiffre précis vaut mieux qu'un adjectif.",
 		"regles": [
 			"Un joueur dispose de 30 secondes pour poser sa carte ; les autres ont 10 secondes pour voter si elle est bien placée.",
 			"Carte bien placée : 3 points, ou 2 points si le joueur a demandé l'indice avant de poser. Vote juste : 1 point.",
-			"L'indice se demande avant de poser : il doit aider à situer l'époque sans nommer l'événement ni donner sa date.",
+			"L'indice se demande avant de poser : il doit aider à situer la carte (l'époque, ou l'ordre de grandeur) sans nommer l'élément ni donner sa valeur.",
 			"Une partie tire de 9 à 25 cartes de la difficulté choisie, selon le nombre de joueurs, carte de départ comprise. Pour une partie à six joueurs, il faut au moins 13 cartes faciles, 19 normales et 25 difficiles.",
-			"Les cartes sont rangées par année, quel que soit leur ordre dans la liste ; deux événements de la même année se départagent par le jour.",
-			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes."
+			"Les cartes sont rangées par valeur croissante, quel que soit leur ordre dans la liste. Deux cartes de même valeur peuvent se placer dans n'importe quel ordre. En chronologie, la valeur est l'année, et deux événements de la même année se départagent par le jour.",
+			"Après le résultat, la photo ou la vidéo de la carte est montrée quelques secondes.",
+			"Toutes les cartes d'un pack se classent selon le même critère : pour une autre grandeur (par exemple des longueurs puis des volumes), faire un autre pack."
 		],
-		"contenu": "Une thématique complète comprend : un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
+		"contenu": "Une thématique complète comprend : le type de classement (chronologie ou grandeur), un nom du jeu facultatif, un sous-titre et une accroche pour l'accueil, une dizaine de familles de cartes (code, nom, couleur et dessin chacune), environ cent cartes réparties sur toutes les familles et sur les trois difficultés, un fond de table, et les textes de l'interface. Tous les textes sont traduits dans les langues du pack."
 	},
 	"charte": {
 		"couleurs": ["fond", "texte", "principale", "secondaire", "succes", "erreur"],
 		"polices": ["titres", "texte"]
 	},
 	"emplacements": [
-		{ "id": "titre", "type": "texte", "libelle": "Sous-titre de l'accueil", "aide": "Sous le nom du jeu, sur l'écran d'accueil : le sujet de l'exposition, par exemple « Odyssée de l'espace ».", "consignes": "Le sujet de la thématique en quelques mots : un domaine, une époque ou un lieu. Il s'affiche sous le nom du jeu, qui ne change pas.", "exemple": "Odyssée de l'espace", "traduit": true, "max": 40, "lignes": 1 },
-		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "consignes": "Une invitation à jouer qui rappelle le principe (remettre l'histoire dans l'ordre, chacun son tour), sans citer de date précise.", "exemple": "Remettez l'histoire dans l'ordre : chacun son tour, placez votre carte sur la frise.", "traduit": true, "max": 120, "lignes": 2 },
+		{
+			"id": "classement",
+			"type": "choix",
+			"libelle": "Type de classement",
+			"aide": "Ce que les joueurs rangent sur la frise : des événements du plus ancien au plus récent, ou des éléments mesurables du plus petit au plus grand.",
+			"consignes": "« chronologie » si les cartes sont des faits datés ; « grandeur » si ce sont des éléments qu'on compare par une mesure (longueur, vitesse, volume, durée, masse…). Une seule mesure, dans une seule unité, pour toutes les cartes d'un pack.",
+			"exemple": "chronologie",
+			"options": [
+				{ "valeur": "chronologie", "libelle": "Chronologie (des dates)" },
+				{ "valeur": "grandeur", "libelle": "Grandeur (une mesure)" }
+			]
+		},
+		{ "id": "nom_du_jeu", "type": "texte", "libelle": "Nom du jeu", "aide": "Le grand titre de l'écran d'accueil. Facultatif : sans réponse, le jeu s'appelle « Chronomania ».", "consignes": "Laisser vide pour garder « Chronomania ». Sinon un nom court qui évoque le principe du classement (un mot ou deux), dans chaque langue si besoin.", "exemple": "Chronomania", "traduit": true, "optionnel": true, "max": 24, "lignes": 1 },
+		{ "id": "titre", "type": "texte", "libelle": "Sous-titre de l'accueil", "aide": "Sous le nom du jeu, sur l'écran d'accueil : le sujet de l'exposition, par exemple « Odyssée de l'espace ».", "consignes": "Le sujet de la thématique en quelques mots : un domaine, une époque ou un lieu. Il s'affiche sous le nom du jeu.", "exemple": "Odyssée de l'espace", "traduit": true, "max": 40, "lignes": 1 },
+		{ "id": "accroche", "type": "texte", "libelle": "Phrase d'accroche", "aide": "Sous le titre de l'accueil : une phrase qui donne envie de jouer.", "consignes": "Une invitation à jouer qui rappelle le principe (chacun son tour, on place sa carte sur la frise) : remettre l'histoire dans l'ordre en chronologie, ranger du plus petit au plus grand en grandeur. Sans citer de valeur précise.", "exemple": "Remettez l'histoire dans l'ordre : chacun son tour, placez votre carte sur la frise.", "traduit": true, "max": 120, "lignes": 2 },
 		{
 			"id": "ecrans",
 			"type": "groupe",
@@ -50,22 +64,22 @@
 		{
 			"id": "evenements",
 			"type": "liste",
-			"libelle": "Cartes événements",
-			"aide": "Le jeu range les cartes d'après leur année, quel que soit leur ordre dans la liste. Il faut au moins 13 cartes faciles, 19 normales et 25 difficiles pour une partie à 6 joueurs.",
-			"consignes": "Chaque carte est un fait daté, que le joueur peut situer par déduction et non par chance. Répartir les cartes sur toutes les familles et sur les trois difficultés.",
+			"libelle": "Cartes",
+			"aide": "Le jeu range les cartes d'après leur valeur, quel que soit leur ordre dans la liste. Il faut au moins 13 cartes faciles, 19 normales et 25 difficiles pour une partie à 6 joueurs.",
+			"consignes": "Chaque carte est un fait daté (chronologie) ou un élément mesurable (grandeur), que le joueur peut situer par déduction et non par chance. En grandeur, éviter deux valeurs presque égales : on ne pourrait pas les départager. Répartir les cartes sur toutes les familles et sur les trois difficultés.",
 			"min": 10,
 			"max": 300,
 			"cible": 100,
 			"champs": [
-				{ "id": "date", "type": "texte", "libelle": "Date affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle »…", "consignes": "La date comme on veut la lire, dans l'usage de chaque langue (jour.mois.année en français, mois.jour.année en anglais). Sans l'événement, sans commentaire.", "exemple": "21.07.1969", "traduit": true, "max": 30, "lignes": 1 },
-				{ "id": "annee", "type": "nombre", "libelle": "Année (pour le classement)", "aide": "Non affichée. 1969, ou -240 avant J.-C. Pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969, -44,0315 pour le 15 mars 44 avant J.-C. Sans mois ni jour connus, l'année seule suffit.", "consignes": "Doit correspondre exactement à la date affichée. Avant J.-C. : un nombre négatif.", "exemple": 1969.0721 },
-				{ "id": "evenement", "type": "texte", "libelle": "Événement", "consignes": "Une phrase qui dit ce qui s'est passé, sans la date ni l'année et sans repère d'époque : le joueur doit pouvoir le situer par déduction. Un fait vérifiable, connu de plusieurs sources.", "exemple": "Neil Armstrong pose le pied sur la Lune.", "traduit": true, "max": 120, "lignes": 4 },
-				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère d'époque, proposé au joueur contre un point.", "consignes": "Un repère d'un autre domaine, de la même époque (une naissance, une œuvre, une invention) qui aide à situer l'année sans nommer l'événement ni donner sa date. Un fait exact, vérifié.", "exemple": "La même année, les Beatles publient l'album « Abbey Road ».", "traduit": true, "max": 130, "lignes": 4 },
+				{ "id": "valeur_affichee", "type": "texte", "libelle": "Valeur affichée", "aide": "Révélée une fois la carte posée : « 1492 », « Vers 800 », « VIIe siècle » en chronologie ; « 1,70 m », « 300 km/h » en grandeur.", "consignes": "Chronologie : la date comme on veut la lire, dans l'usage de chaque langue (jour.mois.année en français, mois.jour.année en anglais). Grandeur : le nombre avec son unité, dans l'usage de chaque langue (virgule ou point décimal), toujours dans la même unité d'une carte à l'autre. Sans l'événement, sans commentaire.", "exemple": "21.07.1969", "traduit": true, "max": 30, "lignes": 1 },
+				{ "id": "valeur", "type": "nombre", "libelle": "Valeur (pour le classement)", "aide": "Non affichée : le nombre d'après lequel les cartes sont rangées. Chronologie : l'année, 1969, ou -240 avant J.-C. ; pour préciser le jour, l'écrire après la virgule en mois puis jour : 1969,0721 pour le 21 juillet 1969, -44,0315 pour le 15 mars 44 avant J.-C. Grandeur : la mesure dans l'unité commune du pack.", "consignes": "Doit correspondre exactement à la valeur affichée. Chronologie : avant J.-C. = nombre négatif. Grandeur : le nombre seul, sans unité, dans la même unité pour toutes les cartes (par exemple des mètres : 1.7 pour « 1,70 m »).", "exemple": 1969.0721 },
+				{ "id": "evenement", "type": "texte", "libelle": "Élément à classer", "aide": "L'événement (chronologie) ou l'élément mesuré (grandeur).", "consignes": "Chronologie : une phrase qui dit ce qui s'est passé, sans la date ni l'année et sans repère d'époque : le joueur doit pouvoir le situer par déduction. Grandeur : le nom de l'élément mesuré, avec ce qu'il faut pour comprendre la mesure (« Le fémur d'un adulte », « Le trajet d'un globule rouge dans le corps »), sans la valeur. Un fait vérifiable, connu de plusieurs sources.", "exemple": "Neil Armstrong pose le pied sur la Lune.", "traduit": true, "max": 120, "lignes": 4 },
+				{ "id": "indice", "type": "texte", "libelle": "Indice", "aide": "Un repère proposé au joueur contre un point : une époque, ou un point de comparaison.", "consignes": "Chronologie : un repère d'un autre domaine, de la même époque (une naissance, une œuvre, une invention) qui aide à situer l'année sans nommer l'événement ni donner sa date. Grandeur : un point de comparaison familier, du même ordre de grandeur (« à peu près la taille d'une main »), sans donner la valeur. Un fait exact, vérifié.", "exemple": "La même année, les Beatles publient l'album « Abbey Road ».", "traduit": true, "max": 130, "lignes": 4 },
 				{
 					"id": "difficulte",
 					"type": "choix",
 					"libelle": "Difficulté",
-					"consignes": "Facile : connu de presque tout le monde. Moyen : connu des curieux. Difficile : réservé aux passionnés. Viser un tiers de cartes pour chaque niveau.",
+					"consignes": "Facile : connu de presque tout le monde (en grandeur, des valeurs très différentes les unes des autres). Moyen : connu des curieux. Difficile : réservé aux passionnés (en grandeur, des valeurs proches). Viser un tiers de cartes pour chaque niveau.",
 					"exemple": "facile",
 					"options": [
 						{ "valeur": "facile", "libelle": "Facile" },
@@ -112,8 +126,8 @@
 				{ "id": "regle_bien_placee", "type": "texte", "libelle": "Règle : carte bien placée", "consignes": "Doit annoncer 3 points, comme le jeu les attribue.", "exemple": "3 points par réponse juste", "traduit": true, "max": 60, "lignes": 2 },
 				{ "id": "regle_indice", "type": "texte", "libelle": "Règle : bien placée avec l'indice", "consignes": "Doit annoncer 2 points, comme le jeu les attribue.", "exemple": "2 points par réponse juste avec utilisation de l'indice", "traduit": true, "max": 70, "lignes": 2 },
 				{ "id": "regle_vote", "type": "texte", "libelle": "Règle : vote juste", "consignes": "Doit annoncer 1 point, comme le jeu l'attribue.", "exemple": "1 point par vote juste", "traduit": true, "max": 60, "lignes": 2 },
-				{ "id": "passe", "type": "texte", "libelle": "Bout gauche de la frise : « Passé »", "traduit": true, "max": 8 },
-				{ "id": "futur", "type": "texte", "libelle": "Bout droit de la frise : « Futur »", "traduit": true, "max": 8 },
+				{ "id": "bout_gauche", "type": "texte", "libelle": "Bout gauche de la frise", "aide": "Le côté des plus petites valeurs : « Passé » en chronologie, « Plus petit » en grandeur.", "traduit": true, "max": 12 },
+				{ "id": "bout_droit", "type": "texte", "libelle": "Bout droit de la frise", "aide": "Le côté des plus grandes valeurs : « Futur » en chronologie, « Plus grand » en grandeur.", "traduit": true, "max": 12 },
 				{ "id": "question_vote", "type": "texte", "libelle": "Question du vote", "aide": "Au-dessus des boutons ✓ et ✗ des autres joueurs.", "traduit": true, "max": 40, "lignes": 2 },
 				{ "id": "bien_placee", "type": "texte", "libelle": "Résultat : bien placée", "traduit": true, "max": 24 },
 				{ "id": "mal_placee", "type": "texte", "libelle": "Résultat : mal placée", "traduit": true, "max": 24 },

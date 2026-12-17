@@ -3,22 +3,26 @@ extends RefCounted
 ## Tirage des cartes d'une partie, et contrôles du contenu que le schéma ne peut pas faire.
 
 
-## Toutes les cartes du pack, dans l'ordre chronologique : par année, puis dans l'ordre de
-## la liste à année égale. S'il manque une année, tout le pack garde l'ordre de la liste.
+## Toutes les cartes du pack, de la plus petite valeur à la plus grande. À valeur égale, elles
+## ont le même rang : la frise les accepte dans n'importe quel ordre. S'il manque une valeur,
+## tout le pack garde l'ordre de la liste.
 static func evenements() -> Array[Evenement]:
 	var resultat: Array[Evenement] = []
 	for item: ContentItem in Content.list("evenements"):
 		resultat.append(Evenement.new(item, resultat.size()))
-	if resultat.all(func(carte: Evenement) -> bool: return carte.a_annee()):
+	if resultat.all(func(carte: Evenement) -> bool: return carte.a_valeur()):
 		resultat.sort_custom(_avant)
+		var rang := 0
 		for i: int in resultat.size():
-			resultat[i].rang = i
+			if i > 0 and resultat[i].valeur() != resultat[i - 1].valeur():
+				rang = i
+			resultat[i].rang = rang
 	return resultat
 
 
 static func _avant(a: Evenement, b: Evenement) -> bool:
-	if a.annee() != b.annee():
-		return a.annee() < b.annee()
+	if a.valeur() != b.valeur():
+		return a.valeur() < b.valeur()
 	return a.numero < b.numero
 
 

@@ -7,7 +7,7 @@ const SCENE_JEU := "res://scenes/jeu/jeu.tscn"
 ## Panneau des choix, au centre de l'écran.
 const FENETRE := Rect2(470, 290, 980, 500)
 const OPTION := Vector2(210, 210)
-## Nom du jeu, écrit en grand sur l'écran titre (c'est le nom du jeu, pas un texte du pack).
+## Nom du jeu quand le pack n'en donne pas (emplacement `nom_du_jeu`).
 const NOM_DU_JEU := "Chronomania"
 ## Rayon du cadran animé de l'écran titre.
 const RAYON_CADRAN := 190.0
@@ -24,6 +24,7 @@ var _cadran := Control.new()
 ## Labels à remplir à chaque changement de langue : [label, clé ou texte, traduire].
 var _intitules: Array[Array] = []
 var _textes_titre: Array[Label] = []
+var _noms_jeu: Array[Label] = []
 var _touchez: Array[Control] = []
 ## « Précédent » de l'écran des langues : il défile dans les langues, avec un fondu.
 var _precedents_langue: Array[Control] = []
@@ -87,6 +88,7 @@ func _creer_titre() -> void:
 		var moitie := _moitie(_titre, haut)
 		var jeu := Style.titre(96, HORIZONTAL_ALIGNMENT_CENTER, Color.WHITE, 24)
 		jeu.text = NOM_DU_JEU
+		_noms_jeu.append(jeu)
 		jeu.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		jeu.add_theme_color_override("font_shadow_color", Color(Style.accent(), 0.35))
 		jeu.add_theme_constant_override("shadow_offset_x", 0)
@@ -119,8 +121,46 @@ func _creer_titre() -> void:
 	)
 
 
+## Règle graduée qui défile sous une aiguille fixe, pour un pack qui classe des grandeurs.
+func _dessiner_regle() -> void:
+	var centre := Vector2(960, 540)
+	var accent := Style.accent().lightened(0.25)
+	var pas := 48.0
+	var portee := 620.0
+	var decalage := Time.get_ticks_msec() / 1000.0 * 24.0
+	var cran := int(decalage / pas)
+	var reste := decalage - cran * pas
+	_cadran.draw_circle(centre, RAYON_CADRAN * 0.62, Color(accent, 0.06), true, -1, true)
+	for k: int in range(-14, 15):
+		var x := k * pas + reste
+		var fondu := clampf(1.0 - absf(x) / portee, 0.0, 1.0)
+		var long := posmod(k - cran, 5) == 0
+		var haut := 34.0 if long else 16.0
+		_cadran.draw_line(
+			centre + Vector2(x, -haut),
+			centre + Vector2(x, haut),
+			Color(accent, (0.7 if long else 0.35) * fondu),
+			2.0,
+			true
+		)
+		_cadran.draw_line(
+			centre + Vector2(x, 0.0),
+			centre + Vector2(x + pas, 0.0),
+			Color(accent, 0.5 * fondu),
+			2.0,
+			true
+		)
+	_cadran.draw_line(
+		centre - Vector2(0, 64), centre + Vector2(0, 64), Color(Style.OR, 0.9), 3.0, true
+	)
+	_cadran.draw_circle(centre, 7.0, Style.OR, true, -1, true)
+
+
 ## Cadran d'horloge : graduations, arcs qui tournent en sens inverse, lueur au centre.
 func _dessiner_cadran() -> void:
+	if not Evenement.est_chronologie():
+		_dessiner_regle()
+		return
 	var centre := Vector2(960, 540)
 	var temps := Time.get_ticks_msec() / 1000.0
 	var accent := Style.accent().lightened(0.25)
@@ -280,6 +320,10 @@ func _afficher(ecran: Control) -> void:
 
 
 func _rafraichir() -> void:
+	var nom := Content.text("nom_du_jeu")
+	for jeu: Label in _noms_jeu:
+		jeu.text = nom if not nom.is_empty() else NOM_DU_JEU
+		Textes.ajuster(jeu, 96, 40)
 	for i: int in range(0, _textes_titre.size(), 2):
 		_textes_titre[i].text = Content.text("titre")
 		_textes_titre[i + 1].text = Content.text("accroche")
