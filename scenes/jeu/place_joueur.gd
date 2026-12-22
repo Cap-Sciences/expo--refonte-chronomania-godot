@@ -15,16 +15,18 @@ signal a_vote(place: PlaceJoueur)
 enum Vote { AUCUN, VRAI, FAUX }
 
 const TAILLE := Vector2(536, 394)
-## Centre de la carte en main, dans le repère de la place.
-const CENTRE_CARTE := Vector2(422, 237)
-const PANNEAU := Rect2(14, 26, 508, 342)
-const PASTILLE := Vector2(60, 72)
-const NOM := Rect2(94, 50, 250, 44)
-const POINTS := Rect2(360, 52, 146, 40)
-const MINUTEUR := Rect2(34, 104, 472, 8)
-const FENETRE := Rect2(34, 124, 290, 226)
-const TEXTE := Rect2(46, 132, 266, 118)
-const BAS := Rect2(46, 254, 266, 88)
+## Centre de la carte en main, dans le repère de la place : à droite, sur toute la hauteur du
+## panneau, à sa taille réelle ; le nom, le minuteur et la fenêtre tiennent dans la colonne
+## de gauche.
+const CENTRE_CARTE := Vector2(425, 197)
+const PANNEAU := Rect2(6, 26, 524, 342)
+const PASTILLE := Vector2(58, 72)
+const NOM := Rect2(90, 50, 108, 44)
+const POINTS := Rect2(208, 54, 96, 36)
+const MINUTEUR := Rect2(32, 104, 272, 8)
+const FENETRE := Rect2(32, 124, 272, 226)
+const TEXTE := Rect2(44, 132, 248, 118)
+const BAS := Rect2(44, 254, 248, 88)
 const BOUTON := 76.0
 
 var numero := 0
@@ -327,9 +329,9 @@ func _repos() -> void:
 func _rafraichir() -> void:
 	_numero.text = str(numero)
 	_nom.text = nom_affiche()
-	Textes.ajuster(_nom, 26, 14)
+	Textes.ajuster(_nom, 22, 12)
 	_score.text = Textes.points(score)
-	Textes.ajuster(_score, 22, 12)
+	Textes.ajuster(_score, 18, 11)
 	_reste.text = str(_cartes_restantes) if _cartes_restantes >= 0 else ""
 	_reste.visible = a_joueur and _cartes_restantes >= 0
 	var texte := ""
