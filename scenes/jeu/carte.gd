@@ -17,8 +17,8 @@ extends Control
 signal lachee(carte: Carte)
 
 const TAILLE := Vector2(186, 318)
-## Carte en main : 213 px de haut (elle tient sous le minuteur de la place).
-const ECHELLE_MAIN := 0.67
+## Carte en main : à sa taille réelle, comme sur la frise (la place lui réserve sa hauteur).
+const ECHELLE_MAIN := 1.0
 const RAYON := 18
 ## Zones de la carte, symétriques par rapport à son centre.
 const TEXTE_HAUT := Rect2(12, 8, 162, 54)
@@ -446,7 +446,7 @@ func _rafraichir() -> void:
 		)
 		_ajuster_date(label)
 	for label: Label in [_texte_haut, _texte_bas]:
-		Textes.ajuster(label, 15, 9)
+		Textes.ajuster(label, 17, 9)
 	var famille := evenement.nom_famille()
 	for label: Label in [_famille_haut, _famille_bas]:
 		label.text = famille
