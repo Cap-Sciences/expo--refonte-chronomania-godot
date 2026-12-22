@@ -45,6 +45,9 @@ func _ready() -> void:
 	_creer_choix(_difficulte, difficultes, _afficher.bind(_langue))
 	_afficher(_titre)
 	_rafraichir()
+	# Les trois écrans de l'accueil sont une seule scène : le socle ne la recharge pas à la
+	# veille. Sans visiteur, on revient donc nous-mêmes à l'écran titre.
+	Events.idle_timeout.connect(_afficher.bind(_titre))
 
 
 func _notification(what: int) -> void:
